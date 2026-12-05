@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعلّم مع سمسوم وتوتة</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffd23f"><meta name="description" content="أداة تعليمية لأطفال الروضة: الحروف والأرقام العربية والإنجليزية والألوان والأشكال وقصار السور والأدعية">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, big and simple for 4–6 year olds; calm for parents.
+   IDEA: a kindergarten wall of flash cards — tap a card, it grows on the big board and speaks.
+   PICTURE: the big "board" at the top of every page showing the tapped card huge.
+   COLOUR and TYPE: sunny yellow band, white cards, orange accent, teal support; Baloo Bhaijaan 2.
+   LAYOUT: sticky tab row, board, card grid; stacks naturally on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#141a2e);--card:light-dark(#fff,#1f2742);--ink:light-dark(#1d2440,#f4f1ff);--mute:light-dark(#5b6280,#b7bcd6);--sun:light-dark(#ffd23f,#3b2f6b);--acc:#ff6b35;--teal:#1fb5a6;--line:light-dark(#efe6cf,#2d3658)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.btn{min-height:44px;padding:6px 18px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);padding:16px max(4vw,14px) 0}
+.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1;color:light-dark(#1d2440,#fff)}
+.top p{margin:0;color:light-dark(#4a3b00,#d9d2ff);font-weight:500}
+.ava{display:flex;text-decoration:none}.ava img{width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 3px 2px #0003)}.ava img+img{margin-inline-start:-14px}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);padding:10px max(4vw,14px)}
+nav .row{max-width:1240px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;border:2px solid transparent}
+nav a i{width:12px;height:12px;border-radius:50%;display:inline-block}
+nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+</style>
+<header><div class="top"><a href="#home" class="ava" aria-label="الرئيسية"><img src="img/samsoom-h.webp" alt="سمسوم"><img src="img/tota-h.webp" alt="توتة"></a><div><h1>تعلّم مع سمسوم وتوتة</h1><p>ألمس البطاقة… أسمعها… وأتعلّم</p></div></div></header>
+<nav><div class="row" id="tabs">
+<a href="#home"><i style="background:#1d2440"></i>الرئيسية</a>
+<a href="#learn"><i style="background:#ff6b35"></i>ركن الطالب</a>
+<a href="#kg"><i style="background:#2e7d32"></i>خطة الروضة</a>
+<a href="#ar"><i style="background:#ff6b35"></i>الحروف والأرقام العربية</a>
+<a href="#en"><i style="background:#1fb5a6"></i>English ABC 123</a>
+<a href="#colors"><i style="background:#e53935"></i>الألوان</a>
+<a href="#shapes"><i style="background:#7e57c2"></i>الأشكال</a>
+<a href="#play"><i style="background:#43a047"></i>اسمع واختر</a>
+<a href="#draw"><i style="background:#1e88e5"></i>ارسم</a>
+<a href="#paint"><i style="background:#f06292"></i>لوّن</a>
+<a href="#quran"><i style="background:#2e7d32"></i>قصار السور</a>
+<a href="#duas"><i style="background:#00897b"></i>الأدعية</a>
+<a href="#videos"><i style="background:#c62828"></i>فيديوهات</a>
+<a href="#parents"><i style="background:#6d4c41"></i>ركن ولي الأمر</a>
+<a href="#contact"><i style="background:#25d366"></i>تواصل وشارك</a>
+</div></nav>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:28px;padding:18px 24px;margin-bottom:22px;min-height:190px}
+.board .big{font-size:clamp(90px,16vw,150px);line-height:1;font-weight:800;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.board .cap{font-size:clamp(22px,3.5vw,30px);font-weight:700;color:var(--mute)}
+.board .say{width:76px;height:76px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 0 #c94a1b}
+.board .say:active{transform:translateY(4px);box-shadow:0 2px 0 #c94a1b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.c img{display:block;margin-bottom:2px;pointer-events:none}
+.board img{width:clamp(96px,16vw,140px);height:auto}
+.c{background:var(--card);border:3px solid var(--line);border-radius:22px;min-height:104px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 5px 0 var(--line);transition:transform .15s}
+.c b{font-size:46px;line-height:1.1}
+.c small{font-size:14px;color:var(--mute);font-weight:700}
+.c:active,.c.hit{transform:scale(.93)}
+.c.on{border-color:var(--acc)}
+.sub{margin:26px 0 12px;font-size:24px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;max-width:170px}
+.dots span{width:24px;height:24px;border-radius:50%}
+section[hidden]{display:none}
+@keyframes pop{0%{transform:scale(.6);opacity:.3}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.pop{animation:pop .35s ease-out}
+.guide{height:240px;width:auto;margin:-70px 0 -21px;align-self:end;pointer-events:none}
+@media(max-width:600px){.guide{display:none}.board{grid-template-columns:1fr;text-align:center}.board .big{justify-content:center}.board .say{margin:auto}}
+</style>
+
+<style>
+.hero{display:grid;gap:22px}
+.stage{position:relative;border-radius:32px;overflow:hidden;background:linear-gradient(light-dark(#bfe9ff,#22305e),light-dark(#e9f8ff,#2f3f73));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;min-height:340px}
+.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:light-dark(#7cc95a,#2f6b3a);border-top:6px solid light-dark(#5fb043,#265a30);z-index:0}
+.stage .sun{position:absolute;top:22px;inset-inline-end:28px;width:70px;height:70px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 12px #ffd23f44}
+.stage .txt{position:relative;z-index:2;padding:28px clamp(18px,4vw,44px);align-self:center}
+.stage .txt h2{text-align:start;margin:0 0 8px;font-size:clamp(30px,4.6vw,48px)}
+.stage .txt p{margin:0;font-size:19px;font-weight:600;color:light-dark(#31406b,#d6dcff)}
+.pair{position:relative;z-index:1;padding-top:58px;display:flex;justify-content:center}
+.pair img{display:block;height:clamp(300px,40vw,430px);width:auto;margin-bottom:12px}
+.pair .in{position:relative}
+.bub{position:absolute;transform:translateX(-50%);background:var(--c);color:#fff;font-weight:800;font-size:clamp(16px,2.4vw,22px);padding:4px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 0 #0002}
+.bub::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--c)}
+@keyframes bob{50%{transform:translate(-50%,-6px)}}
+.bub{animation:bob 2.4s ease-in-out infinite}.bub.t{animation-delay:1.2s}
+@media(max-width:700px){.stage .sun{display:none}.stage{grid-template-columns:1fr}.stage .txt{text-align:center;padding-bottom:0}.stage .txt h2{text-align:center}}
+.hero h2{text-align:center;font-size:clamp(28px,4.5vw,44px)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.wc{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;border-radius:28px;padding:16px 22px;min-height:150px;box-shadow:0 8px 0 #0003;transition:transform .15s}
+.wc:active{transform:translateY(5px)}
+.wc.st{background:#ff6b35}.wc.kg{background:#2e7d32}
+.wc b{display:block;font-size:clamp(26px,3.6vw,34px);line-height:1.2}
+.wc small{font-size:17px;opacity:.95;font-weight:600}
+.wimg{display:flex;align-items:flex-end;flex:none;background:#fff3;border-radius:22px;padding:6px 10px;min-height:120px}
+.wimg img{height:118px;width:auto}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.menu a{text-decoration:none;color:#fff;background:var(--c);border-radius:26px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:20px;box-shadow:0 7px 0 color-mix(in srgb,var(--c) 60%,#000);transition:transform .15s;text-align:center;padding:10px}
+.menu a:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.menu a b{font-size:38px;line-height:1.1}
+.menu a img{width:56px;height:56px}
+</style>
+<section id="home" class="band"><div class="wrap hero">
+<div class="stage">
+<div class="txt"><h2>أهلاً بك! تعال نتعلّم ونلعب معاً</h2><p>من أنت؟ اختر من الأسفل.</p></div>
+<div class="pair"><div class="in"><img src="img/pair-stand.webp" alt="سمسوم وتوتة" width="612" height="900">
+<span class="bub" style="--c:#1fb5a6;left:34%;top:-46px">أنا سمسوم</span><span class="bub t" style="--c:#f06292;left:75%;top:calc(11% - 46px)">وأنا توتة</span></div></div>
+</div>
+<div class="who">
+<a href="#learn" class="wc st"><span class="wimg"><img src="img/samsoom-full.webp" alt=""><img src="img/tota-full.webp" alt=""></span><span><b>أنا طالب</b><small>ألعب وأتعلّم الحروف والأرقام والألوان والسور</small></span></a>
+<a href="#kg" class="wc kg"><span class="wimg"><img src="img/1f3eb.svg" alt="" style="height:96px"></span><span><b>أنا روضة / معلّمة</b><small>خطة البستان والتمهيدي، شهراً بشهر</small></span></a>
+</div>
+</div></section>
+
+<style>
+.lvl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.lvl .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.month{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 18px;margin-bottom:20px}
+.month h3{margin:0 0 8px;font-size:22px}
+.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.prow>span:first-child{min-width:7.5em;color:var(--mute);font-weight:700;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
+.chip i{width:18px;height:18px;border-radius:50%;border:2px solid #0002;display:inline-block}
+.rev{color:var(--acc);font-weight:800}
+</style>
+<section id="learn" class="band" hidden><div class="wrap">
+<h2>ركن الطالب</h2><p class="lead">اختر صفّك لترى دروس هذا الشهر، أو العب في أي قسم.</p>
+<div class="lvl" id="lvlS"><button class="btn" data-l="bus">البستان</button><button class="btn" data-l="tam">التمهيدي</button></div>
+<div class="month" id="nowCard" hidden></div>
+<div class="menu">
+<a href="#ar" style="--c:#ff6b35"><b>أ ب ت</b>الحروف العربية</a>
+<a href="#ar" data-go="arN" style="--c:#fb8c00"><b>١ ٢ ٣</b>الأرقام العربية</a>
+<a href="#en" style="--c:#1e88e5"><b dir="ltr">A B C</b>English</a>
+<a href="#colors" style="--c:#e53935"><svg width="80" height="56" viewBox="0 0 80 56"><circle cx="16" cy="28" r="13" fill="#fdd835" stroke="#fff" stroke-width="3"/><circle cx="40" cy="28" r="13" fill="#1e88e5" stroke="#fff" stroke-width="3"/><circle cx="64" cy="28" r="13" fill="#43a047" stroke="#fff" stroke-width="3"/></svg>الألوان</a>
+<a href="#shapes" style="--c:#7e57c2"><svg width="90" height="56" viewBox="0 0 90 56" fill="#fff"><circle cx="15" cy="30" r="13"/><rect x="34" y="17" width="25" height="25" rx="3"/><polygon points="76,15 89,42 63,42"/></svg>الأشكال</a>
+<a href="#play" style="--c:#43a047"><img src="img/1f3af.svg" alt="">اسمع واختر</a>
+<a href="#draw" style="--c:#0097a7"><img src="img/1f58d.svg" alt="">ارسم</a>
+<a href="#paint" style="--c:#d81b60"><img src="img/1f3a8.svg" alt="">لوّن</a>
+<a href="#quran" style="--c:#2e7d32"><img src="img/1f4d6.svg" alt="">قصار السور</a>
+<a href="#duas" style="--c:#00897b"><img src="img/1f932.svg" alt="">الأدعية</a>
+<a href="#videos" style="--c:#c62828"><img src="img/1f4fa.svg" alt="">فيديوهات</a>
+<a href="#contact" style="--c:#128c7e"><img src="img/1f4f2.svg" alt="">تواصل وشارك</a>
+<a href="#parents" style="--c:#6d4c41"><img src="img/1f46a.svg" alt="">ركن ولي الأمر</a>
+</div>
+</div></section>
+
+<style>
+.kgtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sem{margin:18px 0 10px;font-size:24px;color:#2e7d32}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.mgrid .month{margin:0}
+.mgrid .month.now{border-color:#2e7d32;box-shadow:0 0 0 3px #2e7d3233}
+.now-tag{background:#2e7d32;color:#fff;border-radius:999px;font-size:14px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle}
+</style>
+<section id="kg" class="band" hidden><div class="wrap">
+<h2>خطة الروضة</h2><p class="lead">السنة فصلان، كل فصل ٤ أشهر. اختر المستوى لترى ما يُدرَّس كل شهر. اضغط على أي حرف أو لون لتفتحه.</p>
+<div class="kgtop"><div class="lvl" id="lvlK" style="margin:0"><button class="btn" data-l="bus">البستان (الأصغر)</button><button class="btn" data-l="tam">التمهيدي (الأكبر)</button></div>
+<div class="lvl" style="margin:0"><button class="btn" id="kgCopy">نسخ الخطة</button><button class="btn main" id="kgSave">تحميل الخطة (Excel)</button></div></div>
+<div id="kgPlan"></div>
+</div></section>
+
+<section id="ar" class="band" hidden><div class="wrap">
+<h2>الحروف العربية</h2><p class="lead">اضغط على الحرف لتسمع اسمه وكلمة تبدأ به.</p>
+<div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/samsoom-full.webp" alt=""></div>
+<div class="grid" id="arL"></div>
+<h3 class="sub">الأرقام العربية</h3>
+<div class="grid" id="arN"></div>
+</div></section>
+
+<section id="en" class="band" hidden><div class="wrap" dir="ltr">
+<h2>English letters</h2><p class="lead">Tap a letter to hear it.</p>
+<div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="Say again"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/tota-full.webp" alt=""></div>
+<div class="grid" id="enL"></div>
+<h3 class="sub">Numbers</h3>
+<div class="grid" id="enN"></div>
+</div></section>
+
+<section id="colors" class="band" hidden><div class="wrap">
+<h2>الألوان · Colors</h2><p class="lead">اضغط على اللون لتسمع اسمه بالعربي والإنجليزي.</p>
+<div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/tota-full.webp" alt=""></div>
+<div class="grid" id="colG"></div>
+</div></section>
+
+<section id="shapes" class="band" hidden><div class="wrap">
+<h2>الأشكال · Shapes</h2><p class="lead">اضغط على الشكل لتسمع اسمه.</p>
+<div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/samsoom-full.webp" alt=""></div>
+<div class="grid" id="shG"></div>
+</div></section>
+
+<style>
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.modes .btn[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.q{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:14px 20px;margin-bottom:16px}
+.q .stars{margin-inline-start:auto;font-size:26px;font-weight:800;color:var(--acc)}
+.pw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:end}.pside{height:330px;width:auto}
+@media(max-width:800px){.pw{grid-template-columns:1fr}.pside{display:none}}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.opts .c{min-height:150px}.opts .c b{font-size:72px}
+@keyframes no{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.no{animation:no .3s 2;border-color:#e53935!important}
+.yes{border-color:#43a047!important;background:light-dark(#e8f7e9,#1f3a2a)}
+@media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="play" class="band" hidden><div class="wrap">
+<h2>اسمع واختر</h2><p class="lead">لعبة صغيرة: اسمع الكلمة ثم اضغط على الصورة الصحيحة.</p>
+<div class="modes" id="modes"></div>
+<div class="q"><button class="btn main" id="qAgain">اسمع مرة أخرى</button><button class="btn" id="qNext">سؤال جديد</button><span class="stars" id="qStars">النجوم: 0</span></div>
+<div class="pw"><img class="pside" src="img/pair-side-l.webp" alt="سمسوم وتوتة ينظران إلى الصور"><div class="opts" id="opts"></div></div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);flex:none}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.size{width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center}
+.size[aria-pressed=true]{border-color:var(--ink)}
+.size span{background:var(--ink);border-radius:50%;display:block}
+.paper{background:#fff;border:3px solid var(--line);border-radius:20px;overflow:hidden;touch-action:none}
+#cv{display:block;width:100%;aspect-ratio:10/7;cursor:crosshair}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+</style>
+<section id="draw" class="band" hidden><div class="wrap">
+<h2>ارسم بحرية</h2><p class="lead">اختر لوناً وارسم بإصبعك أو بالفأرة. يمكنك وضع صورة في الخلفية والرسم فوقها.</p>
+<div class="tools" id="dTools"></div>
+<div class="tools"><button class="btn" id="dUndo">تراجع</button><button class="btn" id="dClear">ورقة جديدة</button><label class="btn file">صورة في الخلفية<input type="file" accept="image/*" id="dBg"></label><button class="btn main" id="dSave">حفظ الرسمة</button></div>
+<div class="paper"><canvas id="cv" width="1000" height="700"></canvas></div>
+</div></section>
+
+<style>
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-bottom:14px}
+.thumbs button{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px;color:#333}
+.thumbs button[aria-pressed=true]{border-color:var(--acc)}
+.thumbs svg{width:100%;height:auto;display:block}
+.cbook{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start}
+.cbook .paper svg{width:100%;height:auto;display:block}
+.cbook .r{cursor:pointer}
+.side{display:flex;flex-direction:column;gap:10px}
+.side .pal{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.cbook{grid-template-columns:1fr}}
+</style>
+<section id="paint" class="band" hidden><div class="wrap">
+<h2>لوّن الصورة</h2><p class="lead">اختر صورة، ثم اختر لوناً واضغط داخل أي جزء لتلوينه.</p>
+<div class="thumbs" id="thumbs"></div>
+<div class="cbook"><div class="paper" id="pBox"></div>
+<div class="side"><div class="pal" id="pPal"></div><button class="btn" id="pUndo">تراجع</button><button class="btn" id="pClear">امسح الألوان</button><button class="btn main" id="pSave">حفظ الصورة الملوّنة</button></div></div>
+</div></section>
+
+<style>
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:4px solid var(--line);margin-bottom:18px}.sechead img{width:auto;margin-bottom:-4px}@media(max-width:600px){.sechead img{display:none}}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vid{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;font-weight:700;min-height:84px}
+.vid .pl{flex:none;width:54px;height:40px;border-radius:12px;background:#e62117;display:grid;place-items:center}
+.vid small{display:block;color:var(--mute);font-weight:500;font-size:14px}
+.vid-wrap{position:relative}.vid-wrap .x{position:absolute;top:6px;left:6px;width:32px;height:32px;border-radius:50%;background:var(--line);font-weight:800}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;margin-top:20px;background:var(--card);border:3px dashed var(--line);border-radius:20px;padding:14px}
+.add input{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg);font-size:16px}
+@media(max-width:700px){.add{grid-template-columns:1fr}}
+</style>
+<style>
+.surs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.surs .btn[aria-pressed=true]{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.mushaf{background:light-dark(#fffaf0,#1c2438);border:3px solid light-dark(#c9a227,#8a7330);border-radius:26px;padding:clamp(18px,4vw,40px);text-align:center;box-shadow:inset 0 0 0 6px light-dark(#fff,#151b2c),inset 0 0 0 8px light-dark(#e8d48a,#5d4f22)}
+.mushaf h3{margin:0 0 6px;font:700 clamp(26px,4vw,34px)/1.3 Amiri,serif;color:light-dark(#2e7d32,#9fd5a3)}
+.basm{font:clamp(24px,3.6vw,32px)/2 "Amiri Quran",Amiri,serif;margin-bottom:6px}
+.ayat{font:clamp(26px,4.2vw,38px)/2.3 "Amiri Quran",Amiri,serif}
+.aya{cursor:pointer;border-radius:12px;padding:0 4px;transition:background .2s}
+.aya:hover,.aya.on{background:light-dark(#fdeeb0,#3d3a1f)}
+.qtools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.note{color:var(--mute);font-size:15px;margin-top:10px}
+</style>
+<section id="quran" class="band" hidden><div class="wrap">
+<h2>قصار السور</h2><p class="lead">اختر السورة، واضغط على أي آية لتسمعها.</p>
+<div class="surs" id="surs"></div>
+<div class="mushaf"><h3 id="qName"></h3><div class="basm" id="qBasm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="ayat" id="qAyat"></div>
+<div class="qtools"><button class="btn main" id="qAll">استمع للسورة كاملة</button></div><p class="note" id="qNote"></p></div>
+</div></section>
+
+<style>
+.duas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.dua{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 5px 0 var(--line)}
+.dua img{width:58px;height:58px}
+.dua b{font-size:19px;color:#00897b}
+.dua p{margin:0;font:700 clamp(21px,2.6vw,25px)/1.8 Amiri,serif}
+.dua:active{transform:scale(.97)}
+</style>
+<section id="duas" class="band" hidden><div class="wrap">
+<h2>الأدعية</h2><p class="lead">أدعية يومية قصيرة نحفظها ونقولها كل يوم. اضغط على البطاقة لتسمعها.</p>
+<div class="duas" id="duaG"></div>
+<p class="note" id="dNote"></p>
+</div></section>
+
+<section id="videos" class="band" hidden><div class="wrap">
+<div class="sechead"><div><h2>فيديوهات تعليمية</h2><p class="lead">اضغط على البطاقة ليفتح يوتيوب. البطاقات الجاهزة تفتح نتائج بحث؛ ويستطيع ولي الأمر إضافة فيديو معيّن بالأسفل.</p></div><img src="img/pair-side-r.webp" alt="" style="height:190px"></div>
+<div class="vids" id="vids"></div>
+<form class="add" id="vForm"><input id="vT" placeholder="اسم الفيديو" required><input id="vU" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." required><button class="btn main">إضافة فيديو</button></form>
+<p class="lead" id="vMsg" style="margin-top:8px"></p>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pc{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center;font-weight:700}
+.pc svg{background:#fff;border-radius:12px;width:100%;height:auto}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px}
+.conv canvas{width:100%;background:#fff;border:3px solid var(--line);border-radius:16px;display:block;min-height:180px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
+@media(max-width:700px){.conv{grid-template-columns:1fr}}
+</style>
+<section id="parents" class="band" hidden><div class="wrap">
+<div class="sechead"><div><h2>ركن ولي الأمر</h2><p class="lead">نزّل صفحات التلوين واطبعها لطفلك، أو حوّل أي صورة إلى رسمة خطوط جاهزة للتلوين.</p></div><img src="img/pair.webp" alt="" style="height:190px"></div>
+<h3 class="sub">صفحات تلوين للطباعة</h3>
+<div class="pgrid" id="pg"></div>
+<h3 class="sub">حوّل صورة إلى صفحة تلوين</h3>
+<div class="tools"><label class="btn file main">اختر صورة من جهازك<input type="file" accept="image/*" id="cIn"></label><span class="lead" style="margin:0">مناسبة لصور الحيوانات والألعاب والرسوم البسيطة.</span></div>
+<div class="conv" id="conv" hidden><div><canvas id="cOut"></canvas><label>كثافة الخطوط<input type="range" id="cTh" min="20" max="160" value="70"></label></div>
+<div class="side"><button class="btn main" id="cSave">تنزيل للطباعة</button><button class="btn" id="cDraw">افتحها في «ارسم» للتلوين</button></div></div>
+</div></section>
+
+<style>
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:30;padding:16px}
+.modal div{background:var(--card);border-radius:20px;padding:16px;max-width:600px;text-align:center}
+.modal img{max-width:100%;max-height:65vh;border-radius:12px;background:#fff}
+footer{text-align:center;color:var(--mute);padding:30px 14px 40px;border-top:2px solid var(--line);margin-top:20px}
+footer a{color:inherit}
+</style>
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cbox{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.cbox h3{margin:0;font-size:22px}
+.cbox p{margin:0;color:var(--mute)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;font-weight:800;font-size:19px;text-decoration:none;color:#fff;padding:8px 20px}
+.wa{background:#25d366}.fb{background:#1877f2}.sh{background:var(--acc)}
+.cbox ol{margin:0;padding-inline-start:22px;line-height:1.9}
+.lnk{direction:ltr;font-size:14px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:8px 12px;overflow-wrap:anywhere;text-align:left}
+</style>
+<section id="contact" class="band" hidden><div class="wrap">
+<h2>تواصل وشارك</h2><p class="lead">لأي اقتراح أو تعديل أو ملاحظة من أولياء الأمور والروضات، يسعدنا أن نسمع منكم.</p>
+<div class="cgrid">
+<div class="cbox"><h3>راسلنا</h3><p>أ. أنس حسام عكيلة – غزة، فلسطين</p>
+<a class="big wa" href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب: <span dir="ltr">+970 597 198 376</span></a>
+<a class="big fb" href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">صفحتي على فيسبوك</a></div>
+<div class="cbox"><h3>أرسل الموقع لصديق أو لروضة</h3><p>شارك الرابط مع الأهل والأصدقاء ومعلّمات الروضات.</p>
+<div class="lnk" id="siteLink">https://claude.ai/artifact/Ah1SGNtK6AYjNeEKMuUaJK</div>
+<button class="big sh" id="copyLink">انسخ الرابط</button>
+<a class="big wa" id="waShare" href="https://wa.me/" target="_blank" rel="noopener">أرسله عبر واتساب</a></div>
+<div class="cbox"><h3>ثبّت الموقع على جهازك</h3><p>ليظهر كأيقونة مثل التطبيقات:</p>
+<button class="big sh" id="instBtn" hidden>ثبّت التطبيق الآن</button>
+<ol><li><b>آيفون:</b> افتح الرابط في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+<li><b>أندرويد:</b> افتح الرابط في Chrome ← النقاط الثلاث ⋮ ← «إضافة إلى الشاشة الرئيسية».</li>
+<li><b>الكمبيوتر:</b> افتح الرابط في Chrome ← النقاط الثلاث ⋮ ← «حفظ ومشاركة» ← «إنشاء اختصار»، أو أضفه إلى المفضلة.</li></ol></div>
+</div>
+</div></section>
+
+<footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><br><small>الرسوم من مكتبة Twemoji (رخصة CC-BY 4.0)</small></footer>
+<div class="toast" id="toast"></div>
+<style>.cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
+<div class="cheer" id="cheer" aria-live="polite"><img src="img/samsoom-h.webp" alt="">أحسنت!</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toastEl=$('#toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+
+/* ---------- voice ---------- */
+let T=null,D=null;const STANDALONE=!(window.claude&&window.claude.use);
+const SITE=STANDALONE?location.origin+location.pathname:'https://claude.ai/artifact/Ah1SGNtK6AYjNeEKMuUaJK';
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove()}
+if(STANDALONE&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if(window.claude&&claude.use){claude.use('tts').then(t=>T=t).catch(()=>{});claude.use('downloads').then(d=>D=d).catch(()=>{})}
+function web(text,lang){
+  if(!('speechSynthesis' in window)){toast('النطق غير متاح على هذا الجهاز');return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=.8;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+/* recorded human voice: files in audio/, key -> file */
+const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(12)].map((_,i)=>'ar-c'+(i+1)),...[...Array(8)].map((_,i)=>'ar-s'+(i+1))]);
+let player=null;
+function play(key,text,lang='ar'){
+  if(!REC.has(key)){say(text,lang);return}
+  try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
+  player=new Audio('audio/'+key+'.mp3');player.play().catch(()=>say(text,lang))}
+function say(text,lang='ar'){
+  if(T){T.speak(text,{language:lang,rate:.85}).catch(e=>{if(e&&e.code!=='viewer_stopped')web(text,lang)})}else web(text,lang)}
+
+/* ---------- data ---------- */
+const AR=[['ا','ألف','أرنب','1f407'],['ب','باء','بطّة','1f986'],['ت','تاء','تفّاحة','1f34e'],['ث','ثاء','ثعلب','1f98a'],['ج','جيم','جمل','1f42a'],['ح','حاء','حصان','1f40e'],['خ','خاء','خروف','1f411'],['د','دال','دبّ','1f43b'],['ذ','ذال','ذُرة','1f33d'],['ر','راء','رمّان','rumman'],['ز','زاي','زرافة','1f992'],['س','سين','سمكة','1f41f'],['ش','شين','شمس','2600'],['ص','صاد','صقر','1f985'],['ض','ضاد','ضفدع','1f438'],['ط','طاء','طائرة','2708'],['ظ','ظاء','ظرف','2709'],['ع','عين','عنب','1f347'],['غ','غين','غزال','1f98c'],['ف','فاء','فيل','1f418'],['ق','قاف','قمر','1f319'],['ك','كاف','كتاب','1f4d6'],['ل','لام','ليمون','1f34b'],['م','ميم','موز','1f34c'],['ن','نون','نحلة','1f41d'],['هـ','هاء','هديّة','1f381'],['و','واو','وردة','1f339'],['ي','ياء','يد','270b']];
+const ARN=[['١','واحد'],['٢','اثنان'],['٣','ثلاثة'],['٤','أربعة'],['٥','خمسة'],['٦','ستّة'],['٧','سبعة'],['٨','ثمانية'],['٩','تسعة'],['١٠','عشرة']];
+const EN=[['A','Apple','1f34e'],['B','Ball','26bd'],['C','Cat','1f408'],['D','Dog','1f415'],['E','Egg','1f95a'],['F','Fish','1f41f'],['G','Goat','1f410'],['H','Hat','1f3a9'],['I','Ice cream','1f366'],['J','Juice','1f9c3'],['K','Kite','1fa81'],['L','Lion','1f981'],['M','Moon','1f319'],['N','Nest','1faba'],['O','Orange','1f34a'],['P','Pen','1f58a'],['Q','Queen','1f451'],['R','Rain','1f327'],['S','Sun','2600'],['T','Tree','1f333'],['U','Umbrella','2602'],['V','Van','1f690'],['W','Watch','231a'],['X','Fox','1f98a'],['Y','Yo-yo','1fa80'],['Z','Zebra','1f993']];
+const ENN=['one','two','three','four','five','six','seven','eight','nine','ten'];
+const COL=[['أحمر','Red','#e53935'],['أزرق','Blue','#1e88e5'],['أصفر','Yellow','#fdd835'],['أخضر','Green','#43a047'],['برتقالي','Orange','#fb8c00'],['بنفسجي','Purple','#8e24aa'],['وردي','Pink','#f06292'],['بنّي','Brown','#795548'],['أسود','Black','#212121'],['أبيض','White','#ffffff'],['رمادي','Gray','#9e9e9e'],['سماوي','Sky blue','#4fc3f7']];
+const star=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return (cx+d*Math.cos(a)).toFixed(1)+','+(cy+d*Math.sin(a)).toFixed(1)}).join(' ');
+const SH=[['دائرة','Circle','<circle cx="50" cy="50" r="42"/>','#ff6b35'],['مربّع','Square','<rect x="10" y="10" width="80" height="80" rx="4"/>','#1e88e5'],['مثلّث','Triangle','<polygon points="50,8 94,90 6,90"/>','#43a047'],['مستطيل','Rectangle','<rect x="4" y="24" width="92" height="52" rx="4"/>','#8e24aa'],['نجمة','Star',`<polygon points="${star(50,54,46,19)}"/>`,'#fdd835'],['قلب','Heart','<path d="M50 90C20 66 5 50 5 32 5 17 17 7 30 7c10 0 17 6 20 14 3-8 10-14 20-14 13 0 25 10 25 25 0 18-15 34-45 58z"/>','#e53935'],['معيّن','Diamond','<polygon points="50,4 92,50 50,96 8,50"/>','#1fb5a6'],['بيضاوي','Oval','<ellipse cx="50" cy="50" rx="46" ry="30"/>','#f06292']];
+const shapeSvg=(s,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" fill="${s[3]}">${s[2]}</svg>`;
+const pic=(c,sz)=>`<img src="img/${c}.svg" width="${sz}" height="${sz}" alt="" draggable="false">`;
+const KIDS=['#ff6b35','#1fb5a6','#7e57c2','#e53935','#1e88e5','#43a047','#f06292','#fb8c00'];
+const dots=(n,c)=>`<div class="dots">${Array.from({length:n},()=>`<span style="background:${c}"></span>`).join('')}</div>`;
+
+/* ---------- boards ---------- */
+function board(sec,html,cap,speak){const b=$('#'+sec+' [data-big]');b.innerHTML=html;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');$('#'+sec+' [data-cap]').textContent=cap;$('#'+sec+' [data-again]').onclick=speak;speak()}
+function cards(el,items){el.innerHTML=items.map((it,i)=>`<button class="c" data-i="${i}" style="${it.st||''}">${it.h}</button>`).join('');
+  el.onclick=e=>{const c=e.target.closest('.c');if(!c)return;$$('.c.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');items[c.dataset.i].go()}}
+
+cards($('#arL'),AR.map((a,i)=>({h:`${pic(a[3],40)}<b style="color:${KIDS[i%8]}">${a[0]}</b><small>${a[2]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${a[0]}</span>${pic(a[3],140)}`,`${a[1]} · ${a[2]}`,()=>play('ar-l'+(i+1),`${a[1]}، ${a[2]}`))})));
+cards($('#arN'),ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b><small>${n[1]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${n[0]}</span>${dots(i+1,KIDS[i%8])}`,n[1],()=>play('ar-n'+(i+1),n[1]))})));
+cards($('#enL'),EN.map((a,i)=>({h:`${pic(a[2],40)}<b style="color:${KIDS[i%8]}">${a[0]}<span style="font-size:.6em">${a[0].toLowerCase()}</span></b><small>${a[1]}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${a[0]}${a[0].toLowerCase()}</span>${pic(a[2],140)}`,`${a[0]} is for ${a[1]}`,()=>say(`${a[0]}. ${a[0]} is for ${a[1]}`,'en'))})));
+cards($('#enN'),ENN.map((w,i)=>({h:`<b style="color:${KIDS[i%8]}">${i+1}</b><small>${w}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${i+1}</span>${dots(i+1,KIDS[i%8])}`,w,()=>say(w,'en'))})));
+cards($('#colG'),COL.map((c,i)=>({st:`background:${c[2]};color:${['#fdd835','#ffffff','#4fc3f7'].includes(c[2])?'#222':'#fff'}`,h:`<b style="font-size:26px">${c[0]}</b><small style="color:inherit;opacity:.85" dir="ltr">${c[1]}</small>`,go:()=>board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:${c[2]};border:4px solid var(--line);display:inline-block"></span>`,`${c[0]} · ${c[1]}`,()=>{play('ar-c'+(i+1),c[0]);setTimeout(()=>say(c[1],'en'),1400)})})));
+cards($('#shG'),SH.map((s,i)=>({h:`${shapeSvg(s,60)}<small>${s[0]} · ${s[1]}</small>`,go:()=>board('shapes',shapeSvg(s,150),`${s[0]} · ${s[1]}`,()=>{play('ar-s'+(i+1),s[0]);setTimeout(()=>say(s[1],'en'),1400)})})));
+board('ar',`<span style="color:#ff6b35">ا</span>${pic('1f407',140)}`,'ألف · أرنب',()=>{});board('en',`<span style="color:#ff6b35">Aa</span>${pic('1f34e',140)}`,'A is for Apple',()=>{});
+board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:#e53935;display:inline-block"></span>`,'أحمر · Red',()=>{});board('shapes',shapeSvg(SH[0],150),'دائرة · Circle',()=>{});
+$$('[data-again]').forEach(b=>{});
+
+/* ---------- game ---------- */
+const MODES={ar:['الحروف العربية',AR.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[1],l:'ar',k:'ar-ln'+(i+1)}))],num:['الأرقام',ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b>`,s:n[1],l:'ar',k:'ar-n'+(i+1)}))],col:['الألوان',COL.map((c,i)=>({h:`<span style="width:90px;height:90px;border-radius:50%;background:${c[2]};border:3px solid #ccc"></span>`,s:c[0],l:'ar',k:'ar-c'+(i+1)}))],sh:['الأشكال',SH.map((s,i)=>({h:shapeSvg(s,96),s:s[0],l:'ar',k:'ar-s'+(i+1)}))],en:['English',EN.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[0],l:'en'}))]};
+let mode='ar',ans=null,stars=0,locked=false;
+$('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="btn" data-m="${k}" aria-pressed="${k===mode}">${v[0]}</button>`).join('');
+$('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#modes .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));newQ(true)};
+function ask(){if(ans&&ans.k&&REC.has(ans.k)){play(ans.k,ans.s);return}if(ans)say(ans.l==='en'?`Where is ${ans.s}?`:`أين ${ans.s}؟`,ans.l)}
+const ch=$('#cheer');let chT;function cheer(){ch.querySelector('img').src=Math.random()<.5?'img/samsoom-h.webp':'img/tota-h.webp';ch.classList.add('on');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),1600)}
+function newQ(speak){const pool=MODES[mode][1].slice().sort(()=>Math.random()-.5).slice(0,4);ans=pool[Math.floor(Math.random()*4)];locked=false;
+  $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
+$('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
+  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;cheer();say(ans.l==='en'?'Great job!':'أحسنت! ممتاز',ans.l);setTimeout(()=>newQ(true),1800)}
+  else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
+$('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);newQ(false);
+
+/* ---------- downloads ---------- */
+function showImg(url){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><img src="${url}" alt="الصورة"><p>اضغط مطوّلاً على الصورة (أو بالزر الأيمن) لحفظها أو طباعتها.</p><button class="btn main">إغلاق</button></div>`;m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()};document.body.append(m)}
+async function savePng(canvas,name){const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+  if(D){try{await D.save({filename:name,data:blob});toast('تم الحفظ');return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}
+  if(STANDALONE){dl(blob,name);return}showImg(URL.createObjectURL(blob))}
+function svgToCanvas(svgStr,size=1200){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,size,size);x.drawImage(img,0,0,size,size);res(c)};img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgStr)})}
+
+/* ---------- drawing ---------- */
+const PAL=['#212121','#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#f06292','#795548','#4fc3f7','#9e9e9e','#ffffff'];
+const cv=$('#cv'),cx=cv.getContext('2d');let pen='#e53935',size=14,undo=[],down=false,last=null;
+function blank(){cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)}blank();
+$('#dTools').innerHTML=PAL.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-pressed="${c===pen}" aria-label="لون"></button>`).join('')+[6,14,28].map(s=>`<button class="size" data-s="${s}" aria-pressed="${s===size}" aria-label="حجم القلم"><span style="width:${s/1.3+4}px;height:${s/1.3+4}px"></span></button>`).join('')+`<button class="btn" data-c="eraser">ممحاة</button>`;
+$('#dTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){size=+b.dataset.s;$$('#dTools .size').forEach(x=>x.setAttribute('aria-pressed',x===b))}else{pen=b.dataset.c==='eraser'?'#ffffff':b.dataset.c;$$('#dTools [data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+function snap(){undo.push(cx.getImageData(0,0,cv.width,cv.height));if(undo.length>25)undo.shift()}
+cv.addEventListener('pointerdown',e=>{snap();down=true;last=pt(e);cv.setPointerCapture(e.pointerId);line(last,last)});
+cv.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);line(last,p);last=p});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>down=false));
+function line(a,b){cx.strokeStyle=pen;cx.lineWidth=size;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
+$('#dUndo').onclick=()=>{const d=undo.pop();if(d)cx.putImageData(d,0,0)};
+$('#dClear').onclick=()=>{snap();blank()};
+function bgImage(src){snap();blank();const r=Math.min(cv.width/src.width,cv.height/src.height),w=src.width*r,h=src.height*r;cx.drawImage(src,(cv.width-w)/2,(cv.height-h)/2,w,h)}
+$('#dBg').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>bgImage(img);img.src=URL.createObjectURL(f);e.target.value=''};
+$('#dSave').onclick=()=>savePng(cv,'رسمتي.png');
+
+/* ---------- colouring book ---------- */
+const R='class="r" fill="#fff"';
+const rays=Array.from({length:8},(_,k)=>{const a=k*Math.PI/4,p=(d,o)=>(150+d*Math.cos(a+o)).toFixed(1)+','+(150+d*Math.sin(a+o)).toFixed(1);return `<polygon ${R} points="${p(70,-.2)} ${p(128,0)} ${p(70,.2)}"/>`}).join('');
+const petals=Array.from({length:6},(_,k)=>`<ellipse ${R} cx="150" cy="72" rx="24" ry="34" transform="rotate(${k*60} 150 120)"/>`).join('');
+const TPL=[
+ ['شمس',rays+`<circle ${R} cx="150" cy="150" r="62"/><circle fill="#222" cx="130" cy="140" r="6"/><circle fill="#222" cx="170" cy="140" r="6"/><path d="M125 170q25 22 50 0" fill="none"/>`],
+ ['بيت',`<rect ${R} x="188" y="70" width="28" height="55"/><polygon ${R} points="50,148 150,58 250,148"/><rect ${R} x="70" y="146" width="160" height="124"/><rect ${R} x="128" y="200" width="44" height="70"/><rect ${R} x="84" y="166" width="34" height="34"/><rect ${R} x="182" y="166" width="34" height="34"/><rect ${R} x="10" y="268" width="280" height="22"/>`],
+ ['سمكة',`<polygon ${R} points="215,150 280,98 280,202"/><polygon ${R} points="120,104 160,62 178,108"/><ellipse ${R} cx="135" cy="150" rx="90" ry="58"/><circle ${R} cx="82" cy="135" r="12"/><path d="M150 110q22 40 0 80" fill="none"/><circle ${R} cx="40" cy="70" r="10"/><circle ${R} cx="58" cy="40" r="7"/>`],
+ ['تفاحة',`<rect ${R} x="144" y="50" width="12" height="48" rx="5"/><ellipse ${R} cx="185" cy="68" rx="28" ry="13" transform="rotate(-30 185 68)"/><path ${R} d="M150 98C110 70 52 95 58 165c6 66 58 102 92 82 34 20 86-16 92-82 6-70-52-95-92-67z"/><ellipse ${R} cx="105" cy="140" rx="12" ry="24" transform="rotate(20 105 140)"/>`],
+ ['زهرة',`<rect ${R} x="143" y="150" width="14" height="140"/><ellipse ${R} cx="115" cy="225" rx="32" ry="13" transform="rotate(-30 115 225)"/><ellipse ${R} cx="185" cy="205" rx="32" ry="13" transform="rotate(30 185 205)"/>`+petals+`<circle ${R} cx="150" cy="120" r="28"/>`],
+ ['بالون',`<path d="M150 222q-25 30 0 70" fill="none"/><ellipse ${R} cx="150" cy="118" rx="72" ry="88"/><polygon ${R} points="138,222 162,222 150,206"/><ellipse ${R} cx="120" cy="85" rx="12" ry="22" transform="rotate(25 120 85)"/>`],
+ ['سيارة',`<polygon ${R} points="82,150 112,96 196,96 228,150"/><polygon ${R} points="102,146 122,106 148,106 148,146"/><polygon ${R} points="158,146 158,106 188,106 210,146"/><rect ${R} x="30" y="146" width="240" height="62" rx="16"/><circle ${R} cx="90" cy="212" r="28"/><circle ${R} cx="210" cy="212" r="28"/><circle ${R} cx="90" cy="212" r="10"/><circle ${R} cx="210" cy="212" r="10"/><rect ${R} x="250" y="160" width="20" height="14"/>`],
+ ['نجمة',`<polygon ${R} points="${star(150,158,130,55)}"/><circle fill="#222" cx="130" cy="150" r="7"/><circle fill="#222" cx="170" cy="150" r="7"/><path d="M130 180q20 16 40 0" fill="none"/>`],
+ ['قلب',`<path ${R} d="M150 270C60 200 20 155 20 100 20 60 52 30 90 30c28 0 48 16 60 38 12-22 32-38 60-38 38 0 70 30 70 70 0 55-40 100-130 170z"/><path ${R} d="M150 215C110 185 85 160 85 132c0-18 14-32 32-32 15 0 26 9 33 22 7-13 18-22 33-22 18 0 32 14 32 32 0 28-25 53-65 83z"/>`]
+];
+const tplSvg=(i,w='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" ${w}><rect width="300" height="300" fill="#fff"/><g stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${TPL[i][1]}</g></svg>`;
+let cur=0,fill='#e53935',pu=[];
+$('#thumbs').innerHTML=TPL.map((t,i)=>`<button data-t="${i}" aria-pressed="${i===0}" aria-label="${t[0]}">${tplSvg(i)}</button>`).join('');
+$('#thumbs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;cur=+b.dataset.t;$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadTpl()};
+function loadTpl(){$('#pBox').innerHTML=tplSvg(cur);pu=[]}loadTpl();
+$('#pPal').innerHTML=PAL.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-pressed="${c===fill}" aria-label="لون"></button>`).join('');
+$('#pPal').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;fill=b.dataset.c;$$('#pPal .sw').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#pBox').onclick=e=>{const r=e.target.closest('.r');if(!r)return;pu.push([r,r.getAttribute('fill')]);r.setAttribute('fill',fill)};
+$('#pUndo').onclick=()=>{const u=pu.pop();if(u)u[0].setAttribute('fill',u[1])};
+$('#pClear').onclick=loadTpl;
+$('#pSave').onclick=async()=>{const s=$('#pBox svg').outerHTML;savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
+
+/* ---------- parents ---------- */
+$('#pg').innerHTML=TPL.map((t,i)=>`<div class="pc">${tplSvg(i)}<span>${t[0]}</span><button class="btn main" data-d="${i}">تنزيل للطباعة</button></div>`).join('');
+$('#pg').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.d;savePng(await svgToCanvas(tplSvg(i)),`صفحة تلوين ${TPL[i][0]}.png`)};
+let srcImg=null;const co=$('#cOut');
+function convert(){if(!srcImg)return;const sc=Math.min(1,1200/Math.max(srcImg.width,srcImg.height)),w=Math.round(srcImg.width*sc),h=Math.round(srcImg.height*sc);
+  co.width=w;co.height=h;const x=co.getContext('2d');x.filter='blur(1.5px)';x.drawImage(srcImg,0,0,w,h);x.filter='none';
+  const d=x.getImageData(0,0,w,h),p=d.data,g=new Float32Array(w*h);for(let i=0;i<w*h;i++)g[i]=.3*p[i*4]+.59*p[i*4+1]+.11*p[i*4+2];
+  const th=200-$('#cTh').value,o=x.createImageData(w,h);
+  for(let y=1;y<h-1;y++)for(let X=1;X<w-1;X++){const k=y*w+X;
+    const gx=-g[k-w-1]-2*g[k-1]-g[k+w-1]+g[k-w+1]+2*g[k+1]+g[k+w+1],gy=-g[k-w-1]-2*g[k-w]-g[k-w+1]+g[k+w-1]+2*g[k+w]+g[k+w+1];
+    const v=Math.hypot(gx,gy)>th?0:255;o.data[k*4]=o.data[k*4+1]=o.data[k*4+2]=v;o.data[k*4+3]=255}
+  for(let i=0;i<w;i++){[i,(h-1)*w+i].forEach(k=>{o.data.fill(255,k*4,k*4+4)})}
+  for(let y=0;y<h;y++){[y*w,y*w+w-1].forEach(k=>{o.data.fill(255,k*4,k*4+4)})}
+  x.putImageData(o,0,0)}
+$('#cIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{srcImg=img;$('#conv').hidden=false;convert()};img.src=URL.createObjectURL(f);e.target.value=''};
+$('#cTh').oninput=convert;
+$('#cSave').onclick=()=>savePng(co,'صفحة تلوين من صورتي.png');
+$('#cDraw').onclick=()=>{bgImage(co);location.hash='#draw'};
+
+
+/* ---------- Quran ---------- */
+const SUR=[
+ ['fatiha','الفاتحة',['بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ','ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ','ٱلرَّحْمَٰنِ ٱلرَّحِيمِ','مَٰلِكِ يَوْمِ ٱلدِّينِ','إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ','صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ']],
+ ['ikhlas','الإخلاص',['قُلْ هُوَ ٱللَّهُ أَحَدٌ','ٱللَّهُ ٱلصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ']],
+ ['falaq','الفلق',['قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ','مِن شَرِّ مَا خَلَقَ','وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ','وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ','وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ']],
+ ['nas','الناس',['قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ','مَلِكِ ٱلنَّاسِ','إِلَٰهِ ٱلنَّاسِ','مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ','ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ','مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ']],
+ ['kawthar','الكوثر',['إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ','فَصَلِّ لِرَبِّكَ وَٱنْحَرْ','إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ']],
+ ['asr','العصر',['وَٱلْعَصْرِ','إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ','إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ']],
+ ['nasr','النصر',['إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ','وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا','فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا']]];
+const AN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let qs=0;
+$('#surs').innerHTML=SUR.map((x,i)=>`<button class="btn" data-q="${i}" aria-pressed="${i===0}">سورة ${x[1]}</button>`).join('');
+function showSura(i){qs=i;const x=SUR[i];$('#qName').textContent='سورة '+x[1];$('#qBasm').hidden=x[0]==='fatiha';
+  $('#qAyat').innerHTML=x[2].map((a,n)=>`<span class="aya" data-n="${n+1}">${a} ﴿${AN(n+1)}﴾</span>`).join(' ');
+  const has=REC.has('q-'+x[0])||REC.has('q-'+x[0]+'-1');$('#qNote').textContent=has?'':'التلاوة بصوت المعلّم ستُضاف قريباً إن شاء الله.';$('#qAll').hidden=!REC.has('q-'+x[0])}
+$('#surs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$$('#surs .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));showSura(+b.dataset.q)};
+function recOnly(key){if(REC.has(key)){play(key,'');return true}toast('التلاوة بصوت المعلّم ستُضاف قريباً');return false}
+$('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;$$('.aya.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');recOnly(`q-${SUR[qs][0]}-${a.dataset.n}`)};
+$('#qAll').onclick=()=>recOnly('q-'+SUR[qs][0]);
+showSura(0);
+
+/* ---------- Duas ---------- */
+const DUA=[['1f37d','قبل الطعام','بِسْمِ اللَّهِ'],['1f60b','بعد الطعام','الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ'],['1f6cc','قبل النوم','بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا'],['1f305','عند الاستيقاظ','الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ'],['1f6bd','دخول الخلاء','اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ'],['1f6bd','الخروج من الخلاء','غُفْرَانَكَ'],['1f6aa','الخروج من البيت','بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'],['1f54c','دخول المسجد','اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ'],['1f455','لبس الثوب','الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ'],['1f927','عند العطاس','الْحَمْدُ لِلَّهِ'],['1f44b','السلام','السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ'],['1f4da','قبل التعلّم','رَبِّ زِدْنِي عِلْمًا']];
+$('#duaG').innerHTML=DUA.map((d,i)=>`<button class="dua" data-d="${i}">${pic(d[0],58)}<b>${d[1]}</b><p>${d[2]}</p></button>`).join('');
+$('#duaG').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k='d-'+(+b.dataset.d+1);if(REC.has(k))play(k,'');else toast('الدعاء بصوت المعلّم سيُضاف قريباً')};
+
+/* ---------- videos ---------- */
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const DEF=[['أنشودة الحروف العربية','أنشودة الحروف العربية للأطفال'],['الأرقام العربية للأطفال','تعليم الأرقام العربية للأطفال'],['ABC Song','ABC song for kids'],['Numbers song 1–10','numbers song 1 to 10 for kids'],['الألوان بالعربي والإنجليزي','تعليم الألوان للأطفال عربي انجليزي'],['الأشكال للأطفال','تعليم الأشكال الهندسية للأطفال'],['سور قصيرة للأطفال','تحفيظ قصار السور للأطفال'],['أذكار الصباح للأطفال','أذكار الأطفال أناشيد']].map(v=>({t:v[0],u:yt(v[1]),def:1}));
+let mine=[];try{mine=JSON.parse(localStorage.getItem('rawdati-videos')||'[]').filter(v=>/^https:\/\//.test(v.u))}catch(e){}
+function renderV(){$('#vids').innerHTML=[...mine.map((v,i)=>({...v,i})),...DEF].map(v=>`<div class="vid-wrap"><a class="vid" href="${esc(v.u)}" target="_blank" rel="noopener"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>${esc(v.t)}<small>${v.def?'نتائج بحث في يوتيوب':'فيديو أضافه ولي الأمر'}</small></span></a>${v.def?'':`<button class="x" data-x="${v.i}" aria-label="حذف">×</button>`}</div>`).join('')}
+renderV();
+$('#vids').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;mine.splice(+b.dataset.x,1);try{localStorage.setItem('rawdati-videos',JSON.stringify(mine))}catch(e){}renderV()};
+$('#vForm').onsubmit=e=>{e.preventDefault();const t=$('#vT').value.trim(),u=$('#vU').value.trim();
+  if(!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u)){$('#vMsg').textContent='الرابط يجب أن يكون من يوتيوب ويبدأ بـ https://';return}
+  mine.unshift({t,u});try{localStorage.setItem('rawdati-videos',JSON.stringify(mine))}catch(e){}$('#vMsg').textContent='تمت إضافة الفيديو. (يُحفظ على هذا الجهاز فقط)';e.target.reset();renderV()};
+
+$('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);toast('تم نسخ الرابط')}catch(e){const r=document.createRange();r.selectNodeContents($('#siteLink'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('الرابط محدّد، انسخه يدوياً')}};
+
+/* ---------- kindergarten plan ---------- */
+const MON=['سبتمبر','أكتوبر','نوفمبر','ديسمبر','فبراير','مارس','أبريل','مايو'];
+const RG=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const PLAN={
+ bus:{name:'البستان',m:[
+  {ar:RG(0,3),arn:[1,2],en:[0,1],col:[0,2],sh:[0],q:[0],d:[0,1]},
+  {ar:RG(4,7),arn:[3,4],en:[2,3],col:[1],sh:[1],q:[0],d:[10]},
+  {ar:RG(8,10),arn:[5],en:[4,5],col:[3],sh:[2],q:[1],d:[2,3]},
+  {ar:RG(11,13),en:[],col:[],sh:[],q:[4],d:[11],note:'مراجعة ما سبق: الأرقام ١–٥ والألوان والأشكال'},
+  {ar:RG(14,17),arn:[6,7],en:[6,7],col:[4],sh:[3],q:[5],d:[4,5]},
+  {ar:RG(18,21),arn:[8],en:[8,9],col:[5,6],sh:[4],q:[5],d:[6]},
+  {ar:RG(22,24),arn:[9,10],en:[10,11],col:[7,8],sh:[5],q:[],d:[7]},
+  {ar:RG(25,27),col:[9],d:[9],note:'مراجعة شاملة لكل ما تعلّمناه'}]},
+ tam:{name:'التمهيدي',m:[
+  {ar:RG(0,4),arn:[1,2,3],en:RG(0,3),col:[0,1,2],sh:[0,1],q:[0],d:[0,1]},
+  {ar:RG(5,9),arn:[4,5],en:RG(4,7),enn:[1,2,3],col:[3,4],sh:[2,3],q:[1],d:[2,3]},
+  {ar:RG(10,14),arn:[6,7],en:RG(8,11),enn:[4,5],col:[5,6],sh:[4],q:[2],d:[4,5]},
+  {ar:RG(15,17),arn:[8],en:[12,13],enn:[6],col:[7],sh:[5],q:[3],d:[6],note:'مراجعة الفصل الأول'},
+  {ar:RG(18,21),arn:[9,10],en:RG(14,17),enn:[7,8],col:[8,9],sh:[6],q:[4],d:[7,8]},
+  {ar:RG(22,25),en:RG(18,21),enn:[9,10],col:[10,11],sh:[7],q:[5],d:[9,10]},
+  {ar:[26,27],en:RG(22,25),q:[6],d:[11]},
+  {note:'مراجعة شاملة لكل ما تعلّمناه، والاستعداد للصف الأول'}]}};
+function nowIdx(){const m=new Date().getMonth();return {8:0,9:1,10:2,11:3,0:3,1:4,2:5,3:6,4:7}[m]??0}
+const chp=(h,href)=>`<a class="chip" href="${href}">${h}</a>`;
+function rows(x){const r=[];const add=(t,a)=>{if(a&&a.length)r.push(`<div class="prow"><span>${t}</span>${a.join('')}</div>`)};
+  add('الحروف العربية',(x.ar||[]).map(i=>chp(AR[i][0],'#ar')));
+  add('الأرقام العربية',(x.arn||[]).map(n=>chp(ARN[n-1][0],'#ar')));
+  add('English',(x.en||[]).map(i=>chp(`<span dir="ltr">${EN[i][0]}</span>`,'#en')));
+  add('Numbers',(x.enn||[]).map(n=>chp(n,'#en')));
+  add('الألوان',(x.col||[]).map(i=>chp(`<i style="background:${COL[i][2]}"></i>${COL[i][0]}`,'#colors')));
+  add('الأشكال',(x.sh||[]).map(i=>chp(SH[i][0],'#shapes')));
+  add('السورة',(x.q||[]).map(i=>chp('سورة '+SUR[i][1],'#quran')));
+  add('الدعاء',(x.d||[]).map(i=>chp(DUA[i][1],'#duas')));
+  if(x.note)r.push(`<div class="prow rev">${x.note}</div>`);return r.join('')}
+let lvl='bus';try{lvl=localStorage.getItem('rawdati-level')||'bus'}catch(e){}
+function setLvl(l){lvl=l;try{localStorage.setItem('rawdati-level',l)}catch(e){}
+  $$('#lvlS .btn,#lvlK .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));renderKg();renderNow()}
+function renderKg(){const P=PLAN[lvl],n=nowIdx();let h='';
+  [[0,'الفصل الأول (سبتمبر – ديسمبر)'],[4,'الفصل الثاني (فبراير – مايو)']].forEach(([st,t])=>{h+=`<h3 class="sem">${t}</h3><div class="mgrid">`;
+    for(let i=st;i<st+4;i++)h+=`<div class="month${i===n?' now':''}"><h3>${MON[i]}${i===n?'<span class="now-tag">هذا الشهر</span>':''}</h3>${rows(P.m[i])}</div>`;h+='</div>'});
+  $('#kgPlan').innerHTML=h}
+function renderNow(){const c=$('#nowCard'),i=nowIdx();c.hidden=false;c.innerHTML=`<h3>دروس شهر ${MON[i]} – ${PLAN[lvl].name}</h3>`+rows(PLAN[lvl].m[i])}
+$('#lvlS').onclick=$('#lvlK').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLvl(b.dataset.l)};
+function planText(sep){const P=PLAN[lvl];const L=[['الشهر','الحروف العربية','الأرقام العربية','English','Numbers','الألوان','الأشكال','السورة','الدعاء','ملاحظة'].join(sep)];
+  P.m.forEach((x,i)=>L.push([MON[i],(x.ar||[]).map(j=>AR[j][0]).join(' '),(x.arn||[]).map(n=>ARN[n-1][0]).join(' '),(x.en||[]).map(j=>EN[j][0]).join(' '),(x.enn||[]).join(' '),(x.col||[]).map(j=>COL[j][0]).join('، '),(x.sh||[]).map(j=>SH[j][0]).join('، '),(x.q||[]).map(j=>SUR[j][1]).join('، '),(x.d||[]).map(j=>DUA[j][1]).join('، '),x.note||''].map(v=>sep===','?'"'+v+'"':v).join(sep)));return L.join('\n')}
+$('#kgCopy').onclick=async()=>{const t='خطة '+PLAN[lvl].name+' – تعلّم مع سمسوم وتوتة\n\n'+PLAN[lvl].m.map((x,i)=>MON[i]+': '+planText('|').split('\n')[i+1].split('|').slice(1).filter(Boolean).join(' / ')).join('\n');
+  try{await navigator.clipboard.writeText(t);toast('تم نسخ الخطة، الصقها في واتساب')}catch(e){toast('لم يسمح المتصفح بالنسخ')}};
+$('#kgSave').onclick=async()=>{const data='﻿'+planText(',');const name=`خطة ${PLAN[lvl].name}.csv`;
+  if(D){try{await D.save({filename:name,data});toast('تم التحميل');return}catch(e){if(e&&e.code==='declined')return}}if(STANDALONE){dl(new Blob([data],{type:'text/csv'}),name);return}toast('التحميل غير متاح هنا، استخدم «نسخ الخطة»')};
+setLvl(lvl);
+
+$('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encodeURIComponent('تعلّم مع سمسوم وتوتة – '+SITE);
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
+$('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
+/* ---------- routing ---------- */
+const PAGES=['home','learn','kg','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+addEventListener('hashchange',()=>{route();scrollTo(0,0);if(goTo){const t=$('#'+goTo);goTo=null;if(t)setTimeout(()=>t.scrollIntoView({block:'center'}),50)}});route();
+let goTo=null;$('.menu').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)goTo=a.dataset.go});
+}
+</script>
+</body>
+</html>
