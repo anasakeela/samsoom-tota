@@ -371,7 +371,7 @@ footer a{color:inherit}
 <footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><br><small>الرسوم من مكتبة Twemoji (رخصة CC-BY 4.0)</small></footer>
 <div class="toast" id="toast"></div>
 <style>.cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
-<div class="cheer" id="cheer" aria-live="polite"><img src="img/samsoom-h.webp" alt="">أحسنت!</div>
+<div class="cheer" id="cheer" aria-live="polite"><img src="img/samsoom-h.webp" alt=""><span>أحسنت!</span></div>
 
 <script>
 {
@@ -392,8 +392,8 @@ function web(text,lang){
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
 const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
-function praise(){const k=Math.random()<.5?'w-mumtaz':'w-rai3';play(k,'ممتاز')}
-let player=null;const AV='11';
+function praise(){const m=Math.random()<.5;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
+let player=null;const AV='12';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -439,11 +439,11 @@ let mode='ar',ans=null,stars=0,locked=false;
 $('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="btn" data-m="${k}" aria-pressed="${k===mode}">${v[0]}</button>`).join('');
 $('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#modes .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));newQ(true)};
 function ask(){if(ans&&ans.k&&REC.has(ans.k)){play(ans.k,ans.s,ans.l);return}if(ans)say(ans.l==='en'?`Where is ${ans.s}?`:`أين ${ans.s}؟`,ans.l)}
-const ch=$('#cheer');let chT;function cheer(){ch.querySelector('img').src=Math.random()<.5?'img/samsoom-h.webp':'img/tota-h.webp';ch.classList.add('on');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),1600)}
+const ch=$('#cheer');let chT;function cheer(t){ch.querySelector('span').textContent=t||'أحسنت!';ch.querySelector('img').src=Math.random()<.5?'img/samsoom-h.webp':'img/tota-h.webp';ch.classList.add('on');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),1600)}
 function newQ(speak){const pool=MODES[mode][1].slice().sort(()=>Math.random()-.5).slice(0,4);ans=pool[Math.floor(Math.random()*4)];locked=false;
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
-  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;cheer();praise();setTimeout(()=>newQ(true),1800)}
+  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;cheer(praise());setTimeout(()=>newQ(true),1800)}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);newQ(false);
 
@@ -556,7 +556,7 @@ async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qT
       const d=await qPlayKey(`q-${id}-${n}`,run);if(run!==qRun)return;
       if(talk&&d){if(el){el.classList.remove('on');el.classList.add('you')}qSay('🗣️ دورك! ردِّد الآية',true);await qWait(d*1000+600,run,true)}
       else await qWait(600,run)}}
-  if(run===qRun){qStopAll();{toast('أحسنت! 🌟');praise()}}}
+  if(run===qRun){qStopAll();toast(praise()+' 🌟')}}
 $('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;const k=`q-${SUR[qs][0]}-${a.dataset.n}`;if(!REC.has(k)){toast('التلاوة بصوت المعلّم ستُضاف قريباً');return}qAyat([+a.dataset.n])};
 $('#qAll').onclick=()=>{const id=SUR[qs][0];
   if(qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(()=>{if(run===qRun)qStopAll()});return}
