@@ -397,7 +397,7 @@ function board(sec,html,cap,speak){const b=$('#'+sec+' [data-big]');b.innerHTML=
 function cards(el,items){el.innerHTML=items.map((it,i)=>`<button class="c" data-i="${i}" style="${it.st||''}">${it.h}</button>`).join('');
   el.onclick=e=>{const c=e.target.closest('.c');if(!c)return;$$('.c.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');items[c.dataset.i].go()}}
 
-cards($('#arL'),AR.map((a,i)=>({h:`${pic(a[3],40)}<b style="color:${KIDS[i%8]}">${a[0]}</b><small>${a[2]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${a[0]}</span>${pic(a[3],140)}`,`${a[1]} · ${a[2]}`,()=>play('ar-l'+(i+1),`${a[1]}، ${a[2]}`))})));
+cards($('#arL'),AR.map((a,i)=>({h:`${pic(a[3],40)}<b style="color:${KIDS[i%8]}">${a[0]}</b><small>${a[2]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${a[0]}</span>${pic(a[3],140)}`,`${a[1]} · ${a[2]}`,()=>play('ar-l'+(i+1),a[1]))})));
 cards($('#arN'),ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b><small>${n[1]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${n[0]}</span>${dots(i+1,KIDS[i%8])}`,n[1],()=>play('ar-n'+(i+1),n[1]))})));
 cards($('#enL'),EN.map((a,i)=>({h:`${pic(a[2],40)}<b style="color:${KIDS[i%8]}">${a[0]}<span style="font-size:.6em">${a[0].toLowerCase()}</span></b><small>${a[1]}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${a[0]}${a[0].toLowerCase()}</span>${pic(a[2],140)}`,`${a[0]} is for ${a[1]}`,()=>say(`${a[0]}. ${a[0]} is for ${a[1]}`,'en'))})));
 cards($('#enN'),ENN.map((w,i)=>({h:`<b style="color:${KIDS[i%8]}">${i+1}</b><small>${w}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${i+1}</span>${dots(i+1,KIDS[i%8])}`,w,()=>say(w,'en'))})));
