@@ -391,7 +391,7 @@ function web(text,lang){
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
 const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(12)].map((_,i)=>'ar-c'+(i+1)),...[...Array(8)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
-let player=null;const AV='4';
+let player=null;const AV='5';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -404,7 +404,7 @@ const AR=[['ا','ألف','أرنب','1f407'],['ب','باء','بطّة','1f986'],
 const ARN=[['١','واحد'],['٢','اثنان'],['٣','ثلاثة'],['٤','أربعة'],['٥','خمسة'],['٦','ستّة'],['٧','سبعة'],['٨','ثمانية'],['٩','تسعة'],['١٠','عشرة']];
 const EN=[['A','Apple','1f34e'],['B','Ball','26bd'],['C','Cat','1f408'],['D','Dog','1f415'],['E','Egg','1f95a'],['F','Fish','1f41f'],['G','Goat','1f410'],['H','Hat','1f3a9'],['I','Ice cream','1f366'],['J','Juice','1f9c3'],['K','Kite','1fa81'],['L','Lion','1f981'],['M','Moon','1f319'],['N','Nest','1faba'],['O','Orange','1f34a'],['P','Pen','1f58a'],['Q','Queen','1f451'],['R','Rain','1f327'],['S','Sun','2600'],['T','Tree','1f333'],['U','Umbrella','2602'],['V','Van','1f690'],['W','Watch','231a'],['X','Fox','1f98a'],['Y','Yo-yo','1fa80'],['Z','Zebra','1f993']];
 const ENN=['one','two','three','four','five','six','seven','eight','nine','ten'];
-const COL=[['أحمر','Red','#e53935'],['أزرق','Blue','#1e88e5'],['أصفر','Yellow','#fdd835'],['أخضر','Green','#43a047'],['برتقالي','Orange','#fb8c00'],['بنفسجي','Purple','#8e24aa'],['وردي','Pink','#f06292'],['بنّي','Brown','#795548'],['أسود','Black','#212121'],['أبيض','White','#ffffff'],['رمادي','Gray','#9e9e9e'],['سماوي','Sky blue','#4fc3f7']];
+const COL=[['أخضر','Green','#43a047'],['أحمر','Red','#e53935'],['أصفر','Yellow','#fdd835'],['أزرق','Blue','#1e88e5'],['برتقالي','Orange','#fb8c00'],['وردي','Pink','#f06292'],['بنفسجي','Purple','#8e24aa'],['بنّي','Brown','#795548'],['أبيض','White','#ffffff'],['أسود','Black','#212121'],['رمادي','Gray','#9e9e9e'],['سماوي','Sky blue','#4fc3f7']];
 const star=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return (cx+d*Math.cos(a)).toFixed(1)+','+(cy+d*Math.sin(a)).toFixed(1)}).join(' ');
 const SH=[['دائرة','Circle','<circle cx="50" cy="50" r="42"/>','#ff6b35'],['مربّع','Square','<rect x="10" y="10" width="80" height="80" rx="4"/>','#1e88e5'],['مثلّث','Triangle','<polygon points="50,8 94,90 6,90"/>','#43a047'],['مستطيل','Rectangle','<rect x="4" y="24" width="92" height="52" rx="4"/>','#8e24aa'],['نجمة','Star',`<polygon points="${star(50,54,46,19)}"/>`,'#fdd835'],['قلب','Heart','<path d="M50 90C20 66 5 50 5 32 5 17 17 7 30 7c10 0 17 6 20 14 3-8 10-14 20-14 13 0 25 10 25 25 0 18-15 34-45 58z"/>','#e53935'],['معيّن','Diamond','<polygon points="50,4 92,50 50,96 8,50"/>','#1fb5a6'],['بيضاوي','Oval','<ellipse cx="50" cy="50" rx="46" ry="30"/>','#f06292']];
 const shapeSvg=(s,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" fill="${s[3]}">${s[2]}</svg>`;
