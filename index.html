@@ -202,6 +202,7 @@ section[hidden]{display:none}
 <section id="play" class="band" hidden><div class="wrap">
 <h2>اسمع واختر</h2><p class="lead">لعبة صغيرة: اسمع الكلمة ثم اضغط على الصورة الصحيحة.</p>
 <div class="modes" id="modes"></div>
+<div class="rng" id="rng"><b>🎯 اختبر:</b><span>من</span><select id="rFrom"></select><span>إلى</span><select id="rTo"></select><button class="btn" id="rAll">الكل</button><small id="rInfo"></small></div>
 <div class="q"><button class="btn main" id="qAgain">اسمع مرة أخرى</button><button class="btn" id="qNext">سؤال جديد</button><span class="stars" id="qStars">النجوم: 0</span></div>
 <div class="pw"><img class="pside" src="img/pair-side-l.webp" alt="سمسوم وتوتة ينظران إلى الصور"><div class="opts" id="opts"></div></div>
 </div></section>
@@ -382,6 +383,9 @@ footer a{color:inherit}
 .oops b{font-size:clamp(26px,6vw,38px);color:#e53935;white-space:nowrap}
 @keyframes oopsIn{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.08);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-40%) scale(.95);opacity:0}}
 @keyframes heartBreak{50%{transform:rotate(-12deg) scale(1.1)}}
+.rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;margin:0 0 14px;font-weight:700}
+.rng select{font:inherit;font-size:20px;font-weight:800;padding:6px 10px;border-radius:12px;border:3px solid var(--line);background:var(--bg);color:inherit;min-width:70px}
+.rng small{opacity:.7}
 .cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cele .msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffffff0;border:5px solid #ffd23f;border-radius:44px;padding:18px 40px 22px;box-shadow:0 12px 0 #0002,0 0 0 12px #ffffff80;animation:celePop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
 .cele .msg b{font-size:clamp(70px,16vw,130px);line-height:1;font-weight:800;color:#ff6b35;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 6px 0 #0002,0 0 30px #fff}
@@ -475,15 +479,25 @@ $$('[data-again]').forEach(b=>{});
 const MODES={ar:['الحروف العربية',AR.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[1],l:'ar',k:'ar-ln'+(i+1)}))],num:['الأرقام',ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b>`,s:n[1],l:'ar',k:'ar-n'+(i+1)}))],col:['الألوان',COL.map((c,i)=>({h:`<span style="width:90px;height:90px;border-radius:50%;background:${c[2]};border:3px solid #ccc"></span>`,s:c[0],l:'ar',k:'ar-c'+(i+1)}))],sh:['الأشكال',SH.map((s,i)=>({h:shapeSvg(s,96),s:s[0],l:'ar',k:'ar-s'+(i+1)}))],en:['English',EN.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[0],l:'en',k:'en-l'+(i+1)}))]};
 let mode='ar',ans=null,stars=0,locked=false;
 $('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="btn" data-m="${k}" aria-pressed="${k===mode}">${v[0]}</button>`).join('');
-$('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#modes .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));newQ(true)};
+$('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#modes .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));rngUI();newQ(true)};
 function ask(){if(ans&&ans.k&&REC.has(ans.k)){play(ans.k,ans.s,ans.l);return}if(ans)say(ans.l==='en'?`Where is ${ans.s}?`:`أين ${ans.s}؟`,ans.l)}
 const ch=$('#cheer');let chT;function cheer(t){ch.querySelector('span').textContent=t||'أحسنت!';ch.querySelector('img').src=Math.random()<.5?'img/samsoom-h.webp':'img/tota-h.webp';ch.classList.add('on');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),1600)}
-function newQ(speak){const pool=MODES[mode][1].slice().sort(()=>Math.random()-.5).slice(0,4);ans=pool[Math.floor(Math.random()*4)];locked=false;
+const LBL={ar:AR.map(a=>a[0]),num:ARN.map(n=>n[0]),col:COL.map(c=>c[0]),sh:SH.map(x=>x[0]),en:EN.map(a=>a[0])};
+let RNG={};try{RNG=JSON.parse(localStorage.getItem('st-range')||'{}')}catch(e){}
+const rget=()=>{const n=MODES[mode][1].length;let [f,t]=RNG[mode]||[0,n-1];f=Math.max(0,Math.min(f,n-1));t=Math.max(0,Math.min(t,n-1));if(f>t)[f,t]=[t,f];return[f,t]};
+function rngUI(){const lb=LBL[mode]||MODES[mode][1].map(x=>x.s),[f,t]=rget(),o=lb.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+  $('#rFrom').innerHTML=o;$('#rTo').innerHTML=o;$('#rFrom').value=f;$('#rTo').value=t;const D=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);$('#rInfo').textContent=`(${D(t-f+1)} من ${D(lb.length)})`}
+function rset(){RNG[mode]=[+$('#rFrom').value,+$('#rTo').value];try{localStorage.setItem('st-range',JSON.stringify(RNG))}catch(e){}rngUI();newQ(true)}
+$('#rFrom').onchange=$('#rTo').onchange=rset;$('#rAll').onclick=()=>{delete RNG[mode];try{localStorage.setItem('st-range',JSON.stringify(RNG))}catch(e){}rngUI();newQ(true)};
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);let lastAns=null;
+function newQ(speak){const all=MODES[mode][1],[f,t]=rget(),inR=all.slice(f,t+1);let cand=inR.length>1?inR.filter(x=>x!==lastAns):inR;
+  ans=cand[Math.floor(Math.random()*cand.length)];lastAns=ans;const others=shuf(inR.filter(x=>x!==ans)).slice(0,3);
+  if(others.length<3)others.push(...shuf(all.filter(x=>!inR.includes(x))).slice(0,3-others.length));const pool=shuf([ans,...others]);locked=false;
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
   if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise());setTimeout(()=>newQ(true),2600)}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
-$('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);newQ(false);
+$('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);rngUI();newQ(false);
 
 /* ---------- downloads ---------- */
 function showImg(url){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><img src="${url}" alt="الصورة"><p>اضغط مطوّلاً على الصورة (أو بالزر الأيمن) لحفظها أو طباعتها.</p><button class="btn main">إغلاق</button></div>`;m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()};document.body.append(m)}
