@@ -438,7 +438,7 @@ function web(text,lang){
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=.8;
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
-const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...['big','strong','fast','tall','happy','clean','up','front','open','full','man','girl','near','stand','pretty','night','few','cold'].flatMap(x=>['op-'+x+'-a','op-'+x+'-b']),...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
+const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...['big','fat','strong','fast','tall','happy','clean','up','front','open','full','man','girl','near','stand','pretty','night','few','cold'].flatMap(x=>['op-'+x+'-a','op-'+x+'-b']),...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
 function oops(card,en){const o=document.querySelector('.oops');if(o)o.remove();card.querySelectorAll('.xmark').forEach(x=>x.remove());
   const x=document.createElement('span');x.className='xmark';x.innerHTML='<img src="img/274c.svg" alt="">';card.appendChild(x);setTimeout(()=>x.remove(),1400);
   const d=document.createElement('div');d.className='oops';d.innerHTML=`<div class="ic"><img src="img/1f494.svg" alt=""><img src="img/1f620.svg" alt=""></div><b>${en?'Try again':'حاول مرة أخرى'}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
@@ -451,7 +451,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
 let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
-let player=null;const AV='13';
+let player=null;const AV='14';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -669,6 +669,7 @@ const sit=(s)=>s?`<svg viewBox="0 0 100 130" width="100%" height="100%"><line x1
 const many=(n)=>{const pos=n?[[30,40],[70,40]]:[[18,22],[50,22],[82,22],[34,50],[66,50],[18,78],[50,78],[82,78]];return `<svg viewBox="0 0 100 100" width="100%" height="100%">${pos.map(([x,y])=>`<image href="img/1f34e.svg" x="${x-(n?18:12)}" y="${y-(n?18:12)}" width="${n?36:24}" height="${n?36:24}"/>`).join('')}</svg>`};
 const photo=(f)=>`<img src="img/${f}" alt="" style="height:100%;width:auto;max-width:100%;object-fit:contain">`;
 const OPP=[['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
+ ['fat','سمين',kid(46,64,'#43a047'),'نحيف',kid(46,20,'#43a047')],
  ['strong','قوي',em('1f4aa'),'ضعيف',em('1f62b')],
  ['fast','سريع',em('1f407'),'بطيء',em('1f422')],
  ['tall','طويل',kid(70,30,'#1e88e5'),'قصير',kid(22,30,'#1e88e5')],
