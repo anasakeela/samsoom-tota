@@ -46,7 +46,6 @@ nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var
 <header><div class="top"><a href="#home" class="ava" aria-label="الرئيسية"><img src="img/samsoom-h.webp" alt="سمسوم"><img src="img/tota-h.webp" alt="توتة"></a><div><h1>تعلّم مع سمسوم وتوتة</h1><p>ألمس البطاقة… أسمعها… وأتعلّم</p></div></div></header>
 <nav><div class="row" id="tabs">
 <a href="#home"><i style="background:#1d2440"></i>الرئيسية</a>
-<a href="#learn"><i style="background:#ff6b35"></i>ركن الطالب</a>
 <a href="#ar"><i style="background:#ff6b35"></i>الحروف والأرقام العربية</a>
 <a href="#en"><i style="background:#1fb5a6"></i>English ABC 123</a>
 <a href="#colors"><i style="background:#e53935"></i>الألوان</a>
@@ -118,28 +117,13 @@ section[hidden]{display:none}
 </style>
 <section id="home" class="band"><div class="wrap hero">
 <div class="stage">
-<div class="txt"><h2>أهلاً بك! تعال نتعلّم ونلعب معاً</h2><p>للأطفال في سنّ البستان والروضة. اضغط لتبدأ!</p></div>
+<div class="txt"><h2>أهلاً بك! تعال نتعلّم ونلعب معاً</h2><p>للأطفال في سنّ البستان والروضة. اختر من الأسفل ما تحب أن تتعلّمه!</p></div>
 <div class="pair"><div class="in"><img src="img/pair-stand.webp" alt="سمسوم وتوتة" width="612" height="900">
 <span class="bub" style="--c:#1fb5a6;left:34%;top:-46px">أنا سمسوم</span><span class="bub t" style="--c:#f06292;left:75%;top:calc(11% - 46px)">وأنا توتة</span></div></div>
 </div>
-<div class="who">
-<a href="#learn" class="wc st"><span class="wimg"><img src="img/samsoom-full.webp" alt=""><img src="img/tota-full.webp" alt=""></span><span><b>هيّا نتعلّم!</b><small>ألعب وأتعلّم الحروف والأرقام والألوان والسور</small></span></a>
 </div>
-</div></section>
-
-<style>
-.lvl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.lvl .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.month{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 18px;margin-bottom:20px}
-.month h3{margin:0 0 8px;font-size:22px}
-.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
-.prow>span:first-child{min-width:7.5em;color:var(--mute);font-weight:700;font-size:15px}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
-.chip i{width:18px;height:18px;border-radius:50%;border:2px solid #0002;display:inline-block}
-.rev{color:var(--acc);font-weight:800}
-</style>
-<section id="learn" class="band" hidden><div class="wrap">
-<h2>ركن الطالب</h2><p class="lead">اختر صفّك لترى دروس هذا الشهر، أو العب في أي قسم.</p>
+<div class="wrap" style="margin-top:22px">
+<h2>ماذا نتعلّم اليوم؟</h2><p class="lead">اختر صفّك لترى دروس هذا الشهر، أو العب في أي قسم.</p>
 <div class="lvl" id="lvlS"><button class="btn" data-l="bus">البستان</button><button class="btn" data-l="tam">التمهيدي</button></div>
 <div class="month" id="nowCard" hidden></div>
 <div class="menu">
@@ -158,6 +142,18 @@ section[hidden]{display:none}
 <a href="#parents" style="--c:#6d4c41"><img src="img/1f46a.svg" alt="">ركن ولي الأمر</a>
 </div>
 </div></section>
+
+<style>
+.lvl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.lvl .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.month{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 18px;margin-bottom:20px}
+.month h3{margin:0 0 8px;font-size:22px}
+.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.prow>span:first-child{min-width:7.5em;color:var(--mute);font-weight:700;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:999px;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
+.chip i{width:18px;height:18px;border-radius:50%;border:2px solid #0002;display:inline-block}
+.rev{color:var(--acc);font-weight:800}
+</style>
 
 <style>
 .kgtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -607,7 +603,7 @@ $('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encode
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
 /* ---------- routing ---------- */
-const PAGES=['home','learn','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+const PAGES=['home','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
 addEventListener('hashchange',()=>{route();scrollTo(0,0);if(goTo){const t=$('#'+goTo);goTo=null;if(t)setTimeout(()=>t.scrollIntoView({block:'center'}),50)}});route();
