@@ -759,6 +759,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('#modes .btn,#surs .btn,#qRep .btn,#rAll,#qNext,#qAll,#qStop,.lvl .btn,.tools .btn,.qtalk'))sfx('click',.45);
   else if(t.closest('#draw button,#paint button'))sfx('pop',.4)});
 document.addEventListener('change',e=>{if(e.target.closest('#rng select'))sfx('click',.45)});
+let lastPg=location.hash;addEventListener('hashchange',()=>{if(location.hash!==lastPg){lastPg=location.hash;sfx('pop',.5)}});
 
 /* ---------- admin config: removed items, hidden sections ---------- */
 {const G={ani:['#aniG'],ar:['#arL'],num:['#arN'],en:['#enL'],enn:['#enN'],col:['#colG','#colE','#colB'],sh:['#shG'],days:['#dayA','#dayE','#dayB']};
