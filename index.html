@@ -420,6 +420,17 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 </div>
 <canvas id="trCv" width="1240" height="1754" aria-label="معاينة ورقة التتبّع" style="width:100%;max-width:520px;height:auto;border-radius:12px;box-shadow:0 10px 30px #0002;background:#fff;justify-self:center"></canvas>
 </div>
+<h3 class="sub">🧩 أوراق أنشطة للطباعة</h3>
+<div class="certf">
+<div class="cform">
+<div class="gtabs" id="wsT" style="flex-wrap:wrap;justify-content:flex-start">
+<button class="on" data-w="match">🍎 وصّل المتشابه</button><button data-w="count">🧺 عدّ واكتب</button><button data-w="big">🐘 الكبير والصغير</button><button data-w="shadow">🌑 وصّل بالظل</button><button data-w="maze">🐰 المتاهة</button>
+</div>
+<div class="tools" style="margin:0"><button class="btn" id="wsNew">🔄 ورقة جديدة</button><button class="btn main" id="wsPrint">🖨️ طباعة</button><button class="btn" id="wsSave">⬇️ تنزيل صورة</button></div>
+<p class="lead" style="margin:0">ورقة A4 جاهزة للطباعة، وكل ضغطة على «ورقة جديدة» تغيّر الصور.</p>
+</div>
+<canvas id="wsCv" width="1240" height="1754" aria-label="معاينة ورقة النشاط" style="width:100%;max-width:520px;height:auto;border-radius:12px;box-shadow:0 10px 30px #0002;background:#fff;justify-self:center"></canvas>
+</div>
 <h3 class="sub">صفحات تلوين للطباعة</h3>
 <div class="pgrid" id="pg"></div>
 <h3 class="sub">حوّل صورة إلى صفحة تلوين</h3>
@@ -966,7 +977,7 @@ window.__DATA={tabs:$$('#tabs a').map(a=>[a.getAttribute('href').slice(1),a.text
  col:['الألوان',COL.map(c=>c[0]+' / '+c[1])],sh:['الأشكال',SH.map(x=>x[0])],opp:['الأضداد',OPP.map(o=>o[1]+' ↔ '+o[3])],days:['أيام الأسبوع',DAYS.map(d=>d[0])],
  sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',[]]}};
 /* ---------- language: Arabic / English interface ---------- */
-const I18N={"✏️ أوراق تتبّع الحروف":"✏️ Letter tracing sheets","اختر الحرف":"Choose a letter","ورقة A4: الحرف كبيراً مع صورته، ثم أسطر منقّطة لتتبّع الحرف في أول الكلمة ووسطها وآخرها.":"A4 sheet: the big letter with a picture, then dotted lines to trace it at the start, middle and end of a word.","🎓 شهادة تخرّج الروضة":"🎓 Kindergarten graduation certificate","اسم الطفل":"Child's name","ولد":"Boy","بنت":"Girl","اسم الروضة":"Kindergarten name","العام الدراسي":"School year","اسم المعلّمة":"Teacher's name","🖨️ طباعة":"🖨️ Print","⬇️ تنزيل صورة":"⬇️ Download image","الألعاب":"Games","اختر لعبة، والعب وتعلّم!":"Pick a game, play and learn!","وصّل الحرف بالصورة":"Match letter & picture","وصّل بالظل":"Match the shadow","أدخل الحرف بيته":"Letter to its house","اسمع الكلمة، ثم اضغط على الصورة الصحيحة.":"Listen, then tap the right picture.","اسحب بإصبعك من الصورة إلى الحرف الذي تبدأ به، أو اضغط على الصورة ثم على الحرف.":"Drag from the picture to the letter it starts with, or tap the picture then the letter.","جولة جديدة":"New round","وصّل كل صورة ملوّنة بظلّها.":"Match each picture to its shadow.","اسحب الحرف وأدخله في البيت الذي تبدأ صورته بهذا الحرف.":"Drag the letter into the house whose picture starts with it.","حرف آخر":"Another letter","الوضع الليلي":"Night mode","الوضع النهاري":"Day mode","الأقسام":"Sections","كل الأقسام":"All sections","إغلاق":"Close","⛶ ملء الشاشة":"⛶ Full screen","🗗 تصغير":"🗗 Exit full screen","⭐ فيديوهات المعلّم":"⭐ Teacher's videos","فيديوهات مختارة من الموقع، تظهر لكل الأطفال.":"Videos chosen by the teacher, shown to all children.","👨‍👩‍👧 فيديوهات ولي الأمر":"👨‍👩‍👧 Parent's videos","يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.":"Added by the parent on this device for their child only.","لم تُضِف فيديوهات بعد. أضف رابط فيديو من يوتيوب بالأسفل.":"No videos yet. Add a YouTube link below.","حذف":"Delete","تعلّم مع سمسوم وتوتة":"Learn with Samsoom & Tota","ألمس البطاقة… أسمعها… وأتعلّم":"Tap a card… hear it… learn!","الرئيسية":"Home","الحروف العربية":"Arabic letters","English ABC":"English ABC","الأرقام 123":"Numbers 123","الألوان":"Colors","الأشكال":"Shapes","الأضداد":"Opposites","الحيوانات":"Animals","أيام الأسبوع":"Days of the week","اسمع واختر":"Listen & choose","ارسم":"Draw","لوّن":"Color in","قصار السور":"Short surahs","الأدعية":"Duas","فيديوهات":"Videos","ركن ولي الأمر":"Parents' corner","تواصل وشارك":"Contact & share",
+const I18N={"🧩 أوراق أنشطة للطباعة":"🧩 Printable activity sheets","🍎 وصّل المتشابه":"🍎 Match the same","🧺 عدّ واكتب":"🧺 Count & write","🐘 الكبير والصغير":"🐘 Big & small","🌑 وصّل بالظل":"🌑 Shadow match","🐰 المتاهة":"🐰 Maze","🔄 ورقة جديدة":"🔄 New sheet","ورقة A4 جاهزة للطباعة، وكل ضغطة على «ورقة جديدة» تغيّر الصور.":"A ready-to-print A4 sheet; each «New sheet» changes the pictures.","✏️ أوراق تتبّع الحروف":"✏️ Letter tracing sheets","اختر الحرف":"Choose a letter","ورقة A4: الحرف كبيراً مع صورته، ثم أسطر منقّطة لتتبّع الحرف في أول الكلمة ووسطها وآخرها.":"A4 sheet: the big letter with a picture, then dotted lines to trace it at the start, middle and end of a word.","🎓 شهادة تخرّج الروضة":"🎓 Kindergarten graduation certificate","اسم الطفل":"Child's name","ولد":"Boy","بنت":"Girl","اسم الروضة":"Kindergarten name","العام الدراسي":"School year","اسم المعلّمة":"Teacher's name","🖨️ طباعة":"🖨️ Print","⬇️ تنزيل صورة":"⬇️ Download image","الألعاب":"Games","اختر لعبة، والعب وتعلّم!":"Pick a game, play and learn!","وصّل الحرف بالصورة":"Match letter & picture","وصّل بالظل":"Match the shadow","أدخل الحرف بيته":"Letter to its house","اسمع الكلمة، ثم اضغط على الصورة الصحيحة.":"Listen, then tap the right picture.","اسحب بإصبعك من الصورة إلى الحرف الذي تبدأ به، أو اضغط على الصورة ثم على الحرف.":"Drag from the picture to the letter it starts with, or tap the picture then the letter.","جولة جديدة":"New round","وصّل كل صورة ملوّنة بظلّها.":"Match each picture to its shadow.","اسحب الحرف وأدخله في البيت الذي تبدأ صورته بهذا الحرف.":"Drag the letter into the house whose picture starts with it.","حرف آخر":"Another letter","الوضع الليلي":"Night mode","الوضع النهاري":"Day mode","الأقسام":"Sections","كل الأقسام":"All sections","إغلاق":"Close","⛶ ملء الشاشة":"⛶ Full screen","🗗 تصغير":"🗗 Exit full screen","⭐ فيديوهات المعلّم":"⭐ Teacher's videos","فيديوهات مختارة من الموقع، تظهر لكل الأطفال.":"Videos chosen by the teacher, shown to all children.","👨‍👩‍👧 فيديوهات ولي الأمر":"👨‍👩‍👧 Parent's videos","يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.":"Added by the parent on this device for their child only.","لم تُضِف فيديوهات بعد. أضف رابط فيديو من يوتيوب بالأسفل.":"No videos yet. Add a YouTube link below.","حذف":"Delete","تعلّم مع سمسوم وتوتة":"Learn with Samsoom & Tota","ألمس البطاقة… أسمعها… وأتعلّم":"Tap a card… hear it… learn!","الرئيسية":"Home","الحروف العربية":"Arabic letters","English ABC":"English ABC","الأرقام 123":"Numbers 123","الألوان":"Colors","الأشكال":"Shapes","الأضداد":"Opposites","الحيوانات":"Animals","أيام الأسبوع":"Days of the week","اسمع واختر":"Listen & choose","ارسم":"Draw","لوّن":"Color in","قصار السور":"Short surahs","الأدعية":"Duas","فيديوهات":"Videos","ركن ولي الأمر":"Parents' corner","تواصل وشارك":"Contact & share",
 "أهلاً بك! تعال نتعلّم ونلعب معاً":"Welcome! Let's learn and play together","هنا نتعلّم الأساسيات: الحروف والأرقام والألوان والأشكال. اختر من الأسفل!":"Here we learn the basics: letters, numbers, colors and shapes. Pick one below!","أنا سمسوم":"I'm Samsoom","وأنا توتة":"And I'm Tota","ماذا نتعلّم اليوم؟":"What shall we learn today?","اضغط على أي قسم لتبدأ التعلّم واللعب.":"Tap any section to start learning and playing.","الأرقام · 123":"Numbers · 123",
 "اضغط على الحرف لتسمع اسمه وكلمة تبدأ به.":"Tap a letter to hear its name.","الأرقام · Numbers":"Numbers","اضغط على الرقم لتسمع اسمه.":"Tap a number to hear it.","الأرقام بالعربي":"Numbers in Arabic","بالعربي والإنجليزي معاً":"Arabic and English together","الألوان · Colors":"Colors","اضغط على اللون لتسمع اسمه.":"Tap a color to hear its name.","الألوان بالعربي":"Colors in Arabic","اضغط على الحيوان لتسمع اسمه وصوته.":"Tap an animal to hear its name and sound.","أيام الأسبوع · Days":"Days of the week","اضغط على اليوم لتسمع اسمه.":"Tap a day to hear its name.","أيام الأسبوع بالعربي":"Days in Arabic","اضغط على أي صورة لتسمع الكلمة وضدّها.":"Tap a picture to hear the word and its opposite.","اضغط على الشكل لتسمع اسمه.":"Tap a shape to hear its name.",
 "لعبة صغيرة: اسمع الكلمة ثم اضغط على الصورة الصحيحة.":"A little game: listen, then tap the right picture.","الأرقام":"Numbers","🎯 اختبر:":"🎯 Test:","من":"from","إلى":"to","الكل":"All","اسمع مرة أخرى":"Listen again","سؤال جديد":"New question",
@@ -1060,6 +1071,68 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
   $('#trL').onchange=draw;
   $('#trSave').onclick=()=>cv.toBlob(b=>dl(b,'تتبع حرف '+AR[+$('#trL').value][1]+'.png'),'image/png');
   $('#trPrint').onclick=()=>{let w=$('#printCert');if(!w){w=document.createElement('div');w.id='printCert';document.body.appendChild(w)}w.innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="">`;
+    document.body.classList.add('printing','portrait');setTimeout(()=>{print();document.body.classList.remove('printing','portrait')},300)};
+  addEventListener('hashchange',()=>{if(location.hash==='#parents')draw()});if(location.hash==='#parents')draw()})();
+/* ---------- activity worksheets (A4 portrait) ---------- */
+(()=>{const cv=$('#wsCv'),x=cv.getContext('2d'),W=cv.width,H=cv.height;let T='match';
+  const FR=[['1f34e','تفّاحة'],['1f34c','موزة'],['1f347','عنب'],['1f34a','برتقالة'],['1f353','فراولة'],['1f350','إجاصة'],['1f349','بطّيخة'],['1f352','كرز'],['1f351','دُرّاق'],['1f34b','ليمونة']];
+  const AN=[['1f418','فيل'],['1f981','أسد'],['1f992','زرافة'],['1f43b','دبّ'],['1f422','سلحفاة'],['1f407','أرنب'],['1f40e','حصان'],['1f42a','جمل'],['1f411','خروف'],['1f986','بطّة'],['1f98a','ثعلب'],['1f41f','سمكة'],['1f412','قرد'],['1f415','كلب'],['1f408','قطّة']];
+  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  const ld={},load=c=>ld[c]||(ld[c]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`img/${c}.svg`}));
+  const F=(w,s)=>`${w} ${s}px "Baloo Bhaijaan 2", sans-serif`,AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  const rr=(X,Y,w,h,r,fill,stroke,lw=4)=>{x.beginPath();x.roundRect(X,Y,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}};
+  const dot=(X,Y)=>{x.fillStyle='#3D2412';x.beginPath();x.arc(X,Y,11,0,7);x.fill()};
+  const star=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;x.lineTo(X+q*Math.cos(a),Y+q*Math.sin(a))}x.fill()};
+  const shadow=(img,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0,w,h);g.globalCompositeOperation='source-in';g.fillStyle='#4a4038';g.fillRect(0,0,w,h);return c};
+  const COLS=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#f4b400'];
+  function frame(title,ins){x.setLineDash([]);x.globalCompositeOperation='source-over';x.fillStyle='#fff';x.fillRect(0,0,W,H);
+    rr(40,40,W-80,H-80,40,'#FFF8EC','#E8A33D',10);rr(62,62,W-124,H-124,30,null,'#C9A06A',3);
+    x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+    x.font=F(800,96);x.lineJoin='round';x.lineWidth=16;x.strokeStyle='#3D2412';x.strokeText(title,W/2,205);x.fillStyle='#FF8A3D';x.fillText(title,W/2,205);
+    star(170,165,34,'#F4B400');star(W-170,165,34,'#F4B400');
+    rr(170,240,W-340,74,37,'#FCE9C4','#E8A33D',3);x.fillStyle='#3D2412';x.font=F(700,40);x.fillText(ins,W/2,290);
+    x.textAlign='right';x.font=F(700,36);x.fillText('الاسم: ............................',W-120,375);x.textAlign='center'}
+  function foot(){// grass + fence
+    x.fillStyle='#9CCC65';x.beginPath();x.moveTo(64,H-150);for(let X=64;X<=W-64;X+=40)x.quadraticCurveTo(X+20,H-185,X+40,H-150);x.lineTo(W-64,H-66);x.lineTo(64,H-66);x.fill();
+    x.fillStyle='#C68B4E';for(let X=90;X<300;X+=40)x.fillRect(X,H-215,18,80);x.fillRect(80,H-195,230,12);
+    for(let X=W-300;X<W-90;X+=40)x.fillRect(X,H-215,18,80);x.fillRect(W-310,H-195,230,12);
+    [[380,'#e53935'],[460,'#f4b400'],[W-420,'#8e24aa'],[W-480,'#1e88e5']].forEach(([X,c])=>{x.fillStyle=c;for(let k=0;k<5;k++){x.beginPath();x.arc(X+14*Math.cos(k*1.256),H-150+14*Math.sin(k*1.256),9,0,7);x.fill()}x.fillStyle='#fff3';x.beginPath();x.arc(X,H-150,7,0,7);x.fill()});
+    x.fillStyle='#3D2412';x.font=F(600,26);x.fillText('تعلّم مع سمسوم وتوتة · anasakeela.github.io/samsoom-tota',W/2,H-90)}
+  async function matchSheet(pool,title,ins,sil){const items=sh(pool).slice(0,4),imgs=await Promise.all(items.map(i=>load(i[0])));const right=items.map((_,i)=>i),left=sh(right);
+    frame(title,ins);const top=430,bh=250,gap=30,bw=280;
+    right.forEach((k,r)=>{const y=top+r*(bh+gap),c=COLS[r%6];rr(W-150-bw,y,bw,bh,26,'#fff',c,6);if(imgs[k])x.drawImage(imgs[k],W-150-bw+60,y+18,160,160);x.fillStyle='#3D2412';x.font=F(700,40);x.fillText(items[k][1],W-150-bw/2,y+228);dot(W-150-bw-30,y+bh/2)});
+    left.forEach((k,r)=>{const y=top+r*(bh+gap),c=COLS[(r+2)%6];rr(150,y,bw,bh,26,'#fff',c,6);if(imgs[k]){const im=sil?shadow(imgs[k],200,200):imgs[k];x.drawImage(im,190,y+25,200,200)}dot(150+bw+30,y+bh/2)});foot()}
+  async function countSheet(){const items=sh(FR).slice(0,4),imgs=await Promise.all(items.map(i=>load(i[0])));const n=items.map(()=>1+Math.random()*5|0);
+    frame('عُدّ الفواكه','عُدّ كل نوع واكتب العدد في المربّع');
+    // basket
+    const bx=150,by=420,bw=W-300,bh=760;rr(bx,by,bw,bh,40,'#FDF1DC','#C68B4E',8);
+    const pts=[];sh(n.flatMap((c,i)=>Array(c).fill(i))).forEach(i=>{for(let t=0;t<400;t++){const X=bx+60+Math.random()*(bw-120),Y=by+60+Math.random()*(bh-120);if(pts.every(p=>Math.hypot(p[0]-X,p[1]-Y)>130)){pts.push([X,Y,i]);break}}});
+    pts.forEach(([X,Y,i])=>{if(imgs[i])x.drawImage(imgs[i],X-55,Y-55,110,110)});
+    const cw=(W-300)/4;items.forEach((it,i)=>{const cx=W-150-cw*(i+.5),y=1240;if(imgs[i])x.drawImage(imgs[i],cx-55,y,110,110);x.fillStyle='#3D2412';x.font=F(700,34);x.fillText(it[1],cx,y+150);rr(cx-60,y+175,120,110,18,'#fff',COLS[i],6)});foot()}
+  async function bigSheet(){const items=sh(AN).slice(0,5),imgs=await Promise.all(items.map(i=>load(i[0])));
+    frame('الكبير والصغير','ضع دائرة حول الصورة الكبيرة في كل سطر');const top=420,rh=225;
+    items.forEach((it,r)=>{const y=top+r*rh,big=Math.random()<.5;rr(150,y,W-300,rh-25,26,'#fff',COLS[r%6],5);
+      const pos=[W/2+230,W/2-230];[0,1].forEach(k=>{const s=(k===0)===big?175:85,cx=pos[k],cy=y+(rh-25)/2;if(imgs[r])x.drawImage(imgs[r],cx-s/2,cy-s/2,s,s)})});foot()}
+  async function mazeSheet(){const [rab,car]=await Promise.all([load('1f407'),load('1f955')]);
+    frame('المتاهة السهلة','ساعد الأرنب حتى يصل إلى الجزرة');
+    const C=7,R=7,cs=120,ox=(W-C*cs)/2,oy=590,wall=[];for(let r=0;r<R;r++){wall.push([]);for(let c=0;c<C;c++)wall[r].push({n:1,s:1,e:1,w:1,v:0})}
+    const st=[[0,C-1]];wall[0][C-1].v=1;while(st.length){const [r,c]=st[st.length-1],nb=sh([[r-1,c,'n','s'],[r+1,c,'s','n'],[r,c+1,'e','w'],[r,c-1,'w','e']]).find(([a,b])=>a>=0&&a<R&&b>=0&&b<C&&!wall[a][b].v);
+      if(!nb){st.pop();continue}const [a,b,d,o]=nb;wall[r][c][d]=0;wall[a][b][o]=0;wall[a][b].v=1;st.push([a,b])}
+    rr(ox-10,oy-10,C*cs+20,R*cs+20,16,'#EAF6DD');x.strokeStyle='#5D8A2E';x.lineWidth=12;x.lineCap='round';x.beginPath();
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const X=ox+c*cs,Y=oy+r*cs,w=wall[r][c];
+      if(w.n&&!(r===0&&c===C-1)){x.moveTo(X,Y);x.lineTo(X+cs,Y)}if(w.w){x.moveTo(X,Y);x.lineTo(X,Y+cs)}
+      if(r===R-1&&!(c===0)){x.moveTo(X,Y+cs);x.lineTo(X+cs,Y+cs)}if(c===C-1){x.moveTo(X+cs,Y);x.lineTo(X+cs,Y+cs)}}x.stroke();
+    if(rab)x.drawImage(rab,ox+(C-1)*cs+cs/2-75,oy-165,150,150);if(car)x.drawImage(car,ox+cs/2-50,oy+R*cs+8,100,100);
+    x.fillStyle='#e53935';x.beginPath();x.moveTo(ox+(C-.5)*cs,oy+10);x.lineTo(ox+(C-.5)*cs-22,oy-18);x.lineTo(ox+(C-.5)*cs+22,oy-18);x.fill();
+    x.fillStyle='#FFC94D';x.beginPath();x.arc(170,470,48,0,7);x.fill();foot()}
+  async function draw(){try{await document.fonts.load('800 80px "Baloo Bhaijaan 2"')}catch(e){}
+    if(T==='match')await matchSheet(FR,'وصّل المتشابه','وصّل كل فاكهة بالفاكهة المشابهة لها');
+    else if(T==='shadow')await matchSheet(AN,'وصّل بالظل','وصّل كل حيوان بظلّه الصحيح',1);
+    else if(T==='count')await countSheet();else if(T==='big')await bigSheet();else await mazeSheet()}
+  $$('#wsT button').forEach(b=>b.onclick=()=>{$$('#wsT button').forEach(o=>o.classList.toggle('on',o===b));T=b.dataset.w;draw()});
+  $('#wsNew').onclick=draw;
+  $('#wsSave').onclick=()=>cv.toBlob(b=>dl(b,'ورقة نشاط - '+$('#wsT .on').textContent.replace(/^\S+\s/,'')+'.png'),'image/png');
+  $('#wsPrint').onclick=()=>{let w=$('#printCert');if(!w){w=document.createElement('div');w.id='printCert';document.body.appendChild(w)}w.innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="">`;
     document.body.classList.add('printing','portrait');setTimeout(()=>{print();document.body.classList.remove('printing','portrait')},300)};
   addEventListener('hashchange',()=>{if(location.hash==='#parents')draw()});if(location.hash==='#parents')draw()})();
 /* ---------- routing ---------- */
