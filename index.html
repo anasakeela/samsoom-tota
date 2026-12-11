@@ -52,6 +52,7 @@ nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var
 <a href="#colors"><i style="background:#e53935"></i>الألوان</a>
 <a href="#shapes"><i style="background:#7e57c2"></i>الأشكال</a>
 <a href="#opp"><i style="background:#00897b"></i>الأضداد</a>
+<a href="#animals"><i style="background:#6d4c41"></i>الحيوانات</a>
 <a href="#days"><i style="background:#5e35b1"></i>أيام الأسبوع</a>
 <a href="#play"><i style="background:#43a047"></i>اسمع واختر</a>
 <a href="#draw"><i style="background:#1e88e5"></i>ارسم</a>
@@ -134,6 +135,7 @@ section[hidden]{display:none}
 <a href="#colors" style="--c:#e53935"><svg width="80" height="56" viewBox="0 0 80 56"><circle cx="16" cy="28" r="13" fill="#fdd835" stroke="#fff" stroke-width="3"/><circle cx="40" cy="28" r="13" fill="#1e88e5" stroke="#fff" stroke-width="3"/><circle cx="64" cy="28" r="13" fill="#43a047" stroke="#fff" stroke-width="3"/></svg>الألوان</a>
 <a href="#shapes" style="--c:#7e57c2"><svg width="90" height="56" viewBox="0 0 90 56" fill="#fff"><circle cx="15" cy="30" r="13"/><rect x="34" y="17" width="25" height="25" rx="3"/><polygon points="76,15 89,42 63,42"/></svg>الأشكال</a>
 <a href="#opp" style="--c:#00897b"><img src="img/1f992.svg" alt="">الأضداد</a>
+<a href="#animals" style="--c:#6d4c41"><img src="img/1f42a.svg" alt="">الحيوانات</a>
 <a href="#days" style="--c:#5e35b1"><img src="img/1f4c5.svg" alt="">أيام الأسبوع</a>
 <a href="#play" style="--c:#43a047"><img src="img/1f3af.svg" alt="">اسمع واختر</a>
 <a href="#draw" style="--c:#0097a7"><img src="img/1f58d.svg" alt="">ارسم</a>
@@ -181,6 +183,12 @@ section[hidden]{display:none}
 <h3 class="sub">الألوان بالعربي</h3><div class="grid" id="colG"></div>
 <h3 class="sub" dir="ltr" style="text-align:left">Colors in English</h3><div class="grid" id="colE" dir="ltr"></div>
 <h3 class="sub">بالعربي والإنجليزي معاً</h3><div class="grid" id="colB"></div>
+</div></section>
+
+<section id="animals" class="band" hidden><div class="wrap">
+<h2>الحيوانات</h2><p class="lead">اضغط على الحيوان لتسمع اسمه وصوته.</p>
+<div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/tota-full.webp" alt=""></div>
+<div class="grid" id="aniG"></div>
 </div></section>
 
 <section id="days" class="band" hidden><div class="wrap">
@@ -464,7 +472,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);sfx('sparkle',.45);setTimeout(()=>c.remove(),3800)}
 let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
-let player=null;const AV='17';
+let player=null;const AV='18';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -507,13 +515,15 @@ board('colors',`<span style="width:150px;height:150px;border-radius:50%;backgrou
 $$('[data-again]').forEach(b=>{});
 
 /* ---------- game ---------- */
-const MODES={ar:['الحروف العربية',AR.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[1],l:'ar',k:'ar-ln'+(i+1)}))],num:['الأرقام',ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b>`,s:n[1],l:'ar',k:'ar-n'+(i+1)}))],col:['الألوان',COL.map((c,i)=>({h:`<span style="width:90px;height:90px;border-radius:50%;background:${c[2]};border:3px solid #ccc"></span>`,s:c[0],l:'ar',k:'ar-c'+(i+1)}))],sh:['الأشكال',SH.map((s,i)=>({h:shapeSvg(s,96),s:s[0],l:'ar',k:'ar-s'+(i+1)}))],en:['English',EN.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[0],l:'en',k:'en-l'+(i+1)}))]};
+const ANI=[['duck','بطة','1f986'],['chick','كتكوت','1f424'],['dog','كلب','1f415'],['rabbit','أرنب','1f407'],['cat','قطة','1f408'],['monkey','قرد','1f412'],['horse','حصان','1f40e'],['dove','حمامة','1f54a'],['donkey','حمار','1facf'],['sheep','خروف','1f411'],['rooster','ديك','1f413'],['camel','جمل','1f42a'],['crow','غراب','1f426-200d-2b1b'],['frog','ضفدع','1f438'],['cow','بقرة','1f404']];
+ANI.forEach(a=>{if(a[0]!=='cow'){REC.add('an-'+a[0]);REC.add('as-'+a[0])}});
+const MODES={ani:['الحيوانات',ANI.map(a=>({h:pic(a[2],96),s:a[1],l:'ar',k:'an-'+a[0]}))],ar:['الحروف العربية',AR.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[1],l:'ar',k:'ar-ln'+(i+1)}))],num:['الأرقام',ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b>`,s:n[1],l:'ar',k:'ar-n'+(i+1)}))],col:['الألوان',COL.map((c,i)=>({h:`<span style="width:90px;height:90px;border-radius:50%;background:${c[2]};border:3px solid #ccc"></span>`,s:c[0],l:'ar',k:'ar-c'+(i+1)}))],sh:['الأشكال',SH.map((s,i)=>({h:shapeSvg(s,96),s:s[0],l:'ar',k:'ar-s'+(i+1)}))],en:['English',EN.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[0],l:'en',k:'en-l'+(i+1)}))]};
 let mode='ar',ans=null,stars=0,locked=false;
 $('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="btn" data-m="${k}" aria-pressed="${k===mode}">${v[0]}</button>`).join('');
 $('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#modes .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));rngUI();newQ(true)};
 function ask(){if(ans&&ans.k&&REC.has(ans.k)){play(ans.k,ans.s,ans.l);return}if(ans)say(ans.l==='en'?`Where is ${ans.s}?`:`أين ${ans.s}؟`,ans.l)}
 const ch=$('#cheer');let chT;function cheer(t){ch.querySelector('span').textContent=t||'أحسنت!';ch.querySelector('img').src=Math.random()<.5?'img/samsoom-h.webp':'img/tota-h.webp';ch.classList.add('on');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),1600)}
-const LBL={ar:AR.map(a=>a[0]),num:ARN.map(n=>n[0]),col:COL.map(c=>c[0]),sh:SH.map(x=>x[0]),en:EN.map(a=>a[0])};
+const LBL={ani:ANI.map(a=>a[1]),ar:AR.map(a=>a[0]),num:ARN.map(n=>n[0]),col:COL.map(c=>c[0]),sh:SH.map(x=>x[0]),en:EN.map(a=>a[0])};
 for(const m of Object.keys(MODES)){const keep=MODES[m][1].map((x,i)=>!RM(m,i));MODES[m][1]=MODES[m][1].filter((x,i)=>keep[i]);if(LBL[m])LBL[m]=LBL[m].filter((x,i)=>keep[i])}
 let RNG={};try{RNG=JSON.parse(localStorage.getItem('st-range')||'{}')}catch(e){}
 const rget=()=>{const n=MODES[mode][1].length;let [f,t]=RNG[mode]||[0,n-1];f=Math.max(0,Math.min(f,n-1));t=Math.max(0,Math.min(t,n-1));if(f>t)[f,t]=[t,f];return[f,t]};
@@ -674,6 +684,9 @@ $('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);t
 $('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encodeURIComponent('تعلّم مع سمسوم وتوتة – '+SITE);
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
+/* ---------- animals ---------- */
+cards($('#aniG'),ANI.map((a,i)=>({h:`${pic(a[2],70)}<small style="font-size:20px;font-weight:800">${a[1]}</small>`,go:()=>board('animals',pic(a[2],170),a[1],()=>{play('an-'+a[0],a[1]);const p=player;if(p&&REC.has('as-'+a[0]))p.onended=()=>setTimeout(()=>{if(player===p)play('as-'+a[0],'')},250)})})));
+board('animals',pic(ANI[0][2],170),ANI[0][1],()=>{});
 /* ---------- days ---------- */
 const DAYS=[['السبت','Saturday','#f06292'],['الأحد','Sunday','#e53935'],['الاثنين','Monday','#fb8c00'],['الثلاثاء','Tuesday','#fdd835'],['الأربعاء','Wednesday','#43a047'],['الخميس','Thursday','#1e88e5'],['الجمعة','Friday','#8e24aa']];
 const dSt=d=>`background:${d[2]};color:${d[2]==='#fdd835'?'#222':'#fff'}`,dBig=(d,i,t)=>`<span style="display:inline-grid;place-items:center;width:170px;height:170px;border-radius:32px;background:${d[2]};color:${d[2]==='#fdd835'?'#222':'#fff'};font-size:30px;font-weight:800;box-shadow:0 8px 0 #0002"><span style="font-size:64px;line-height:1">${i+1}</span>${t}</span>`;
@@ -748,17 +761,17 @@ document.addEventListener('click',e=>{const t=e.target;
 document.addEventListener('change',e=>{if(e.target.closest('#rng select'))sfx('click',.45)});
 let lastPg=location.hash;addEventListener('hashchange',()=>{if(location.hash!==lastPg){lastPg=location.hash;sfx('whoosh',.4)}});
 /* ---------- admin config: removed items, hidden sections ---------- */
-{const G={ar:['#arL'],num:['#arN'],en:['#enL'],enn:['#enN'],col:['#colG','#colE','#colB'],sh:['#shG'],days:['#dayA','#dayE','#dayB']};
+{const G={ani:['#aniG'],ar:['#arL'],num:['#arN'],en:['#enL'],enn:['#enN'],col:['#colG','#colE','#colB'],sh:['#shG'],days:['#dayA','#dayE','#dayB']};
  for(const[k,sels]of Object.entries(G))sels.forEach(sl=>$$(sl+' [data-i]').forEach(b=>{if(RM(k,+b.dataset.i))b.style.display='none'}));
  $$('#oppG [data-o]').forEach(b=>{if(RM('opp',+b.dataset.o))b.closest('.opc').style.display='none'});
  $$('#duaG [data-d]').forEach(b=>{if(RM('dua',+b.dataset.d))b.style.display='none'});
  $$('#surs [data-q]').forEach(b=>{if(RM('sur',+b.dataset.q))b.style.display='none'});}
 window.__DATA={tabs:$$('#tabs a').map(a=>[a.getAttribute('href').slice(1),a.textContent.trim()]),
- lists:{ar:['الحروف العربية',AR.map(a=>a[0]+' '+a[1])],num:['الأرقام العربية',ARN.map(n=>n[0]+' '+n[1])],en:['الحروف الإنجليزية',EN.map(a=>a[0])],enn:['الأرقام الإنجليزية',ENN.map((w,i)=>(i+1)+' '+w)],
+ lists:{ani:['الحيوانات',ANI.map(a=>a[1])],ar:['الحروف العربية',AR.map(a=>a[0]+' '+a[1])],num:['الأرقام العربية',ARN.map(n=>n[0]+' '+n[1])],en:['الحروف الإنجليزية',EN.map(a=>a[0])],enn:['الأرقام الإنجليزية',ENN.map((w,i)=>(i+1)+' '+w)],
  col:['الألوان',COL.map(c=>c[0]+' / '+c[1])],sh:['الأشكال',SH.map(x=>x[0])],opp:['الأضداد',OPP.map(o=>o[1]+' ↔ '+o[3])],days:['أيام الأسبوع',DAYS.map(d=>d[0])],
  sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',DEF.map(v=>v.t)]}};
 /* ---------- routing ---------- */
-const PAGES=['home','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+const PAGES=['home','animals','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 CFG.hidden.forEach(h=>{const k=PAGES.indexOf(h);if(k>0)PAGES.splice(k,1);$$(`a[href="#${h}"]`).forEach(a=>a.style.display='none')});
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
