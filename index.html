@@ -44,7 +44,7 @@ nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);bor
 nav a i{width:12px;height:12px;border-radius:50%;display:inline-block}
 nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 </style>
-<header><div class="top"><a href="#home" class="ava" aria-label="الرئيسية"><img src="img/samsoom-h.webp" alt="سمسوم"><img src="img/tota-h.webp" alt="توتة"></a><div><h1>تعلّم مع سمسوم وتوتة</h1><p>ألمس البطاقة… أسمعها… وأتعلّم</p></div><button class="sfxb" id="sfxBtn" aria-label="المؤثرات الصوتية" title="المؤثرات الصوتية">🔔</button></div></header>
+<header><div class="top"><a href="#home" class="ava" aria-label="الرئيسية"><img src="img/samsoom-h.webp" alt="سمسوم"><img src="img/tota-h.webp" alt="توتة"></a><div><h1>تعلّم مع سمسوم وتوتة</h1><p>ألمس البطاقة… أسمعها… وأتعلّم</p></div><button class="sfxb langb" id="langBtn" aria-label="English">EN</button><button class="sfxb" id="sfxBtn" aria-label="المؤثرات الصوتية" title="المؤثرات الصوتية">🔔</button></div></header>
 <nav><div class="row" id="tabs">
 <a href="#home"><i style="background:#1d2440"></i>الرئيسية</a>
 <a href="#ar"><i style="background:#ff6b35"></i>الحروف العربية</a>
@@ -290,6 +290,7 @@ section[hidden]{display:none}
 .vend{position:absolute;inset:0;z-index:3;background:#1d2440f2;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .vctl{display:flex;gap:10px;justify-content:center}
 .vplayer[hidden],.vend[hidden]{display:none}
+.vnote{margin:-4px 0 10px;opacity:.75}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .vid{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;font-weight:700;min-height:84px}
 .vid .pl{flex:none;width:54px;height:40px;border-radius:12px;background:#e62117;display:grid;place-items:center}
@@ -328,7 +329,7 @@ section[hidden]{display:none}
 <section id="quran" class="band" hidden><div class="wrap">
 <h2>قصار السور</h2><p class="lead">اختر السورة، واضغط على أي آية لتسمعها. اختر عدد التكرار، أو فعّل «ردِّد ورائي» للحفظ.</p>
 <div class="surs" id="surs"></div>
-<div class="mushaf"><h3 id="qName"></h3><div class="basm" id="qBasm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="ayat" id="qAyat"></div>
+<div class="mushaf" dir="rtl"><h3 id="qName"></h3><div class="basm" id="qBasm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="ayat" id="qAyat"></div>
 <div class="qtools"><button class="btn main" id="qAll">▶ استمع للسورة كاملة</button><button class="btn" id="qPause" hidden>⏸ إيقاف مؤقت</button><button class="btn stop" id="qStop" hidden>⏹ توقّف</button></div>
 <div class="qopts" id="qOpts"><div class="qrow"><b>تكرار كل آية:</b><span class="qrep" id="qRep"><button class="btn" data-r="1" aria-pressed="true">١</button><button class="btn" data-r="2">٢</button><button class="btn" data-r="3">٣</button><button class="btn" data-r="5">٥</button><button class="btn" data-r="10">١٠</button></span></div>
 <label class="qrow qtalk"><input type="checkbox" id="qTalk"><span>🗣️ ردِّد ورائي<small>بعد كل آية تتوقف التلاوة بقدر الآية ليعيدها الطفل</small></span></label></div>
@@ -352,7 +353,8 @@ section[hidden]{display:none}
 
 <section id="videos" class="band" hidden><div class="wrap">
 <div class="sechead"><div><h2>فيديوهات تعليمية</h2><p class="lead">اضغط على الفيديو ليعمل هنا داخل الموقع.</p></div><img src="img/pair-side-r.webp" alt="" style="height:190px"></div>
-<div class="vids" id="vids"></div>
+<h3 class="sub">⭐ فيديوهات المعلّم</h3><p class="note vnote">فيديوهات مختارة من الموقع، تظهر لكل الأطفال.</p><div class="vids" id="vids"></div>
+<h3 class="sub">👨‍👩‍👧 فيديوهات ولي الأمر</h3><p class="note vnote">يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.</p><div class="vids" id="vidsP"></div>
 <div class="vplayer" id="vPl" hidden><div class="vbox"><div class="vhead"><b id="vTitle"></b><button class="btn" id="vClose">✕ إغلاق</button></div>
 <div class="vframe"><iframe id="vIf" title="فيديو" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="vshield top"></div><div class="vshield br"></div><div class="vshield all" id="vShield"></div>
 <div class="vend" id="vEnd" hidden><button class="btn main" id="vAgain">↻ شاهد مرة أخرى</button><button class="btn" id="vBack">رجوع للفيديوهات</button></div></div>
@@ -442,6 +444,7 @@ footer a{color:inherit}
 .opc .vs{display:grid;place-items:center;font-size:22px;color:#00897b;font-weight:800}
 .opc button:focus-visible{outline:3px solid #00897b;border-radius:16px}
 .opx{display:flex;gap:30px;align-items:flex-end;justify-content:center}
+.langb{margin-inline-start:auto;font-weight:800;font-size:20px!important}.langb+.sfxb{margin-inline-start:8px}
 .sfxb{margin-inline-start:auto;align-self:center;font-size:26px;width:52px;height:52px;border-radius:50%;border:3px solid #0002;background:#fff8;cursor:pointer;flex:none}
 .cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cele .msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffffff0;border:5px solid #ffd23f;border-radius:44px;padding:18px 40px 22px;box-shadow:0 12px 0 #0002,0 0 0 12px #ffffff80;animation:celePop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
@@ -698,8 +701,10 @@ const DEF=[['أنشودة الحروف العربية','أنشودة الحرو�
 const ADMV=ADD('vid').filter(v=>/^https:\/\//.test(v.u)).map(v=>({t:v.t,u:v.u,adm:1})),DEFV=DEF.filter((v,i)=>!RM('vid',i));
 let mine=[];try{mine=JSON.parse(localStorage.getItem('rawdati-videos')||'[]').filter(v=>/^https:\/\//.test(v.u))}catch(e){}
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:null};
-function renderV(){const L=[...ADMV,...mine.map((v,i)=>({...v,i}))].filter(v=>ytId(v.u));
-  $('#vids').innerHTML=L.length?L.map(v=>`<div class="vid-wrap"><button class="vthumb" data-y="${ytId(v.u)}" data-t="${esc(v.t)}"><span class="im"><img src="https://i.ytimg.com/vi/${ytId(v.u)}/hqdefault.jpg" alt="" loading="lazy"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></span>${esc(v.t)}</button>${v.adm?'':`<button class="x" data-x="${v.i}" aria-label="حذف">×</button>`}</div>`).join(''):'<p class="lead">سيضيف المعلّم الفيديوهات هنا قريباً إن شاء الله.</p>'}
+function renderV(){const card=v=>`<div class="vid-wrap"><button class="vthumb" data-y="${ytId(v.u)}" data-t="${esc(v.t)}"><span class="im"><img src="https://i.ytimg.com/vi/${ytId(v.u)}/hqdefault.jpg" alt="" loading="lazy"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></span>${esc(v.t)}</button>${v.adm?'':`<button class="x" data-x="${v.i}" aria-label="حذف">×</button>`}</div>`;
+  const A=ADMV.filter(v=>ytId(v.u)),P=mine.map((v,i)=>({...v,i})).filter(v=>ytId(v.u));
+  $('#vids').innerHTML=A.length?A.map(card).join(''):'<p class="lead">سيضيف المعلّم الفيديوهات هنا قريباً إن شاء الله.</p>';
+  $('#vidsP').innerHTML=P.length?P.map(card).join(''):'<p class="lead">لم تُضِف فيديوهات بعد. أضف رابط فيديو من يوتيوب بالأسفل.</p>'}
 /* in-site player: YouTube with its links covered, so the child stays inside */
 const vIf=$('#vIf'),vFr=$('.vframe');let vOn=false,vT0=0;
 const ycmd=(f,a=[])=>{try{vIf.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
@@ -712,14 +717,14 @@ addEventListener('message',e=>{if(!/youtube/.test(e.origin))return;let d;try{d=J
   if(st===1){vOn=true;vFr.classList.add('on');$('#vEnd').hidden=true;$('#vPlay').textContent='⏸ إيقاف'}
   else if(st===2)$('#vPlay').textContent='▶ تشغيل';
   else if(st===0){$('#vEnd').hidden=false;$('#vPlay').textContent='▶ تشغيل'}});
-$('#vids').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)vOpen(b.dataset.y,b.dataset.t)});
+['#vids','#vidsP'].forEach(sl=>$(sl).addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)vOpen(b.dataset.y,b.dataset.t)}));
 $('#vClose').onclick=vClose;$('#vBack').onclick=vClose;
 $('#vPlay').onclick=()=>{if($('#vPlay').textContent.includes('إيقاف')){ycmd('pauseVideo');$('#vPlay').textContent='▶ تشغيل'}else{ycmd('playVideo');$('#vPlay').textContent='⏸ إيقاف'}};
 $('#vRe').onclick=()=>{ycmd('seekTo',[0,true]);ycmd('playVideo');$('#vEnd').hidden=true};
 $('#vAgain').onclick=()=>{ycmd('seekTo',[0,true]);ycmd('playVideo');$('#vEnd').hidden=true};
 addEventListener('hashchange',()=>{if(!$('#vPl').hidden)vClose()});
 renderV();
-$('#vids').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;mine.splice(+b.dataset.x,1);try{localStorage.setItem('rawdati-videos',JSON.stringify(mine))}catch(e){}renderV()};
+$('#vidsP').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;mine.splice(+b.dataset.x,1);try{localStorage.setItem('rawdati-videos',JSON.stringify(mine))}catch(e){}renderV()};
 $('#vForm').onsubmit=e=>{e.preventDefault();const t=$('#vT').value.trim(),u=$('#vU').value.trim();
   if(!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u)){$('#vMsg').textContent='الرابط يجب أن يكون من يوتيوب ويبدأ بـ https://';return}
   mine.unshift({t,u});try{localStorage.setItem('rawdati-videos',JSON.stringify(mine))}catch(e){}$('#vMsg').textContent='تمت إضافة الفيديو. (يُحفظ على هذا الجهاز فقط)';e.target.reset();renderV()};
@@ -817,6 +822,30 @@ window.__DATA={tabs:$$('#tabs a').map(a=>[a.getAttribute('href').slice(1),a.text
  lists:{ani:['الحيوانات',ANI.map(a=>a[1])],ar:['الحروف العربية',AR.map(a=>a[0]+' '+a[1])],num:['الأرقام العربية',ARN.map(n=>n[0]+' '+n[1])],en:['الحروف الإنجليزية',EN.map(a=>a[0])],enn:['الأرقام الإنجليزية',ENN.map((w,i)=>(i+1)+' '+w)],
  col:['الألوان',COL.map(c=>c[0]+' / '+c[1])],sh:['الأشكال',SH.map(x=>x[0])],opp:['الأضداد',OPP.map(o=>o[1]+' ↔ '+o[3])],days:['أيام الأسبوع',DAYS.map(d=>d[0])],
  sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',[]]}};
+/* ---------- language: Arabic / English interface ---------- */
+const I18N={"⭐ فيديوهات المعلّم":"⭐ Teacher's videos","فيديوهات مختارة من الموقع، تظهر لكل الأطفال.":"Videos chosen by the teacher, shown to all children.","👨‍👩‍👧 فيديوهات ولي الأمر":"👨‍👩‍👧 Parent's videos","يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.":"Added by the parent on this device for their child only.","لم تُضِف فيديوهات بعد. أضف رابط فيديو من يوتيوب بالأسفل.":"No videos yet. Add a YouTube link below.","حذف":"Delete","تعلّم مع سمسوم وتوتة":"Learn with Samsoom & Tota","ألمس البطاقة… أسمعها… وأتعلّم":"Tap a card… hear it… learn!","الرئيسية":"Home","الحروف العربية":"Arabic letters","English ABC":"English ABC","الأرقام 123":"Numbers 123","الألوان":"Colors","الأشكال":"Shapes","الأضداد":"Opposites","الحيوانات":"Animals","أيام الأسبوع":"Days of the week","اسمع واختر":"Listen & choose","ارسم":"Draw","لوّن":"Color in","قصار السور":"Short surahs","الأدعية":"Duas","فيديوهات":"Videos","ركن ولي الأمر":"Parents' corner","تواصل وشارك":"Contact & share",
+"أهلاً بك! تعال نتعلّم ونلعب معاً":"Welcome! Let's learn and play together","هنا نتعلّم الأساسيات: الحروف والأرقام والألوان والأشكال. اختر من الأسفل!":"Here we learn the basics: letters, numbers, colors and shapes. Pick one below!","أنا سمسوم":"I'm Samsoom","وأنا توتة":"And I'm Tota","ماذا نتعلّم اليوم؟":"What shall we learn today?","اضغط على أي قسم لتبدأ التعلّم واللعب.":"Tap any section to start learning and playing.","الأرقام · 123":"Numbers · 123",
+"اضغط على الحرف لتسمع اسمه وكلمة تبدأ به.":"Tap a letter to hear its name.","الأرقام · Numbers":"Numbers","اضغط على الرقم لتسمع اسمه.":"Tap a number to hear it.","الأرقام بالعربي":"Numbers in Arabic","بالعربي والإنجليزي معاً":"Arabic and English together","الألوان · Colors":"Colors","اضغط على اللون لتسمع اسمه.":"Tap a color to hear its name.","الألوان بالعربي":"Colors in Arabic","اضغط على الحيوان لتسمع اسمه وصوته.":"Tap an animal to hear its name and sound.","أيام الأسبوع · Days":"Days of the week","اضغط على اليوم لتسمع اسمه.":"Tap a day to hear its name.","أيام الأسبوع بالعربي":"Days in Arabic","اضغط على أي صورة لتسمع الكلمة وضدّها.":"Tap a picture to hear the word and its opposite.","اضغط على الشكل لتسمع اسمه.":"Tap a shape to hear its name.",
+"لعبة صغيرة: اسمع الكلمة ثم اضغط على الصورة الصحيحة.":"A little game: listen, then tap the right picture.","الأرقام":"Numbers","🎯 اختبر:":"🎯 Test:","من":"from","إلى":"to","الكل":"All","اسمع مرة أخرى":"Listen again","سؤال جديد":"New question",
+"ارسم بحرية":"Free drawing","اختر لوناً وارسم بإصبعك أو بالفأرة. يمكنك وضع صورة في الخلفية والرسم فوقها.":"Pick a color and draw with your finger or mouse. You can put a picture in the background and draw over it.","ممحاة":"Eraser","تراجع":"Undo","ورقة جديدة":"New page","صورة في الخلفية":"Background picture","حفظ الرسمة":"Save drawing","لوّن الصورة":"Color the picture","اختر صورة، ثم اختر لوناً واضغط داخل أي جزء لتلوينه.":"Pick a picture, then a color, and tap any part to fill it.","امسح الألوان":"Clear colors","حفظ الصورة الملوّنة":"Save colored picture",
+"اختر السورة، واضغط على أي آية لتسمعها. اختر عدد التكرار، أو فعّل «ردِّد ورائي» للحفظ.":"Choose a surah and tap any ayah to hear it. Pick a repeat count, or turn on “Repeat after me” to memorize.","▶ استمع للسورة كاملة":"▶ Listen to the whole surah","⏸ إيقاف مؤقت":"⏸ Pause","▶ استمر":"▶ Continue","⏹ توقّف":"⏹ Stop","تكرار كل آية:":"Repeat each ayah:","🗣️ ردِّد ورائي":"🗣️ Repeat after me","بعد كل آية تتوقف التلاوة بقدر الآية ليعيدها الطفل":"After each ayah the recitation pauses so the child can repeat it","🔊 السورة كاملة":"🔊 Whole surah","🗣️ دورك! ردِّد الآية":"🗣️ Your turn! Repeat the ayah","التلاوة بصوت المعلّم ستُضاف قريباً إن شاء الله.":"The teacher's recitation will be added soon, in sha Allah.","التلاوة بصوت المعلّم ستُضاف قريباً":"The teacher's recitation will be added soon",
+"أدعية يومية قصيرة نحفظها ونقولها كل يوم. اضغط على البطاقة لتسمعها.":"Short daily duas to memorize and say every day. Tap a card to hear it.","الدعاء بصوت المعلّم سيُضاف قريباً":"The teacher's recording will be added soon",
+"فيديوهات تعليمية":"Learning videos","اضغط على الفيديو ليعمل هنا داخل الموقع.":"Tap a video to play it here, inside the site.","✕ إغلاق":"✕ Close","↻ شاهد مرة أخرى":"↻ Watch again","رجوع للفيديوهات":"Back to videos","⏸ إيقاف":"⏸ Pause","▶ تشغيل":"▶ Play","⏮ من البداية":"⏮ From the start","إضافة فيديو":"Add video","اسم الفيديو":"Video name","سيضيف المعلّم الفيديوهات هنا قريباً إن شاء الله.":"The teacher will add videos here soon, in sha Allah.","تمت إضافة الفيديو. (يُحفظ على هذا الجهاز فقط)":"Video added (saved on this device only).","الرابط يجب أن يكون من يوتيوب ويبدأ بـ https://":"The link must be a YouTube link starting with https://",
+"نزّل صفحات التلوين واطبعها لطفلك، أو حوّل أي صورة إلى رسمة خطوط جاهزة للتلوين.":"Download coloring pages to print for your child, or turn any photo into a line drawing ready to color.","صفحات تلوين للطباعة":"Coloring pages to print","شمس":"Sun","تنزيل للطباعة":"Download to print","بيت":"House","سمكة":"Fish","تفاحة":"Apple","زهرة":"Flower","بالون":"Balloon","سيارة":"Car","نجمة":"Star","قلب":"Heart","حوّل صورة إلى صفحة تلوين":"Turn a photo into a coloring page","اختر صورة من جهازك":"Choose a photo from your device","مناسبة لصور الحيوانات والألعاب والرسوم البسيطة.":"Works best with animals, toys and simple drawings.","كثافة الخطوط":"Line strength","افتحها في «ارسم» للتلوين":"Open it in “Draw” to color",
+"لأي اقتراح أو تعديل أو ملاحظة من أولياء الأمور والروضات، يسعدنا أن نسمع منكم.":"For any suggestion or note from parents and kindergartens, we'd love to hear from you.","راسلنا":"Message us","أ. أنس حسام عكيلة – غزة، فلسطين":"Anas Husam Akeela – Gaza, Palestine","أرسل الموقع لصديق":"Send the site to a friend","شارك الرابط مع الأهل والأصدقاء ومعلّمات الروضات.":"Share the link with family, friends and kindergarten teachers.","ثبّت الموقع على جهازك":"Install the site on your device","ليظهر كأيقونة مثل التطبيقات:":"So it appears as an app icon:","آيفون:":"iPhone:","افتح الرابط في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».":"Open the link in Safari → Share → “Add to Home Screen”.","أندرويد:":"Android:","افتح الرابط في Chrome ← النقاط الثلاث ⋮ ← «إضافة إلى الشاشة الرئيسية».":"Open the link in Chrome → ⋮ menu → “Add to Home screen”.","الكمبيوتر:":"Computer:","افتح الرابط في Chrome ← النقاط الثلاث ⋮ ← «حفظ ومشاركة» ← «إنشاء اختصار»، أو أضفه إلى المفضلة.":"Open the link in Chrome → ⋮ menu → “Save and share” → “Create shortcut”, or bookmark it.","بعض الرسوم من مكتبة Twemoji (CC-BY 4.0).":"Some graphics from Twemoji (CC-BY 4.0).","إعداد أ. أنس حسام عكيلة – غزة، فلسطين ·":"By Anas Husam Akeela – Gaza, Palestine ·","واتساب":"WhatsApp","فيسبوك":"Facebook","🔒 إشراف":"🔒 Admin","المؤثرات الصوتية":"Sound effects","أعد النطق":"Say again","لون":"Color","حجم القلم":"Pen size","فيديو":"Video","حاول مرة أخرى":"Try again","تم الحفظ":"Saved","تم نسخ الرابط":"Link copied","الرابط محدّد، انسخه يدوياً":"Link selected, copy it manually","النطق غير متاح على هذا الجهاز":"Speech isn't available on this device","تغيير اللغة":"Change language"};
+const I18P=[[/^النجوم: (\d+)$/,'Stars: $1'],[/^\((.+) من (.+)\)$/,'($1 of $2)'],[/^🔊 الآية (\S+) — المرة (\S+) من (\S+)$/,'🔊 Ayah $1 — time $2 of $3'],[/^🔊 الآية (\S+)$/,'🔊 Ayah $1']];
+let LANG='ar';try{LANG=localStorage.getItem('st-lang')||'ar'}catch(e){}
+const I18SKIP='#arL,#enL,#arN,#enN,#nB,#colG,#colE,#colB,#shG,#oppG,#aniG,#dayA,#dayE,#dayB,#opts,.mushaf,#surs,#duaG,#vids .vthumb,[data-big],[data-cap],#rFrom,#rTo,.cele,script,style';
+const I18O=new Map();
+const i18v=s=>{const t=s.trim();if(I18N[t])return s.replace(t,I18N[t]);for(const[r,v]of I18P)if(r.test(t))return s.replace(t,t.replace(r,v));return null};
+function i18n(root){if(LANG!=='en')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest(I18SKIP))continue;const v=i18v(n.nodeValue);if(v!==null&&v!==n.nodeValue){if(!I18O.has(n))I18O.set(n,n.nodeValue);n.nodeValue=v}}
+  (root.querySelectorAll?root:document).querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>{if(e.closest(I18SKIP))return;for(const a of['placeholder','aria-label','title']){const o=e.getAttribute(a);if(!o)continue;const v=I18N[o.trim()];if(v){e.dataset['ar'+a.replace('-','')]=o;e.setAttribute(a,v)}}})}
+function setLang(l){LANG=l;try{localStorage.setItem('st-lang',l)}catch(e){}const h=document.documentElement;h.lang=l;h.dir=l==='en'?'ltr':'rtl';
+  if(l==='en')i18n(document.body);else{I18O.forEach((v,n)=>{n.nodeValue=v});I18O.clear();document.querySelectorAll('[data-arplaceholder],[data-ararialabel],[data-artitle]').forEach(e=>{for(const[a,k]of[['placeholder','arplaceholder'],['aria-label','ararialabel'],['title','artitle']])if(e.dataset[k]){e.setAttribute(a,e.dataset[k]);delete e.dataset[k]}})}
+  const b=document.getElementById('langBtn');if(b){b.textContent=l==='en'?'ع':'EN';b.setAttribute('aria-label',l==='en'?'العربية':'English')}}
+new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='characterData'){const n=m.target,p=n.parentElement;if(p&&!p.closest(I18SKIP)){const v=i18v(n.nodeValue);if(v!==null&&v!==n.nodeValue){I18O.set(n,n.nodeValue);n.nodeValue=v}}}else m.addedNodes.forEach(x=>{if(x.nodeType===1)i18n(x);else if(x.nodeType===3&&x.parentElement&&!x.parentElement.closest(I18SKIP)){const v=i18v(x.nodeValue);if(v!==null){I18O.set(x,x.nodeValue);x.nodeValue=v}}})}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+$('#langBtn').onclick=()=>setLang(LANG==='en'?'ar':'en');setLang(LANG);
 /* ---------- routing ---------- */
 const PAGES=['home','nums','animals','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 CFG.hidden.forEach(h=>{const k=PAGES.indexOf(h);if(k>0)PAGES.splice(k,1);$$(`a[href="#${h}"]`).forEach(a=>a.style.display='none')});
