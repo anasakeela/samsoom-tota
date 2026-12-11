@@ -371,6 +371,23 @@ footer a{color:inherit}
 <footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><br><small>الرسوم من مكتبة Twemoji (رخصة CC-BY 4.0)</small></footer>
 <div class="toast" id="toast"></div>
 <style>.cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
+<style>
+.cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cele .msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffffff0;border:5px solid #ffd23f;border-radius:44px;padding:18px 40px 22px;box-shadow:0 12px 0 #0002,0 0 0 12px #ffffff80;animation:celePop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
+.cele .msg b{font-size:clamp(70px,16vw,130px);line-height:1;font-weight:800;color:#ff6b35;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 6px 0 #0002,0 0 30px #fff}
+.cele .msg .ic{display:flex;gap:10px}.cele .msg .ic img{width:clamp(70px,14vw,110px);height:auto;animation:celeBob .6s ease-in-out infinite alternate}
+.cele .msg .ic img:nth-child(2){animation-delay:.3s}
+@keyframes celePop{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}15%{transform:translate(-50%,-50%) scale(1.1);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-60%) scale(.9);opacity:0}}
+@keyframes celeBob{to{transform:translateY(-10px) rotate(8deg)}}
+.cele .bal{position:absolute;bottom:-160px;width:var(--w);animation:celeUp var(--d) ease-in forwards;animation-delay:var(--dl)}
+.cele .bal img{width:100%;filter:hue-rotate(var(--h)) saturate(1.4) brightness(1.15) drop-shadow(0 4px 4px #0002);animation:celeSway 1.2s ease-in-out infinite alternate}
+@keyframes celeUp{to{transform:translateY(calc(-100vh - 220px))}}
+@keyframes celeSway{from{transform:translateX(-14px) rotate(-6deg)}to{transform:translateX(14px) rotate(6deg)}}
+.cele .cf{position:absolute;left:50%;top:42%;width:14px;height:22px;z-index:2;border-radius:3px;background:var(--c);animation:celeBurst var(--d) cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes celeBurst{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
+.cele .fly{position:absolute;bottom:-80px;width:var(--w);animation:celeUp var(--d) ease-out forwards;animation-delay:var(--dl)}
+@media (prefers-reduced-motion:reduce){.cele .bal,.cele .cf,.cele .fly{display:none}}
+</style>
 <div class="cheer" id="cheer" aria-live="polite"><img src="img/samsoom-h.webp" alt=""><span>أحسنت!</span></div>
 
 <script>
@@ -392,6 +409,14 @@ function web(text,lang){
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
 const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
+function celebrate(w){const old=document.querySelector('.cele');if(old)old.remove();const c=document.createElement('div');c.className='cele';const R=(a,b)=>a+Math.random()*(b-a);
+  const rai=w.startsWith('رائع'),ic=rai?['1f339','2764']:['1f44d','2b50'],fl=rai?['2764','1f339','1f496','1f337']:['1f44d','2b50','1f31f','1f3c6'];
+  let h=`<div class="msg"><b>${w}</b><div class="ic">${ic.map(x=>`<img src="img/${x}.svg" alt="">`).join('')}</div></div>`;
+  for(let i=0;i<9;i++)h+=`<div class="bal" style="left:${R(2,90)}%;--w:${R(60,95)}px;--d:${R(2.4,3.4)}s;--dl:${R(0,.5)}s;--h:${[0,35,95,160,210,280,320][i%7]}deg"><img src="img/1f388.svg" alt=""></div>`;
+  for(let i=0;i<8;i++)h+=`<img class="fly" src="img/${fl[i%fl.length]}.svg" alt="" style="left:${R(5,90)}%;--w:${R(34,56)}px;--d:${R(2,3)}s;--dl:${R(.1,.8)}s">`;
+  const cols=['#ff6b35','#fdd835','#43a047','#1e88e5','#e53935','#f06292','#8e24aa','#1fb5a6'];
+  for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
+  c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
 function praise(){const m=Math.random()<.5;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
 let player=null;const AV='12';
 function play(key,text,lang='ar'){
@@ -443,7 +468,7 @@ const ch=$('#cheer');let chT;function cheer(t){ch.querySelector('span').textCont
 function newQ(speak){const pool=MODES[mode][1].slice().sort(()=>Math.random()-.5).slice(0,4);ans=pool[Math.floor(Math.random()*4)];locked=false;
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
-  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;cheer(praise());setTimeout(()=>newQ(true),1800)}
+  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise());setTimeout(()=>newQ(true),2600)}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);newQ(false);
 
@@ -556,7 +581,7 @@ async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qT
       const d=await qPlayKey(`q-${id}-${n}`,run);if(run!==qRun)return;
       if(talk&&d){if(el){el.classList.remove('on');el.classList.add('you')}qSay('🗣️ دورك! ردِّد الآية',true);await qWait(d*1000+600,run,true)}
       else await qWait(600,run)}}
-  if(run===qRun){qStopAll();toast(praise()+' 🌟')}}
+  if(run===qRun){qStopAll();celebrate(praise())}}
 $('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;const k=`q-${SUR[qs][0]}-${a.dataset.n}`;if(!REC.has(k)){toast('التلاوة بصوت المعلّم ستُضاف قريباً');return}qAyat([+a.dataset.n])};
 $('#qAll').onclick=()=>{const id=SUR[qs][0];
   if(qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(()=>{if(run===qRun)qStopAll()});return}
