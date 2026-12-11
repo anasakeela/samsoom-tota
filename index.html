@@ -372,6 +372,16 @@ footer a{color:inherit}
 <div class="toast" id="toast"></div>
 <style>.cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
 <style>
+.opts .c{position:relative}
+.xmark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;animation:xIn 1.3s ease forwards}
+.xmark img{width:70%;max-width:130px;filter:drop-shadow(0 4px 6px #0003)}
+@keyframes xIn{0%{transform:scale(.2);opacity:0}20%{transform:scale(1.15);opacity:1}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.oops{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);pointer-events:none;z-index:60;background:#fffffff2;border:5px solid #e53935;border-radius:40px;padding:14px 30px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 10px 0 #0002;animation:oopsIn 1.6s ease forwards}
+.oops .ic{display:flex;gap:10px}.oops .ic img{width:clamp(60px,12vw,90px)}
+.oops .ic img:first-child{animation:heartBreak .5s .2s ease 2}
+.oops b{font-size:clamp(26px,6vw,38px);color:#e53935;white-space:nowrap}
+@keyframes oopsIn{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.08);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-40%) scale(.95);opacity:0}}
+@keyframes heartBreak{50%{transform:rotate(-12deg) scale(1.1)}}
 .cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cele .msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffffff0;border:5px solid #ffd23f;border-radius:44px;padding:18px 40px 22px;box-shadow:0 12px 0 #0002,0 0 0 12px #ffffff80;animation:celePop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
 .cele .msg b{font-size:clamp(70px,16vw,130px);line-height:1;font-weight:800;color:#ff6b35;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 6px 0 #0002,0 0 30px #fff}
@@ -409,6 +419,9 @@ function web(text,lang){
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
 const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
+function oops(card,en){const o=document.querySelector('.oops');if(o)o.remove();card.querySelectorAll('.xmark').forEach(x=>x.remove());
+  const x=document.createElement('span');x.className='xmark';x.innerHTML='<img src="img/274c.svg" alt="">';card.appendChild(x);setTimeout(()=>x.remove(),1400);
+  const d=document.createElement('div');d.className='oops';d.innerHTML=`<div class="ic"><img src="img/1f494.svg" alt=""><img src="img/1f620.svg" alt=""></div><b>${en?'Try again':'حاول مرة أخرى'}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
 function celebrate(w){const old=document.querySelector('.cele');if(old)old.remove();const c=document.createElement('div');c.className='cele';const R=(a,b)=>a+Math.random()*(b-a);
   const rai=w.startsWith('رائع'),ic=rai?['1f339','2764']:['1f44d','2b50'],fl=rai?['2764','1f339','1f496','1f337']:['1f44d','2b50','1f31f','1f3c6'];
   let h=`<div class="msg"><b>${w}</b><div class="ic">${ic.map(x=>`<img src="img/${x}.svg" alt="">`).join('')}</div></div>`;
@@ -417,7 +430,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   const cols=['#ff6b35','#fdd835','#43a047','#1e88e5','#e53935','#f06292','#8e24aa','#1fb5a6'];
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
-function praise(){const m=Math.random()<.5;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
+let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
 let player=null;const AV='12';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
@@ -469,7 +482,7 @@ function newQ(speak){const pool=MODES[mode][1].slice().sort(()=>Math.random()-.5
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
   if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise());setTimeout(()=>newQ(true),2600)}
-  else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
+  else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);newQ(false);
 
 /* ---------- downloads ---------- */
