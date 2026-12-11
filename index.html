@@ -47,8 +47,9 @@ nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var
 <header><div class="top"><a href="#home" class="ava" aria-label="الرئيسية"><img src="img/samsoom-h.webp" alt="سمسوم"><img src="img/tota-h.webp" alt="توتة"></a><div><h1>تعلّم مع سمسوم وتوتة</h1><p>ألمس البطاقة… أسمعها… وأتعلّم</p></div><button class="sfxb" id="sfxBtn" aria-label="المؤثرات الصوتية" title="المؤثرات الصوتية">🔔</button></div></header>
 <nav><div class="row" id="tabs">
 <a href="#home"><i style="background:#1d2440"></i>الرئيسية</a>
-<a href="#ar"><i style="background:#ff6b35"></i>الحروف والأرقام العربية</a>
-<a href="#en"><i style="background:#1fb5a6"></i>English ABC 123</a>
+<a href="#ar"><i style="background:#ff6b35"></i>الحروف العربية</a>
+<a href="#en"><i style="background:#1fb5a6"></i>English ABC</a>
+<a href="#nums"><i style="background:#fb8c00"></i>الأرقام 123</a>
 <a href="#colors"><i style="background:#e53935"></i>الألوان</a>
 <a href="#shapes"><i style="background:#7e57c2"></i>الأشكال</a>
 <a href="#opp"><i style="background:#00897b"></i>الأضداد</a>
@@ -130,7 +131,7 @@ section[hidden]{display:none}
 <h2>ماذا نتعلّم اليوم؟</h2><p class="lead">اضغط على أي قسم لتبدأ التعلّم واللعب.</p>
 <div class="menu">
 <a href="#ar" style="--c:#ff6b35"><b>أ ب ت</b>الحروف العربية</a>
-<a href="#ar" data-go="arN" style="--c:#fb8c00"><b>١ ٢ ٣</b>الأرقام العربية</a>
+<a href="#nums" style="--c:#fb8c00"><b>١ ٢ ٣</b>الأرقام · 123</a>
 <a href="#en" style="--c:#1e88e5"><b dir="ltr">A B C</b>English</a>
 <a href="#colors" style="--c:#e53935"><svg width="80" height="56" viewBox="0 0 80 56"><circle cx="16" cy="28" r="13" fill="#fdd835" stroke="#fff" stroke-width="3"/><circle cx="40" cy="28" r="13" fill="#1e88e5" stroke="#fff" stroke-width="3"/><circle cx="64" cy="28" r="13" fill="#43a047" stroke="#fff" stroke-width="3"/></svg>الألوان</a>
 <a href="#shapes" style="--c:#7e57c2"><svg width="90" height="56" viewBox="0 0 90 56" fill="#fff"><circle cx="15" cy="30" r="13"/><rect x="34" y="17" width="25" height="25" rx="3"/><polygon points="76,15 89,42 63,42"/></svg>الأشكال</a>
@@ -165,16 +166,20 @@ section[hidden]{display:none}
 <h2>الحروف العربية</h2><p class="lead">اضغط على الحرف لتسمع اسمه وكلمة تبدأ به.</p>
 <div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/samsoom-full.webp" alt=""></div>
 <div class="grid" id="arL"></div>
-<h3 class="sub">الأرقام العربية</h3>
-<div class="grid" id="arN"></div>
 </div></section>
 
 <section id="en" class="band" hidden><div class="wrap" dir="ltr">
 <h2>English letters</h2><p class="lead">Tap a letter to hear it.</p>
 <div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="Say again"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/tota-full.webp" alt=""></div>
 <div class="grid" id="enL"></div>
-<h3 class="sub">Numbers</h3>
-<div class="grid" id="enN"></div>
+</div></section>
+
+<section id="nums" class="band" hidden><div class="wrap">
+<h2>الأرقام · Numbers</h2><p class="lead">اضغط على الرقم لتسمع اسمه.</p>
+<div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/samsoom-full.webp" alt=""></div>
+<h3 class="sub">الأرقام بالعربي</h3><div class="grid" id="arN"></div>
+<h3 class="sub" dir="ltr" style="text-align:left">Numbers in English</h3><div class="grid" id="enN" dir="ltr"></div>
+<h3 class="sub">بالعربي والإنجليزي معاً</h3><div class="grid" id="nB"></div>
 </div></section>
 
 <section id="colors" class="band" hidden><div class="wrap">
@@ -501,9 +506,11 @@ function cards(el,items){el.innerHTML=items.map((it,i)=>`<button class="c" data-
   el.onclick=e=>{const c=e.target.closest('.c');if(!c)return;$$('.c.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');items[c.dataset.i].go()}}
 
 cards($('#arL'),AR.map((a,i)=>({h:`${pic(a[3],40)}<b style="color:${KIDS[i%8]}">${a[0]}</b><small>${a[2]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${a[0]}</span>${pic(a[3],140)}`,`${a[1]} · ${a[2]}`,()=>play('ar-l'+(i+1),a[1]))})));
-cards($('#arN'),ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b><small>${n[1]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${n[0]}</span>${dots(i+1,KIDS[i%8])}`,n[1],()=>play('ar-n'+(i+1),n[1]))})));
+cards($('#arN'),ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b><small>${n[1]}</small>`,go:()=>board('nums',`<span style="color:${KIDS[i%8]}">${n[0]}</span>${dots(i+1,KIDS[i%8])}`,n[1],()=>play('ar-n'+(i+1),n[1]))})));
 cards($('#enL'),EN.map((a,i)=>({h:`${pic(a[2],40)}<b style="color:${KIDS[i%8]}">${a[0]}<span style="font-size:.6em">${a[0].toLowerCase()}</span></b><small>${a[1]}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${a[0]}${a[0].toLowerCase()}</span>${pic(a[2],140)}`,`${a[0]} is for ${a[1]}`,()=>play('en-l'+(i+1),a[0],'en'))})));
-cards($('#enN'),ENN.map((w,i)=>({h:`<b style="color:${KIDS[i%8]}">${i+1}</b><small>${w}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${i+1}</span>${dots(i+1,KIDS[i%8])}`,w,()=>play('en-n'+(i+1),w,'en'))})));
+cards($('#enN'),ENN.map((w,i)=>({h:`<b style="color:${KIDS[i%8]}">${i+1}</b><small>${w}</small>`,go:()=>board('nums',`<span style="color:${KIDS[i%8]}">${i+1}</span>${dots(i+1,KIDS[i%8])}`,w,()=>play('en-n'+(i+1),w,'en'))})));
+cards($('#nB'),ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]};font-size:clamp(26px,7vw,40px);white-space:nowrap">${n[0]} <span dir="ltr">${i+1}</span></b><small>${n[1]} · <span dir="ltr">${ENN[i]}</span></small>`,go:()=>board('nums',`<span style="color:${KIDS[i%8]}">${n[0]} · ${i+1}</span>${dots(i+1,KIDS[i%8])}`,`${n[1]} · ${ENN[i]}`,()=>{play('ar-n'+(i+1),n[1]);const p=player;if(p&&REC.has('ar-n'+(i+1)))p.onended=()=>setTimeout(()=>{if(player===p)play('en-n'+(i+1),ENN[i],'en')},250)})})));
+board('nums',`<span style="color:${KIDS[0]}">١ · 1</span>${dots(1,KIDS[0])}`,'واحد · one',()=>{});
 const colSt=c=>`background:${c[2]};color:${['#fdd835','#ffffff','#4fc3f7'].includes(c[2])?'#222':'#fff'}`,colDot=c=>`<span style="width:150px;height:150px;border-radius:50%;background:${c[2]};border:4px solid var(--line);display:inline-block"></span>`;
 cards($('#colG'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:26px">${c[0]}</b>`,go:()=>board('colors',colDot(c),c[0],()=>play('ar-c'+(i+1),c[0]))})));
 cards($('#colE'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:24px">${c[1]}</b>`,go:()=>board('colors',colDot(c),c[1],()=>play('en-c'+(i+1),c[1],'en'))})));
@@ -762,7 +769,7 @@ document.addEventListener('change',e=>{if(e.target.closest('#rng select'))sfx('c
 let lastPg=location.hash;addEventListener('hashchange',()=>{if(location.hash!==lastPg){lastPg=location.hash;sfx('pop',.5)}});
 
 /* ---------- admin config: removed items, hidden sections ---------- */
-{const G={ani:['#aniG'],ar:['#arL'],num:['#arN'],en:['#enL'],enn:['#enN'],col:['#colG','#colE','#colB'],sh:['#shG'],days:['#dayA','#dayE','#dayB']};
+{const G={ani:['#aniG'],ar:['#arL'],num:['#arN','#nB'],en:['#enL'],enn:['#enN'],col:['#colG','#colE','#colB'],sh:['#shG'],days:['#dayA','#dayE','#dayB']};
  for(const[k,sels]of Object.entries(G))sels.forEach(sl=>$$(sl+' [data-i]').forEach(b=>{if(RM(k,+b.dataset.i))b.style.display='none'}));
  $$('#oppG [data-o]').forEach(b=>{if(RM('opp',+b.dataset.o))b.closest('.opc').style.display='none'});
  $$('#duaG [data-d]').forEach(b=>{if(RM('dua',+b.dataset.d))b.style.display='none'});
@@ -772,7 +779,7 @@ window.__DATA={tabs:$$('#tabs a').map(a=>[a.getAttribute('href').slice(1),a.text
  col:['الألوان',COL.map(c=>c[0]+' / '+c[1])],sh:['الأشكال',SH.map(x=>x[0])],opp:['الأضداد',OPP.map(o=>o[1]+' ↔ '+o[3])],days:['أيام الأسبوع',DAYS.map(d=>d[0])],
  sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',DEF.map(v=>v.t)]}};
 /* ---------- routing ---------- */
-const PAGES=['home','animals','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+const PAGES=['home','nums','animals','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 CFG.hidden.forEach(h=>{const k=PAGES.indexOf(h);if(k>0)PAGES.splice(k,1);$$(`a[href="#${h}"]`).forEach(a=>a.style.display='none')});
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
