@@ -370,7 +370,7 @@ function web(text,lang){
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=.8;
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
-const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(12)].map((_,i)=>'ar-c'+(i+1)),...[...Array(8)].map((_,i)=>'ar-s'+(i+1))]);
+const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(12)].map((_,i)=>'ar-c'+(i+1)),...[...Array(8)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1))]);
 let player=null;const AV='3';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
@@ -400,7 +400,7 @@ function cards(el,items){el.innerHTML=items.map((it,i)=>`<button class="c" data-
 cards($('#arL'),AR.map((a,i)=>({h:`${pic(a[3],40)}<b style="color:${KIDS[i%8]}">${a[0]}</b><small>${a[2]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${a[0]}</span>${pic(a[3],140)}`,`${a[1]} · ${a[2]}`,()=>play('ar-l'+(i+1),a[1]))})));
 cards($('#arN'),ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b><small>${n[1]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${n[0]}</span>${dots(i+1,KIDS[i%8])}`,n[1],()=>play('ar-n'+(i+1),n[1]))})));
 cards($('#enL'),EN.map((a,i)=>({h:`${pic(a[2],40)}<b style="color:${KIDS[i%8]}">${a[0]}<span style="font-size:.6em">${a[0].toLowerCase()}</span></b><small>${a[1]}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${a[0]}${a[0].toLowerCase()}</span>${pic(a[2],140)}`,`${a[0]} is for ${a[1]}`,()=>say(`${a[0]}. ${a[0]} is for ${a[1]}`,'en'))})));
-cards($('#enN'),ENN.map((w,i)=>({h:`<b style="color:${KIDS[i%8]}">${i+1}</b><small>${w}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${i+1}</span>${dots(i+1,KIDS[i%8])}`,w,()=>say(w,'en'))})));
+cards($('#enN'),ENN.map((w,i)=>({h:`<b style="color:${KIDS[i%8]}">${i+1}</b><small>${w}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${i+1}</span>${dots(i+1,KIDS[i%8])}`,w,()=>play('en-n'+(i+1),w,'en'))})));
 cards($('#colG'),COL.map((c,i)=>({st:`background:${c[2]};color:${['#fdd835','#ffffff','#4fc3f7'].includes(c[2])?'#222':'#fff'}`,h:`<b style="font-size:26px">${c[0]}</b><small style="color:inherit;opacity:.85" dir="ltr">${c[1]}</small>`,go:()=>board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:${c[2]};border:4px solid var(--line);display:inline-block"></span>`,`${c[0]} · ${c[1]}`,()=>{play('ar-c'+(i+1),c[0]);setTimeout(()=>say(c[1],'en'),1400)})})));
 cards($('#shG'),SH.map((s,i)=>({h:`${shapeSvg(s,60)}<small>${s[0]} · ${s[1]}</small>`,go:()=>board('shapes',shapeSvg(s,150),`${s[0]} · ${s[1]}`,()=>{play('ar-s'+(i+1),s[0]);setTimeout(()=>say(s[1],'en'),1400)})})));
 board('ar',`<span style="color:#ff6b35">ا</span>${pic('1f407',140)}`,'ألف · أرنب',()=>{});board('en',`<span style="color:#ff6b35">Aa</span>${pic('1f34e',140)}`,'A is for Apple',()=>{});
