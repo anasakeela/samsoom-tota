@@ -547,6 +547,7 @@ $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const
   if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise());setTimeout(()=>newQ(true),2600)}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');sfx('wrong',.5);say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);rngUI();newQ(false);
+addEventListener('hashchange',()=>{if(location.hash==='#play')setTimeout(ask,450)});
 
 /* ---------- downloads ---------- */
 function showImg(url){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><img src="${url}" alt="الصورة"><p>اضغط مطوّلاً على الصورة (أو بالزر الأيمن) لحفظها أو طباعتها.</p><button class="btn main">إغلاق</button></div>`;m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()};document.body.append(m)}
