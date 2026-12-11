@@ -1021,9 +1021,9 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
     x.fillStyle='#2e7d32';x.font=F(800,58);x.fillText(f?'تعلّمتِ، ولعبتِ، وكبرتِ، وتألّقتِ! 🌟':'تعلّمتَ، ولعبتَ، وكبرتَ، وتألّقتَ! 🌟',W/2,840);
     if(pair)x.drawImage(pair,W/2-85,870,170,250);
     x.fillStyle='#3D2412';x.font=F(700,40);x.strokeStyle='#7B4A26';x.lineWidth=3;
-    x.beginPath();x.moveTo(1180,1060);x.lineTo(1560,1060);x.moveTo(194,1060);x.lineTo(574,1060);x.stroke();
-    x.fillText(t||'المعلّمة',1370,1040);x.fillText('إدارة الروضة',384,1040);
-    x.font=F(500,30);x.fillStyle='#7B4A26';x.fillText('التوقيع',1370,1105);x.fillText('الختم والتوقيع',384,1105)}
+    x.beginPath();x.moveTo(1180,1030);x.lineTo(1560,1030);x.moveTo(194,1030);x.lineTo(574,1030);x.stroke();
+    x.fillText(t||'المعلّمة',1370,1010);x.fillText('إدارة الروضة',384,1010);
+    x.font=F(500,30);x.fillStyle='#7B4A26';x.fillText('التوقيع',1370,1072);x.fillText('الختم والتوقيع',384,1072)}
   const rd=()=>{clearTimeout(rd.t);rd.t=setTimeout(draw,150)};
   ['#ceName','#ceKg','#ceYear','#ceT'].forEach(s=>$(s).addEventListener('input',rd));
   $$('.cg .btn').forEach(b=>b.onclick=()=>{G=b.dataset.g;$$('.cg .btn').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()});
