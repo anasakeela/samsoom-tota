@@ -371,11 +371,11 @@ function web(text,lang){
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
 const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(12)].map((_,i)=>'ar-c'+(i+1)),...[...Array(8)].map((_,i)=>'ar-s'+(i+1))]);
-let player=null;
+let player=null;const AV='3';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
-  player=new Audio('audio/'+key+'.mp3');player.play().catch(()=>say(text,lang))}
+  player=new Audio('audio/'+key+'.mp3?v='+AV);player.play().catch(()=>say(text,lang))}
 function say(text,lang='ar'){
   if(T){T.speak(text,{language:lang,rate:.85}).catch(e=>{if(e&&e.code!=='viewer_stopped')web(text,lang)})}else web(text,lang)}
 
