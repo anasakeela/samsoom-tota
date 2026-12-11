@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffd23f"><meta name="description" content="أداة تعليمية لأطفال البستان والروضة: الحروف والأرقام العربية والإنجليزية والألوان والأشكال وقصار السور والأدعية">
 <meta property="og:type" content="website"><meta property="og:url" content="https://anasakeela.github.io/samsoom-tota/"><meta property="og:title" content="تعلّم مع سمسوم وتوتة"><meta property="og:description" content="الحروف والأرقام العربية والإنجليزية، الألوان والأشكال، قصار السور والأدعية — بصوت المعلّم أنس حسام عكيلة"><meta property="og:image" content="https://anasakeela.github.io/samsoom-tota/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_AR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://anasakeela.github.io/samsoom-tota/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Alexandria:wght@500;700;800;900&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, playful, big and simple for 4–6 year olds; calm for parents.
    IDEA: a kindergarten wall of flash cards — tap a card, it grows on the big board and speaks.
@@ -244,7 +244,7 @@ section[hidden]{display:none}
 </style>
 <section id="play" class="band" hidden><div class="wrap">
 <h2>الألعاب</h2><p class="lead">اختر لعبة، والعب وتعلّم!</p>
-<div class="gtabs" id="gtabs"><button class="gt" data-g="listen" aria-pressed="true"><img src="img/1f3af.svg" alt="">اسمع واختر</button><button class="gt" data-g="match" aria-pressed="false"><img src="img/1f524.svg" alt="">وصّل الحرف بالصورة</button><button class="gt" data-g="shadow" aria-pressed="false"><img src="img/1f43b.svg" alt="">وصّل بالظل</button><button class="gt" data-g="house" aria-pressed="false"><img src="img/1f3e0.svg" alt="">أدخل الحرف بيته</button></div>
+<div class="gtabs" id="gtabs"><button class="gt" data-g="listen" aria-pressed="true"><img src="img/1f3af.svg" alt="">اسمع واختر</button><button class="gt" data-g="match" aria-pressed="false"><img src="img/1f524.svg" alt="">وصّل الحرف بالصورة</button><button class="gt" data-g="shadow" aria-pressed="false"><img src="img/1f43b.svg" alt="">وصّل بالظل</button><button class="gt" data-g="house" aria-pressed="false"><img src="img/1f3e0.svg" alt="">أدخل الحرف بيته</button><button class="gt" data-g="pat" aria-pressed="false"><img src="img/2b50.svg" alt="">أكمل النمط</button><button class="gt" data-g="cnt" aria-pressed="false"><img src="img/1f34e.svg" alt="">عُدّ واختر</button><button class="gt" data-g="big" aria-pressed="false"><img src="img/1f418.svg" alt="">الكبير والصغير</button><button class="gt" data-g="mem" aria-pressed="false"><img src="img/1f0cf.svg" alt="">لعبة الذاكرة</button></div>
 <div id="gListen">
 <p class="lead">اسمع الكلمة، ثم اضغط على الصورة الصحيحة.</p>
 <div class="modes" id="modes"></div>
@@ -255,6 +255,10 @@ section[hidden]{display:none}
 <div id="gMatch" hidden><p class="lead">اسحب بإصبعك من الصورة إلى الحرف الذي تبدأ به، أو اضغط على الصورة ثم على الحرف.</p><div class="mwrap" id="mBoard"></div><div class="gbar"><button class="btn main" id="mNew">جولة جديدة</button></div></div>
 <div id="gShadow" hidden><p class="lead">وصّل كل صورة ملوّنة بظلّها.</p><div class="mwrap" id="sBoard"></div><div class="gbar"><button class="btn main" id="sNew">جولة جديدة</button></div></div>
 <div id="gHouse" hidden><p class="lead">اسحب الحرف وأدخله في البيت الذي تبدأ صورته بهذا الحرف.</p><div class="houses" id="hHouses"></div><div class="hdock"><div class="hl" id="hLetter"></div></div><div class="gbar"><button class="btn" id="hNew">حرف آخر</button><span class="stars" id="hStars">النجوم: 0</span></div></div>
+<div id="gPat" hidden><p class="lead">انظر إلى الصور بالترتيب، ثم اختر الصورة التي تأتي مكان علامة السؤال.</p><div class="seq" id="pSeq"></div><div class="gq" id="pOpt"></div><div class="gbar"><button class="btn" id="pNew">نمط آخر</button><span class="stars" id="pStars">النجوم: 0</span></div></div>
+<div id="gCnt" hidden><p class="lead">عُدّ الصور، ثم اضغط على العدد الصحيح.</p><div class="cbox" id="cBox"></div><div class="gq" id="cOpt"></div><div class="gbar"><button class="btn" id="cNew">سؤال آخر</button><span class="stars" id="cStars">النجوم: 0</span></div></div>
+<div id="gBig" hidden><p class="lead" id="bAsk">اضغط على الصورة الكبيرة.</p><div class="gq bigq" id="bOpt"></div><div class="gbar"><button class="btn main" id="bAgain">اسمع مرة أخرى</button><button class="btn" id="bNew">سؤال آخر</button><span class="stars" id="bStars">النجوم: 0</span></div></div>
+<div id="gMem" hidden><p class="lead">اقلب بطاقتين، وابحث عن كل صورتين متشابهتين.</p><div class="mem" id="memB"></div><div class="gbar"><button class="btn main" id="memNew">لعبة جديدة</button><span class="stars" id="memInfo"></span></div></div>
 </div></section>
 
 <style>
@@ -409,7 +413,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <label>اسم المعلّمة<input id="ceT" placeholder="اختياري"></label>
 <div class="tools" style="margin:0"><button class="btn main" id="cePrint">🖨️ طباعة</button><button class="btn" id="ceSave">⬇️ تنزيل صورة</button></div>
 </div>
-<canvas id="ceCv" width="1754" height="1240" aria-label="معاينة الشهادة"></canvas>
+<canvas id="ceCv" width="1240" height="1754" aria-label="معاينة الشهادة"></canvas>
 </div>
 <h3 class="sub">✏️ أوراق تتبّع الحروف</h3>
 <div class="certf">
@@ -424,7 +428,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <div class="certf">
 <div class="cform">
 <div class="gtabs" id="wsT" style="flex-wrap:wrap;justify-content:flex-start">
-<button class="on" data-w="match">🍎 وصّل المتشابه</button><button data-w="count">🧺 عدّ واكتب</button><button data-w="big">🐘 الكبير والصغير</button><button data-w="shadow">🌑 وصّل بالظل</button><button data-w="maze">🐰 المتاهة</button>
+<button class="on" data-w="match">🍎 وصّل المتشابه</button><button data-w="count">🧺 عدّ واكتب</button><button data-w="big">🐘 الكبير والصغير</button><button data-w="shadow">🌑 وصّل بالظل</button><button data-w="maze">🐰 المتاهة</button><button data-w="pattern">⭐ أكمل النمط</button><button data-w="lines">🚗 تتبّع الخطوط</button><button data-w="shapes">✂️ قصّ والصق</button><button data-w="grid">🔳 شبكة الألغاز</button><button data-w="face">🙂 ارسم الوجه</button><button data-w="free">🖍️ الرسم الحرّ</button>
 </div>
 <div class="tools" style="margin:0"><button class="btn" id="wsNew">🔄 ورقة جديدة</button><button class="btn main" id="wsPrint">🖨️ طباعة</button><button class="btn" id="wsSave">⬇️ تنزيل صورة</button></div>
 <p class="lead" style="margin:0">ورقة A4 جاهزة للطباعة، وكل ضغطة على «ورقة جديدة» تغيّر الصور.</p>
@@ -514,6 +518,16 @@ footer a{color:inherit}
 .mi img{width:72%;height:72%;pointer-events:none}.mi.sel{border-color:var(--acc);transform:scale(1.06)}
 .mi.done{border-color:#43a047;background:light-dark(#e8f5e9,#20382a);cursor:default}.mi.no{animation:no .3s 2;border-color:#e53935}
 .sil img{filter:brightness(0);opacity:.28}.mi.done.sil img{filter:none;opacity:1;transition:filter .4s,opacity .4s}
+.seq{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;background:var(--card);border:3px dashed var(--line);border-radius:24px;padding:16px;margin:0 auto 16px;max-width:760px}
+.seq>span{width:84px;height:84px;display:grid;place-items:center;border-radius:18px;background:#fff8;font-size:52px;font-weight:800;color:#ff6b35}.seq>span img{width:70px;height:70px}.seq .qm{border:3px dashed #ff6b35;background:#fff3e8}
+.gq{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:0 auto}
+.gq button{min-width:120px;min-height:120px;border-radius:26px;background:var(--card);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;font-size:60px;font-weight:800;color:var(--ink);padding:10px}
+.gq button img{width:84px;height:84px}.gq button.yes{background:#e8f5e9;border-color:#43a047;box-shadow:0 5px 0 #2e7d32}
+.cbox{position:relative;height:300px;max-width:620px;margin:0 auto 16px;background:var(--card);border:3px solid var(--line);border-radius:28px}.cbox img{position:absolute;width:64px;height:64px}
+.bigq{align-items:center;min-height:300px}.bigq button{background:transparent;border:3px dashed transparent;box-shadow:none}.bigq button:hover{border-color:var(--line)}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:560px;margin:0 auto}
+.mem button{aspect-ratio:1;border-radius:20px;border:3px solid var(--line);background:linear-gradient(135deg,#ffb347,#ff6b35);box-shadow:0 5px 0 #c2410c;display:grid;place-items:center;font-size:44px;color:#fff;font-weight:800;transition:transform .3s}
+.mem button img{width:70%;height:70%;display:none}.mem button.up,.mem button.ok{background:var(--card);box-shadow:0 5px 0 var(--line);transform:rotateY(180deg) scaleX(-1)}.mem button.up img,.mem button.ok img{display:block}.mem button.up span,.mem button.ok span{display:none}.mem button.ok{border-color:#43a047;opacity:.75}
 .houses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:620px;margin:0 auto}
 .house{display:flex;flex-direction:column;align-items:center;border-radius:18px;transition:transform .15s}
 .house .roof{width:100%;aspect-ratio:2.2;background:#e8a33d;clip-path:polygon(50% 0,100% 100%,0 100%)}
@@ -529,8 +543,8 @@ footer a{color:inherit}
 .cform label{display:flex;flex-direction:column;gap:4px;font-weight:800}
 .cform input{font:inherit;padding:10px 12px;border-radius:12px;border:3px solid var(--line);background:var(--bg);color:inherit}
 .cg{display:flex;gap:8px}.cg .btn[aria-pressed=true]{background:#43a047;border-color:#43a047;color:#fff}
-#ceCv{width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px #0002;background:#fff}
-@media print{body.printing>*:not(#printCert){display:none!important}#printCert{display:block!important}#printCert img{width:100%;height:auto}@page{size:A4 landscape;margin:0}}
+#ceCv{width:100%;max-width:520px;justify-self:center;height:auto;border-radius:16px;box-shadow:0 10px 30px #0002;background:#fff}
+@media print{body.printing>*:not(#printCert){display:none!important}#printCert{display:block!important}#printCert img{width:100%;height:auto}@page{size:A4 portrait;margin:0}}
 @media print{body.portrait #printCert img{width:auto;height:100vh;display:block;margin:0 auto}}
 #printCert{display:none}
 .cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
@@ -660,6 +674,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#play'&&GAME==='listen')s
 let GAME='listen';
 function showGame(g){GAME=g;$$('#gtabs .gt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
   $('#gListen').hidden=g!=='listen';$('#gMatch').hidden=g!=='match';$('#gShadow').hidden=g!=='shadow';$('#gHouse').hidden=g!=='house';
+  [['pat',newPat],['cnt',newCnt],['big',newBig],['mem',newMem]].forEach(([k,f])=>{$('#g'+k[0].toUpperCase()+k.slice(1)).hidden=g!==k;if(g===k)f()});
   if(g==='match')newMatch();if(g==='shadow')newShadow();if(g==='house')newHouse();if(g==='listen')setTimeout(ask,300)}
 $('#gtabs').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sfx('click',.45);showGame(b.dataset.g)}};
 const arPool=()=>{const r=RNG.ar;let idx=AR.map((_,i)=>i);if(r){const[f,t]=[Math.min(...r),Math.max(...r)];idx=idx.filter(i=>i>=f&&i<=t)}idx=idx.filter(i=>!RM('ar',i));return idx.length>=4?idx:AR.map((_,i)=>i)};
@@ -708,6 +723,40 @@ function newHouse(){const idx=shuf(arPool()).slice(0,3);hAns=idx[Math.floor(Math
     if(m)drop(houseAt(e.clientX,e.clientY));else{selH=true;play('ar-ln'+(hAns+1),AR[hAns][1])}L.dataset.tx=0;L.dataset.ty=0};
   $('#hHouses').onclick=e=>{const h=e.target.closest('.house');if(h&&selH){selH=false;drop(h)}};})();
 $('#hNew').onclick=newHouse;
+/* ---------- more games: pattern, count, big/small, memory ---------- */
+const GF=['1f34e','1f34c','1f347','1f34a','1f353','1f352','1f34b','1f349'],GA=ANI.map((a,i)=>i).filter(i=>!RM('ani',i));
+const gStar={};const win=(k,fn)=>{gStar[k]=(gStar[k]||0)+1;$('#'+k+'Stars').textContent='النجوم: '+gStar[k];celebrate(praise());setTimeout(fn,2600)};
+const bad=(b,en)=>{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');oops(b,en);sfx('wrong',.5)};
+function newPat(){const pool=shuf(Math.random()<.5?GF:ANI.map(a=>a[2])),U=shuf([[0,1],[0,1,2],[0,0,1],[0,1,1]])[0],it=pool.slice(0,3),len=U.length*2+ (U.length===2?2:1);
+  const seq=[...Array(len)].map((_,i)=>it[U[i%U.length]]),ans=seq.pop();
+  $('#pSeq').innerHTML=seq.map(c=>`<span>${pic(c,70)}</span>`).join('')+'<span class="qm">؟</span>';
+  $('#pOpt').innerHTML=shuf([ans,...shuf([...it,pool[3]].filter(c=>c!==ans)).slice(0,2)]).map(c=>`<button data-c="${c}">${pic(c,84)}</button>`).join('');
+  $('#pOpt').onclick=e=>{const b=e.target.closest('button');if(!b||$('#pOpt').dataset.lock)return;
+    if(b.dataset.c===ans){$('#pOpt').dataset.lock=1;b.classList.add('yes');$('#pSeq .qm').innerHTML=pic(ans,70);$('#pSeq .qm').classList.remove('qm');win('p',()=>{delete $('#pOpt').dataset.lock;newPat()})}else bad(b)}}
+function newCnt(){const n=1+Math.random()*10|0,c=shuf(GF.concat(ANI.map(a=>a[2])))[0],box=$('#cBox'),pts=[];
+  for(let k=0;k<n;k++)for(let t=0;t<300;t++){const X=4+Math.random()*84,Y=6+Math.random()*68;if(pts.every(p=>Math.hypot((p[0]-X)*6.2,(p[1]-Y)*3)>70)){pts.push([X,Y]);break}}
+  box.innerHTML=pts.map(([X,Y])=>`<img src="img/${c}.svg" alt="" style="left:${X}%;top:${Y}%">`).join('');
+  const o=new Set([n]);while(o.size<3){const v=n+(Math.random()<.5?-1:1)*(1+Math.random()*2|0);if(v>=1&&v<=10)o.add(v)}
+  $('#cOpt').innerHTML=shuf([...o]).map(v=>`<button data-v="${v}" style="color:${KIDS[v%8]}">${ARN[v-1][0]}</button>`).join('');
+  $('#cOpt').onclick=e=>{const b=e.target.closest('button');if(!b||$('#cOpt').dataset.lock)return;const v=+b.dataset.v;play('ar-n'+v,ARN[v-1][1]);
+    if(v===n){$('#cOpt').dataset.lock=1;b.classList.add('yes');setTimeout(()=>win('c',()=>{delete $('#cOpt').dataset.lock;newCnt()}),900)}else bad(b)}}
+let bWant='big';const bAsk=()=>play(bWant==='big'?'op-big-a':'op-big-b',bWant==='big'?'كبير':'صغير');
+function newBig(){bWant=Math.random()<.5?'big':'small';const i=shuf(GA)[0],n=Math.random()<.5?2:3,sz=shuf([200,130,80].slice(0,n===2?2:3).map((v,k)=>n===2?[210,90][k]:v));
+  $('#bAsk').textContent=bWant==='big'?'اضغط على الصورة الكبيرة 🔍':'اضغط على الصورة الصغيرة 🔎';
+  $('#bOpt').innerHTML=sz.map(s=>`<button data-s="${s}" aria-label="${ANI[i][1]}"><img src="img/${ANI[i][2]}.svg" alt="" style="width:${s}px;height:${s}px"></button>`).join('');
+  const target=bWant==='big'?Math.max(...sz):Math.min(...sz);setTimeout(bAsk,300);
+  $('#bOpt').onclick=e=>{const b=e.target.closest('button');if(!b||$('#bOpt').dataset.lock)return;
+    if(+b.dataset.s===target){$('#bOpt').dataset.lock=1;b.classList.add('yes');win('b',()=>{delete $('#bOpt').dataset.lock;newBig()})}else bad(b)}}
+let memT=0;
+function newMem(){const L=shuf(GA).slice(0,6),cards=shuf([...L,...L]);let open=[],ok=0,tries=0;
+  $('#memB').style.gridTemplateColumns='repeat(4,minmax(0,1fr))';$('#memInfo').textContent='';
+  $('#memB').innerHTML=cards.map(i=>`<button data-i="${i}" aria-label="بطاقة"><span>؟</span><img src="img/${ANI[i][2]}.svg" alt=""></button>`).join('');
+  $('#memB').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('up')||b.classList.contains('ok')||open.length>1)return;sfx('pop',.4);b.classList.add('up');open.push(b);
+    if(open.length===2){tries++;const [a,c]=open;if(a.dataset.i===c.dataset.i){setTimeout(()=>{a.classList.replace('up','ok');c.classList.replace('up','ok');open=[];const i=+a.dataset.i;play('an-'+ANI[i][0],ANI[i][1]);
+        if(++ok===L.length){$('#memInfo').textContent='أنهيتها في '+AN(tries)+' محاولة';setTimeout(()=>celebrate(praise()),700)}},400)}
+      else setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');open=[]},1000)}}}
+$('#pNew').onclick=newPat;$('#cNew').onclick=newCnt;$('#bNew').onclick=newBig;$('#bAgain').onclick=bAsk;$('#memNew').onclick=newMem;
+
 
 
 /* ---------- downloads ---------- */
@@ -977,7 +1026,7 @@ window.__DATA={tabs:$$('#tabs a').map(a=>[a.getAttribute('href').slice(1),a.text
  col:['الألوان',COL.map(c=>c[0]+' / '+c[1])],sh:['الأشكال',SH.map(x=>x[0])],opp:['الأضداد',OPP.map(o=>o[1]+' ↔ '+o[3])],days:['أيام الأسبوع',DAYS.map(d=>d[0])],
  sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',[]]}};
 /* ---------- language: Arabic / English interface ---------- */
-const I18N={"🧩 أوراق أنشطة للطباعة":"🧩 Printable activity sheets","🍎 وصّل المتشابه":"🍎 Match the same","🧺 عدّ واكتب":"🧺 Count & write","🐘 الكبير والصغير":"🐘 Big & small","🌑 وصّل بالظل":"🌑 Shadow match","🐰 المتاهة":"🐰 Maze","🔄 ورقة جديدة":"🔄 New sheet","ورقة A4 جاهزة للطباعة، وكل ضغطة على «ورقة جديدة» تغيّر الصور.":"A ready-to-print A4 sheet; each «New sheet» changes the pictures.","✏️ أوراق تتبّع الحروف":"✏️ Letter tracing sheets","اختر الحرف":"Choose a letter","ورقة A4: الحرف كبيراً مع صورته، ثم أسطر منقّطة لتتبّع الحرف في أول الكلمة ووسطها وآخرها.":"A4 sheet: the big letter with a picture, then dotted lines to trace it at the start, middle and end of a word.","🎓 شهادة تخرّج الروضة":"🎓 Kindergarten graduation certificate","اسم الطفل":"Child's name","ولد":"Boy","بنت":"Girl","اسم الروضة":"Kindergarten name","العام الدراسي":"School year","اسم المعلّمة":"Teacher's name","🖨️ طباعة":"🖨️ Print","⬇️ تنزيل صورة":"⬇️ Download image","الألعاب":"Games","اختر لعبة، والعب وتعلّم!":"Pick a game, play and learn!","وصّل الحرف بالصورة":"Match letter & picture","وصّل بالظل":"Match the shadow","أدخل الحرف بيته":"Letter to its house","اسمع الكلمة، ثم اضغط على الصورة الصحيحة.":"Listen, then tap the right picture.","اسحب بإصبعك من الصورة إلى الحرف الذي تبدأ به، أو اضغط على الصورة ثم على الحرف.":"Drag from the picture to the letter it starts with, or tap the picture then the letter.","جولة جديدة":"New round","وصّل كل صورة ملوّنة بظلّها.":"Match each picture to its shadow.","اسحب الحرف وأدخله في البيت الذي تبدأ صورته بهذا الحرف.":"Drag the letter into the house whose picture starts with it.","حرف آخر":"Another letter","الوضع الليلي":"Night mode","الوضع النهاري":"Day mode","الأقسام":"Sections","كل الأقسام":"All sections","إغلاق":"Close","⛶ ملء الشاشة":"⛶ Full screen","🗗 تصغير":"🗗 Exit full screen","⭐ فيديوهات المعلّم":"⭐ Teacher's videos","فيديوهات مختارة من الموقع، تظهر لكل الأطفال.":"Videos chosen by the teacher, shown to all children.","👨‍👩‍👧 فيديوهات ولي الأمر":"👨‍👩‍👧 Parent's videos","يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.":"Added by the parent on this device for their child only.","لم تُضِف فيديوهات بعد. أضف رابط فيديو من يوتيوب بالأسفل.":"No videos yet. Add a YouTube link below.","حذف":"Delete","تعلّم مع سمسوم وتوتة":"Learn with Samsoom & Tota","ألمس البطاقة… أسمعها… وأتعلّم":"Tap a card… hear it… learn!","الرئيسية":"Home","الحروف العربية":"Arabic letters","English ABC":"English ABC","الأرقام 123":"Numbers 123","الألوان":"Colors","الأشكال":"Shapes","الأضداد":"Opposites","الحيوانات":"Animals","أيام الأسبوع":"Days of the week","اسمع واختر":"Listen & choose","ارسم":"Draw","لوّن":"Color in","قصار السور":"Short surahs","الأدعية":"Duas","فيديوهات":"Videos","ركن ولي الأمر":"Parents' corner","تواصل وشارك":"Contact & share",
+const I18N={"أكمل النمط":"Complete the pattern","عُدّ واختر":"Count & choose","الكبير والصغير":"Big & small","لعبة الذاكرة":"Memory game","انظر إلى الصور بالترتيب، ثم اختر الصورة التي تأتي مكان علامة السؤال.":"Look at the pictures in order, then choose the one that replaces the question mark.","عُدّ الصور، ثم اضغط على العدد الصحيح.":"Count the pictures, then tap the right number.","اقلب بطاقتين، وابحث عن كل صورتين متشابهتين.":"Flip two cards and find the matching pairs.","نمط آخر":"Another pattern","سؤال آخر":"Another question","لعبة جديدة":"New game","اضغط على الصورة الكبيرة 🔍":"Tap the big picture 🔍","اضغط على الصورة الصغيرة 🔎":"Tap the small picture 🔎","⭐ أكمل النمط":"⭐ Patterns","🚗 تتبّع الخطوط":"🚗 Trace the lines","✂️ قصّ والصق":"✂️ Cut & paste","🔳 شبكة الألغاز":"🔳 Puzzle grid","🙂 ارسم الوجه":"🙂 Draw the face","🖍️ الرسم الحرّ":"🖍️ Free drawing","🧩 أوراق أنشطة للطباعة":"🧩 Printable activity sheets","🍎 وصّل المتشابه":"🍎 Match the same","🧺 عدّ واكتب":"🧺 Count & write","🐘 الكبير والصغير":"🐘 Big & small","🌑 وصّل بالظل":"🌑 Shadow match","🐰 المتاهة":"🐰 Maze","🔄 ورقة جديدة":"🔄 New sheet","ورقة A4 جاهزة للطباعة، وكل ضغطة على «ورقة جديدة» تغيّر الصور.":"A ready-to-print A4 sheet; each «New sheet» changes the pictures.","✏️ أوراق تتبّع الحروف":"✏️ Letter tracing sheets","اختر الحرف":"Choose a letter","ورقة A4: الحرف كبيراً مع صورته، ثم أسطر منقّطة لتتبّع الحرف في أول الكلمة ووسطها وآخرها.":"A4 sheet: the big letter with a picture, then dotted lines to trace it at the start, middle and end of a word.","🎓 شهادة تخرّج الروضة":"🎓 Kindergarten graduation certificate","اسم الطفل":"Child's name","ولد":"Boy","بنت":"Girl","اسم الروضة":"Kindergarten name","العام الدراسي":"School year","اسم المعلّمة":"Teacher's name","🖨️ طباعة":"🖨️ Print","⬇️ تنزيل صورة":"⬇️ Download image","الألعاب":"Games","اختر لعبة، والعب وتعلّم!":"Pick a game, play and learn!","وصّل الحرف بالصورة":"Match letter & picture","وصّل بالظل":"Match the shadow","أدخل الحرف بيته":"Letter to its house","اسمع الكلمة، ثم اضغط على الصورة الصحيحة.":"Listen, then tap the right picture.","اسحب بإصبعك من الصورة إلى الحرف الذي تبدأ به، أو اضغط على الصورة ثم على الحرف.":"Drag from the picture to the letter it starts with, or tap the picture then the letter.","جولة جديدة":"New round","وصّل كل صورة ملوّنة بظلّها.":"Match each picture to its shadow.","اسحب الحرف وأدخله في البيت الذي تبدأ صورته بهذا الحرف.":"Drag the letter into the house whose picture starts with it.","حرف آخر":"Another letter","الوضع الليلي":"Night mode","الوضع النهاري":"Day mode","الأقسام":"Sections","كل الأقسام":"All sections","إغلاق":"Close","⛶ ملء الشاشة":"⛶ Full screen","🗗 تصغير":"🗗 Exit full screen","⭐ فيديوهات المعلّم":"⭐ Teacher's videos","فيديوهات مختارة من الموقع، تظهر لكل الأطفال.":"Videos chosen by the teacher, shown to all children.","👨‍👩‍👧 فيديوهات ولي الأمر":"👨‍👩‍👧 Parent's videos","يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.":"Added by the parent on this device for their child only.","لم تُضِف فيديوهات بعد. أضف رابط فيديو من يوتيوب بالأسفل.":"No videos yet. Add a YouTube link below.","حذف":"Delete","تعلّم مع سمسوم وتوتة":"Learn with Samsoom & Tota","ألمس البطاقة… أسمعها… وأتعلّم":"Tap a card… hear it… learn!","الرئيسية":"Home","الحروف العربية":"Arabic letters","English ABC":"English ABC","الأرقام 123":"Numbers 123","الألوان":"Colors","الأشكال":"Shapes","الأضداد":"Opposites","الحيوانات":"Animals","أيام الأسبوع":"Days of the week","اسمع واختر":"Listen & choose","ارسم":"Draw","لوّن":"Color in","قصار السور":"Short surahs","الأدعية":"Duas","فيديوهات":"Videos","ركن ولي الأمر":"Parents' corner","تواصل وشارك":"Contact & share",
 "أهلاً بك! تعال نتعلّم ونلعب معاً":"Welcome! Let's learn and play together","هنا نتعلّم الأساسيات: الحروف والأرقام والألوان والأشكال. اختر من الأسفل!":"Here we learn the basics: letters, numbers, colors and shapes. Pick one below!","أنا سمسوم":"I'm Samsoom","وأنا توتة":"And I'm Tota","ماذا نتعلّم اليوم؟":"What shall we learn today?","اضغط على أي قسم لتبدأ التعلّم واللعب.":"Tap any section to start learning and playing.","الأرقام · 123":"Numbers · 123",
 "اضغط على الحرف لتسمع اسمه وكلمة تبدأ به.":"Tap a letter to hear its name.","الأرقام · Numbers":"Numbers","اضغط على الرقم لتسمع اسمه.":"Tap a number to hear it.","الأرقام بالعربي":"Numbers in Arabic","بالعربي والإنجليزي معاً":"Arabic and English together","الألوان · Colors":"Colors","اضغط على اللون لتسمع اسمه.":"Tap a color to hear its name.","الألوان بالعربي":"Colors in Arabic","اضغط على الحيوان لتسمع اسمه وصوته.":"Tap an animal to hear its name and sound.","أيام الأسبوع · Days":"Days of the week","اضغط على اليوم لتسمع اسمه.":"Tap a day to hear its name.","أيام الأسبوع بالعربي":"Days in Arabic","اضغط على أي صورة لتسمع الكلمة وضدّها.":"Tap a picture to hear the word and its opposite.","اضغط على الشكل لتسمع اسمه.":"Tap a shape to hear its name.",
 "لعبة صغيرة: اسمع الكلمة ثم اضغط على الصورة الصحيحة.":"A little game: listen, then tap the right picture.","الأرقام":"Numbers","🎯 اختبر:":"🎯 Test:","من":"from","إلى":"to","الكل":"All","اسمع مرة أخرى":"Listen again","سؤال جديد":"New question",
@@ -1013,35 +1062,59 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
 (()=>{const cv=$('#ceCv'),x=cv.getContext('2d'),W=cv.width,H=cv.height;let G='m';const imgs={};
   const load=src=>imgs[src]||(imgs[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
   const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-  async function draw(){const [cap,pair,bal,star]=await Promise.all(['img/1f393.svg','img/pair-stand.webp','img/1f388.svg','img/2b50.svg'].map(load));
-    try{await document.fonts.load('800 80px "Baloo Bhaijaan 2"')}catch(e){}
-    const F=(w,sz)=>`${w} ${sz}px "Baloo Bhaijaan 2", sans-serif`;
-    x.clearRect(0,0,W,H);x.fillStyle='#FFF8EC';x.fillRect(0,0,W,H);
-    const rr=(a,b,c,d,r)=>{x.beginPath();x.roundRect(a,b,c,d,r)};
-    x.lineWidth=26;x.strokeStyle='#E8A33D';rr(40,40,W-80,H-80,50);x.stroke();x.lineWidth=5;x.strokeStyle='#7B4A26';rr(80,80,W-160,H-160,36);x.stroke();
-    const dots=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#ff6b35'];for(let i=0;i<34;i++){x.fillStyle=dots[i%6];x.beginPath();x.arc(120+i*44.5,120,7,0,7);x.fill();x.beginPath();x.arc(120+i*44.5,H-120,7,0,7);x.fill()}
-    if(bal){x.drawImage(bal,1440,170,150,150);x.drawImage(bal,1530,230,120,120);x.drawImage(bal,150,190,120,120)}
-    if(star){x.drawImage(star,250,300,70,70);x.drawImage(star,1470,420,60,60)}
-    if(cap)x.drawImage(cap,W/2-75,150,150,150);
-    x.textAlign='center';x.direction='rtl';x.fillStyle='#3D2412';x.font=F(800,120);x.fillText('شهادة تخرّج',W/2,400);
-    x.fillStyle='#7B4A26';x.font=F(700,50);
-    const kg=$('#ceKg').value.trim(),name=$('#ceName').value.trim(),yr=$('#ceYear').value.trim(),t=$('#ceT').value.trim(),f=G==='f';
-    x.fillText(`${kg?'تتشرّف '+kg:'يسعدنا'} بمنح هذه الشهادة ${f?'للطفلة':'للطفل'}`,W/2,500);
-    x.fillStyle='#ff6b35';x.font=F(800,110);x.fillText(name||'....................',W/2,640);
-    x.fillStyle='#3D2412';x.font=F(700,50);x.fillText(`${f?'لإتمامها':'لإتمامه'} مرحلة الروضة بنجاح وتميّز${yr?' للعام الدراسي '+AD(yr):''}`,W/2,740);
-    x.fillStyle='#2e7d32';x.font=F(800,58);x.fillText(f?'تعلّمتِ، ولعبتِ، وكبرتِ، وتألّقتِ! 🌟':'تعلّمتَ، ولعبتَ، وكبرتَ، وتألّقتَ! 🌟',W/2,840);
-    if(pair)x.drawImage(pair,W/2-85,870,170,250);
-    x.fillStyle='#3D2412';x.font=F(700,40);x.strokeStyle='#7B4A26';x.lineWidth=3;
-    x.beginPath();x.moveTo(1180,1030);x.lineTo(1560,1030);x.moveTo(194,1030);x.lineTo(574,1030);x.stroke();
-    x.fillText(t||'المعلّمة',1370,1010);x.fillText('إدارة الروضة',384,1010);
-    x.font=F(500,30);x.fillStyle='#7B4A26';x.fillText('التوقيع',1370,1072);x.fillText('الختم والتوقيع',384,1072)}
+  async function draw(){const [cap,cloud,star,trophy,medal,pair]=await Promise.all(['img/1f393.svg','img/2601.svg','img/2b50.svg','img/1f3c6.svg','img/1f3c5.svg','img/pair-stand.webp'].map(load));
+    try{await Promise.all(['900 80px Alexandria','700 40px Alexandria','500 40px "Readex Pro"','400 40px "Readex Pro"'].map(f=>document.fonts.load(f)))}catch(e){}
+    const A=(w,sz)=>`${w} ${sz}px Alexandria, "Baloo Bhaijaan 2", sans-serif`,R=(w,sz)=>`${w} ${sz}px "Readex Pro", "Baloo Bhaijaan 2", sans-serif`;
+    const rr=(a,b,c,d,r)=>{x.beginPath();x.roundRect(a,b,c,d,r)};let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+    const kg=$('#ceKg').value.trim(),name=$('#ceName').value.trim(),yr=$('#ceYear').value.trim(),t=$('#ceT').value.trim(),f=G==='f',v=(m,w)=>f?w:m;
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+    let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#BFE3FF');g.addColorStop(1,'#E3F3FF');x.fillStyle=g;x.fillRect(0,0,W,H);
+    // stars around the border
+    for(let k=0;k<40;k++){const e=k%4,p=rnd();const X=e<2?30+p*(W-60):(e===2?34:W-34),Y=e>=2?30+p*(H-60):(e===0?34:H-34);x.fillStyle=['#F4B400','#ffffff','#FF6B9A','#43A047'][k%4];star5(X,Y,10+rnd()*8)}
+    rr(60,60,W-120,H-120,46);x.fillStyle='#FFFDF8';x.fill();x.lineWidth=10;x.strokeStyle='#F4B400';x.stroke();
+    x.setLineDash([18,12]);x.lineWidth=4;x.strokeStyle='#7CC4F4';rr(86,86,W-172,H-172,36);x.stroke();x.setLineDash([]);
+    // confetti
+    const CC=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#f4b400','#ff6b9a'];for(let k=0;k<70;k++){const X=110+rnd()*(W-220),Y=110+rnd()*(H-220);if(Math.abs(X-W/2)<430&&Y>230&&Y<1640)continue;x.fillStyle=CC[k%7];x.save();x.translate(X,Y);x.rotate(rnd()*3);x.fillRect(-9,-4,18,8);x.restore()}
+    // rainbow + clouds
+    ['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa'].forEach((c,k)=>{x.beginPath();x.arc(W/2,520,420-k*20,Math.PI,2*Math.PI);x.lineWidth=21;x.strokeStyle=c;x.stroke()});
+    if(cloud){x.drawImage(cloud,W/2-560,400,250,200);x.drawImage(cloud,W/2+310,400,250,200)}
+    if(cap)x.drawImage(cap,W/2-90,195,180,180);
+    if(star){x.drawImage(star,W/2-250,250,60,60);x.drawImage(star,W/2+190,250,60,60)}
+    // title
+    x.font=A(900,140);x.lineJoin='round';x.shadowColor='#0003';x.shadowOffsetY=8;x.shadowBlur=10;x.lineWidth=24;x.strokeStyle='#fff';x.strokeText('شهادة تخرّج',W/2,580);x.shadowColor='transparent';
+    g=x.createLinearGradient(0,470,0,590);g.addColorStop(0,'#FF8A3D');g.addColorStop(1,'#E5484D');x.fillStyle=g;x.fillText('شهادة تخرّج',W/2,580);
+    // ribbon
+    const rib=(y,txt,col,dk,w2)=>{x.fillStyle=dk;x.beginPath();x.moveTo(W/2-w2-70,y);x.lineTo(W/2-w2+10,y);x.lineTo(W/2-w2+10,y+70);x.lineTo(W/2-w2-70,y+70);x.lineTo(W/2-w2-40,y+35);x.fill();
+      x.beginPath();x.moveTo(W/2+w2+70,y);x.lineTo(W/2+w2-10,y);x.lineTo(W/2+w2-10,y+70);x.lineTo(W/2+w2+70,y+70);x.lineTo(W/2+w2+40,y+35);x.fill();
+      x.fillStyle=col;rr(W/2-w2,y-12,w2*2,82,14);x.fill();x.fillStyle='#fff';x.font=A(800,46);x.fillText(txt,W/2,y+46)};
+    rib(625,'مرحلة الروضة','#1E88E5','#1565C0',230);
+    x.fillStyle='#3D2412';x.font=R(500,40);x.fillText(kg?`تتشرّف ${kg} بمنح هذه الشهادة`:'يسعدنا أن نمنح هذه الشهادة',W/2,800);
+    x.fillStyle='#7B4A26';x.font=R(500,38);x.fillText(v('للطفل البطل','للطفلة البطلة'),W/2,860);
+    x.fillStyle='#7B2CBF';x.font=A(800,name.length>14?84:108);x.fillText(name||'....................',W/2,990);
+    x.setLineDash([4,10]);x.strokeStyle='#C9A06A';x.lineWidth=4;x.beginPath();x.moveTo(260,1025);x.lineTo(W-260,1025);x.stroke();x.setLineDash([]);
+    if(medal){x.save();x.translate(W-215,880);x.rotate(.18);x.drawImage(medal,-80,-80,160,160);x.restore()}
+    if(pair)x.drawImage(pair,130,800,120,176);
+    x.fillStyle='#3D2412';x.font=R(600,42);x.fillText(`تقديراً ${v('لإتمامه','لإتمامها')} مرحلة الروضة بنجاح وتميّز`,W/2,1100);
+    if(yr){x.font=R(500,36);x.fillStyle='#7B4A26';x.fillText(`للعام الدراسي ${AD(yr)}`,W/2,1155)}
+    x.fillStyle='#43A047';rr(W/2-250,1185,500,84,42);x.fill();x.fillStyle='#fff';x.font=A(800,48);x.fillText(v('أحسنتَ يا بطل!','أحسنتِ يا بطلة!'),W/2,1243);
+    x.fillStyle='#3D2412';x.font=R(400,34);
+    x.fillText(v('تعلّمتَ الحروف والأرقام، وحفظتَ من كتاب الله، ولعبتَ مع أصدقائك','تعلّمتِ الحروف والأرقام، وحفظتِ من كتاب الله، ولعبتِ مع صديقاتكِ'),W/2,1325);
+    x.fillText(v('نتمنّى لك مستقبلاً مشرقاً، وتفوّقاً دائماً في المدرسة','نتمنّى لكِ مستقبلاً مشرقاً، وتفوّقاً دائماً في المدرسة'),W/2,1380);
+    x.fillStyle='#B5651D';x.font=R(500,34);x.fillText(v('بارك الله فيك، وجعلك قرّة عين لوالديك','بارك الله فيكِ، وجعلكِ قرّة عين لوالديكِ'),W/2,1440);
+    if(trophy)x.drawImage(trophy,W/2-85,1465,170,170);
+    if(star){x.drawImage(star,W/2-170,1560,60,60);x.drawImage(star,W/2+110,1560,60,60)}
+    x.strokeStyle='#7B4A26';x.lineWidth=3;x.beginPath();x.moveTo(W-470,1580);x.lineTo(W-170,1580);x.moveTo(170,1580);x.lineTo(470,1580);x.stroke();
+    x.fillStyle='#3D2412';x.font=R(600,34);x.fillText(t||'المعلّمة',W-320,1560);x.fillText('إدارة الروضة',320,1560);
+    x.fillStyle='#7B4A26';x.font=R(400,26);x.fillText('التوقيع',W-320,1618);x.fillText('الختم والتوقيع',320,1618);
+    x.fillStyle='#7CA7C8';x.font=R(400,22);x.fillText('تعلّم مع سمسوم وتوتة',W/2,1662)}
+  function star5(X,Y,r){x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;x.lineTo(X+q*Math.cos(a),Y+q*Math.sin(a))}x.fill()}
   const rd=()=>{clearTimeout(rd.t);rd.t=setTimeout(draw,150)};
   ['#ceName','#ceKg','#ceYear','#ceT'].forEach(s=>$(s).addEventListener('input',rd));
   $$('.cg .btn').forEach(b=>b.onclick=()=>{G=b.dataset.g;$$('.cg .btn').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()});
   const fname=()=>'شهادة تخرج '+($('#ceName').value.trim()||'الروضة')+'.png';
   $('#ceSave').onclick=()=>cv.toBlob(b=>dl(b,fname()),'image/png');
   $('#cePrint').onclick=()=>{let w=$('#printCert');if(!w){w=document.createElement('div');w.id='printCert';document.body.appendChild(w)}w.innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="">`;
-    document.body.classList.add('printing');setTimeout(()=>{print();document.body.classList.remove('printing')},300)};
+    document.body.classList.add('printing','portrait');setTimeout(()=>{print();document.body.classList.remove('printing','portrait')},300)};
   addEventListener('hashchange',()=>{if(location.hash==='#parents')draw()});if(location.hash==='#parents')draw();})();
 /* ---------- letter tracing worksheets (A4 portrait) ---------- */
 (()=>{const cv=$('#trCv'),x=cv.getContext('2d'),W=cv.width,H=cv.height;const NJ='اأإآدذرزوؤ';
@@ -1079,7 +1152,7 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
   const AN=[['1f418','فيل'],['1f981','أسد'],['1f992','زرافة'],['1f43b','دبّ'],['1f422','سلحفاة'],['1f407','أرنب'],['1f40e','حصان'],['1f42a','جمل'],['1f411','خروف'],['1f986','بطّة'],['1f98a','ثعلب'],['1f41f','سمكة'],['1f412','قرد'],['1f415','كلب'],['1f408','قطّة']];
   const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
   const ld={},load=c=>ld[c]||(ld[c]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`img/${c}.svg`}));
-  const F=(w,s)=>`${w} ${s}px "Baloo Bhaijaan 2", sans-serif`,AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  const F=(w,s)=>`${w} ${s}px Alexandria, "Baloo Bhaijaan 2", sans-serif`,AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   const rr=(X,Y,w,h,r,fill,stroke,lw=4)=>{x.beginPath();x.roundRect(X,Y,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}};
   const dot=(X,Y)=>{x.fillStyle='#3D2412';x.beginPath();x.arc(X,Y,11,0,7);x.fill()};
   const star=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;x.lineTo(X+q*Math.cos(a),Y+q*Math.sin(a))}x.fill()};
@@ -1125,7 +1198,64 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
     if(rab)x.drawImage(rab,ox+(C-1)*cs+cs/2-75,oy-165,150,150);if(car)x.drawImage(car,ox+cs/2-50,oy+R*cs+8,100,100);
     x.fillStyle='#e53935';x.beginPath();x.moveTo(ox+(C-.5)*cs,oy+10);x.lineTo(ox+(C-.5)*cs-22,oy-18);x.lineTo(ox+(C-.5)*cs+22,oy-18);x.fill();
     x.fillStyle='#FFC94D';x.beginPath();x.arc(170,470,48,0,7);x.fill();foot()}
-  async function draw(){try{await document.fonts.load('800 80px "Baloo Bhaijaan 2"')}catch(e){}
+  const SHN={circle:'دائرة',square:'مربّع',rect:'مستطيل',triangle:'مثلّث',star:'نجمة',heart:'قلب',oval:'بيضاوي'};
+  function shp(k,X,Y,s,fill,stroke,lw=5){x.beginPath();const h=s/2;
+    if(k==='circle')x.arc(X,Y,h,0,7);else if(k==='square')x.rect(X-h,Y-h,s,s);else if(k==='rect')x.rect(X-h*1.4,Y-h*.75,s*1.4,s*.75);
+    else if(k==='oval')x.ellipse(X,Y,h*1.3,h*.8,0,0,7);else if(k==='triangle'){x.moveTo(X,Y-h);x.lineTo(X+h*1.1,Y+h*.85);x.lineTo(X-h*1.1,Y+h*.85);x.closePath()}
+    else if(k==='star'){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?h*.45:h*1.05;x.lineTo(X+q*Math.cos(a),Y+q*Math.sin(a))}x.closePath()}
+    else if(k==='heart'){x.moveTo(X,Y+h*.9);x.bezierCurveTo(X-h*1.5,Y-h*.1,X-h*.7,Y-h*1.2,X,Y-h*.4);x.bezierCurveTo(X+h*.7,Y-h*1.2,X+h*1.5,Y-h*.1,X,Y+h*.9)}
+    if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.lineWidth=lw;x.strokeStyle=stroke;x.lineJoin='round';x.stroke()}}
+  const PC=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#f4b400','#ff6b9a'];
+  function patternSheet(){frame('أكمل النمط','انظر إلى كل سطر، ثم لوّن الأشكال لتكمل النمط');
+    const top=430,rh=178,kinds=['circle','star','heart','triangle','square'],units=[[0,1],[0,1,2],[0,0,1],[0,1,1]];
+    for(let r=0;r<6;r++){const y=top+r*rh;rr(140,y,W-280,rh-28,30,'#fff',PC[r],5);
+      const u=units[(Math.random()*4)|0],k=sh(kinds),c=sh(PC),same=Math.random()<.5,cy=y+(rh-28)/2;
+      x.setLineDash([8,8]);x.strokeStyle='#c9b89a';x.lineWidth=3;x.beginPath();x.moveTo(W-140-96*6-8,y+15);x.lineTo(W-140-96*6-8,y+rh-43);x.stroke();x.setLineDash([]);
+      for(let i=0;i<10;i++){const v=u[i%u.length],X=W-140-48-96*i-(i>=6?16:0);shp(same?k[0]:k[v],X,cy,62,i<6?c[v]:null,i<6?'#3D2412':'#8a7a66',i<6?3:4)}}
+    foot()}
+  async function linesSheet(){const P=sh([['1f697','1f3e0'],['1f68c','1f3eb'],['1f41d','1f33c'],['1f407','1f955'],['1f412','1f34c'],['1f986','1f41f']]).slice(0,5),ty=sh(['line','wave','zig','steps','loops']);
+    const im=await Promise.all(P.flat().map(load));frame('تتبّع الخطوط','تتبّع الخط المنقّط من الصورة حتى تصل إلى مكانها');
+    P.forEach((_,r)=>{const y=470+r*218,a=W-250,b=280;if(im[2*r])x.drawImage(im[2*r],W-235,y-65,130,130);if(im[2*r+1])x.drawImage(im[2*r+1],105,y-65,130,130);
+      x.setLineDash([2,18]);x.lineCap='round';x.lineWidth=11;x.strokeStyle='#8a7a66';x.beginPath();x.moveTo(a,y);const L=a-b,t=ty[r];
+      for(let i=1;i<=60;i++){const X=a-L*i/60,p=i/60;let Y=y;if(t==='wave')Y=y+55*Math.sin(p*Math.PI*4);else if(t==='zig')Y=y+(((i%12)<6?(i%6):6-(i%6))/6*110-55);else if(t==='steps')Y=y+((Math.floor(p*6)%2)?-45:45);else if(t==='loops')Y=y-Math.abs(70*Math.sin(p*Math.PI*5))+35;x.lineTo(X,Y)}
+      x.stroke();x.setLineDash([]);x.fillStyle='#43a047';x.beginPath();x.arc(a,y,14,0,7);x.fill()});foot()}
+  function scissors(X,Y){x.strokeStyle='#3D2412';x.lineWidth=5;x.beginPath();x.arc(X+22,Y-14,11,0,7);x.moveTo(X+33,Y+14+11);x.arc(X+22,Y+14,11,0,7);x.moveTo(X+12,Y-8);x.lineTo(X-28,Y+10);x.moveTo(X+12,Y+8);x.lineTo(X-28,Y-10);x.stroke()}
+  function shapesSheet(){const K=sh(Object.keys(SHN)).slice(0,4),c=sh(PC);frame('قُصّ والصق','قُصّ الأشكال والصقها بجانب أسمائها');
+    K.forEach((k,i)=>{const y=420+i*190;rr(140,y,W-280,165,26,'#fff','#E8D5B0',4);x.fillStyle='#3D2412';x.font=F(800,52);x.fillText(SHN[k],W-320,y+100);
+      x.setLineDash([14,10]);rr(200,y+20,380,125,18,null,'#9a8a7a',4);x.setLineDash([])});
+    const cy=1255;x.setLineDash([16,12]);x.strokeStyle='#3D2412';x.lineWidth=3;x.beginPath();x.moveTo(150,cy);x.lineTo(W-200,cy);x.stroke();x.setLineDash([]);scissors(W-160,cy);
+    x.fillStyle='#7B4A26';x.font=F(600,28);x.fillText('قُصّ على الخطوط المنقّطة',W/2,cy-18);
+    const L=sh(K),bw=225;L.forEach((k,i)=>{const X=W-150-bw/2-i*(bw+20),Y=1365;x.setLineDash([12,8]);rr(X-bw/2,Y-80,bw,160,14,null,'#3D2412',3);x.setLineDash([]);shp(k,X,Y,110,c[K.indexOf(k)],'#3D2412',3)});foot()}
+  function gridSheet(){const K=sh(['circle','square','triangle','star','heart']).slice(0,3),C=sh([['#e53935','أحمر'],['#1e88e5','أزرق'],['#43a047','أخضر'],['#f4b400','أصفر'],['#8e24aa','بنفسجي']]).slice(0,3);
+    frame('شبكة الألغاز','ارسم في كل مربّع شكلَ سطرِه بلونِ عمودِه');const cs=215,ox=(W-cs*4)/2,oy=430;
+    for(let r=0;r<4;r++)for(let c=0;c<4;c++){const X=W-ox-(c+1)*cs,Y=oy+r*cs;rr(X+6,Y+6,cs-12,cs-12,22,r===0||c===0?'#FCE9C4':'#fff','#C9A06A',4);
+      if(r===0&&c>0){x.fillStyle=C[c-1][0];x.beginPath();x.arc(X+cs/2,Y+cs/2-20,48,0,7);x.fill();x.fillStyle='#3D2412';x.font=F(700,32);x.fillText(C[c-1][1],X+cs/2,Y+cs-30)}
+      else if(c===0&&r>0)shp(K[r-1],X+cs/2,Y+cs/2,100,null,'#3D2412',6);
+      else if(r===1&&c===1){shp(K[0],X+cs/2,Y+cs/2-12,90,C[0][0],'#3D2412',3);x.fillStyle='#7B4A26';x.font=F(600,26);x.fillText('مثال',X+cs/2,Y+cs-22)}
+      else if(r===0&&c===0)star(X+cs/2,Y+cs/2,50,'#F4B400')}
+    x.fillStyle='#3D2412';x.font=F(600,32);x.fillText('فكّر جيداً واستمتع!',W/2,oy+4*cs+60);foot()}
+  async function faceSheet(){const girl=Math.random()<.5,ex=await load(girl?'1f467':'1f466'),pen=await load('270f');
+    frame('ارسم الوجه','انظر إلى المثال، وارسم العينين والأنف والفم');
+    rr(W-330,400,200,240,24,'#fff','#1e88e5',5);x.fillStyle='#1e88e5';rr(W-300,385,140,40,20,'#1e88e5');x.fillStyle='#fff';x.font=F(700,26);x.fillText('مثال',W-230,414);if(ex)x.drawImage(ex,W-310,445,160,160);
+    const cx=W/2,cy=930,hc='#5B3A1E';x.lineWidth=6;x.strokeStyle='#3D2412';
+    x.fillStyle=girl?'#EC7FA8':'#3B82C4';x.beginPath();x.moveTo(cx-430,1560);x.quadraticCurveTo(cx-420,1330,cx-150,1300);x.lineTo(cx+150,1300);x.quadraticCurveTo(cx+420,1330,cx+430,1560);x.closePath();x.fill();x.stroke();
+    x.fillStyle='#F2C49B';x.fillRect(cx-90,1180,180,130);x.strokeRect(cx-90,1180,180,0);
+    if(girl){x.fillStyle=hc;x.beginPath();x.roundRect(cx-330,cy-260,660,560,120);x.fill()}
+    x.fillStyle='#F9D8B8';[-1,1].forEach(d=>{x.beginPath();x.ellipse(cx+d*285,cy+20,50,75,0,0,7);x.fill();x.stroke()});
+    x.beginPath();x.ellipse(cx,cy,280,340,0,0,7);x.fill();x.stroke();
+    x.fillStyle=hc;x.beginPath();x.moveTo(cx-300,cy-90);x.ellipse(cx,cy-150,305,240,0,Math.PI*1.05,Math.PI*1.95);x.lineTo(cx+300,cy-90);x.quadraticCurveTo(cx+190,cy-230,cx+30,cy-170);x.quadraticCurveTo(cx-140,cy-250,cx-300,cy-90);x.fill();
+    if(girl){[-1,1].forEach(d=>{x.fillStyle='#ff6b9a';x.beginPath();x.ellipse(cx+d*250,cy-300,48,30,d*.5,0,7);x.fill()})}
+    if(pen){x.save();x.translate(W-230,1250);x.drawImage(pen,-90,-90,180,180);x.restore()}foot()}
+  async function freeSheet(){const I=['ارسم حيوانك المفضّل ولوّنه','ارسم بيتك وأسرتك','ارسم فاكهتك المفضّلة','ارسم نفسك وأنت تلعب','ارسم البحر والسمك'];
+    const [lion,ele,gir,cr,sun]=await Promise.all(['1f981','1f418','1f992','1f58d','2600'].map(load));frame('صفحة الرسم الحرّ',I[(Math.random()*I.length)|0]);
+    const X0=150,Y0=420,X1=W-150,Y1=1470;x.lineWidth=7;x.lineCap='round';let k=0;
+    const seg=(ax,ay,bx,by)=>{const n=Math.round(Math.hypot(bx-ax,by-ay)/44);for(let i=0;i<n;i++){x.strokeStyle=PC[k++%7];x.beginPath();x.moveTo(ax+(bx-ax)*i/n,ay+(by-ay)*i/n);x.lineTo(ax+(bx-ax)*(i+.6)/n,ay+(by-ay)*(i+.6)/n);x.stroke()}};
+    seg(X0,Y0,X1,Y0);seg(X1,Y0,X1,Y1);seg(X1,Y1,X0,Y1);seg(X0,Y1,X0,Y0);
+    if(sun)x.drawImage(sun,X0-40,Y0-60,120,120);if(cr){x.drawImage(cr,X1-60,Y0-50,110,110)}
+    if(lion)x.drawImage(lion,X1-150,Y1-110,180,180);if(ele)x.drawImage(ele,X0-30,Y1-110,180,180);if(gir&&Math.random()<.5)x.drawImage(gir,W/2-70,Y1-80,140,140);
+    [[X0+40,Y0+300],[X1-40,Y0+500],[X0+30,Y0+700]].forEach(([a,b],i)=>star(a,b,18,PC[i+3]));foot()}
+  async function draw(){try{await document.fonts.load('800 80px Alexandria')}catch(e){}
+    if(T==='pattern')return patternSheet();if(T==='lines')return linesSheet();if(T==='shapes')return shapesSheet();if(T==='grid')return gridSheet();if(T==='face')return faceSheet();if(T==='free')return freeSheet();
     if(T==='match')await matchSheet(FR,'وصّل المتشابه','وصّل كل فاكهة بالفاكهة المشابهة لها');
     else if(T==='shadow')await matchSheet(AN,'وصّل بالظل','وصّل كل حيوان بظلّه الصحيح',1);
     else if(T==='count')await countSheet();else if(T==='big')await bigSheet();else await mazeSheet()}
