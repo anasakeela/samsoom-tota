@@ -661,15 +661,31 @@ const kid=(h,w,c)=>`<svg viewBox="0 0 100 130" width="100%" height="100%"><line 
 const table=(up)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="12" y="46" width="76" height="9" rx="3" fill="#8d6e63"/><rect x="18" y="55" width="7" height="40" fill="#6d4c41"/><rect x="75" y="55" width="7" height="40" fill="#6d4c41"/><circle cx="50" cy="${up?30:83}" r="13" fill="#e53935"/><circle cx="45" cy="${up?25:78}" r="4" fill="#fff8"/></svg>`;
 const cup=(full)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M25 12h50l-7 80H32z" fill="#e3f2fd" stroke="#90a4ae" stroke-width="4" stroke-linejoin="round"/>${full?'<path d="M29 24h42l-6 64H35z" fill="#42a5f5"/>':''}</svg>`;
 const em=(c,sz=100)=>`<img src="img/${c}.svg" alt="" style="width:${sz}%;height:auto">`;
-const OPP=[['tall','طويل',kid(70,30,'#1e88e5'),'قصير',kid(22,30,'#1e88e5')],
- ['fat','سمين',kid(46,64,'#43a047'),'ضعيف',kid(46,20,'#43a047')],
- ['up','فوق',table(1),'أسفل',table(0)],
- ['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
- ['full','ممتلئ',cup(1),'فارغ',cup(0)],
- ['hot','حار',em('1f525'),'بارد',em('2744')],
- ['day','نهار',em('2600'),'ليل',em('1f319')],
+const shirt=(dirty)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M35 10l-25 14 9 20 10-5v52h42V39l10 5 9-20-25-14c-3 8-9 12-15 12s-12-4-15-12z" fill="${dirty?'#cfd8dc':'#4fc3f7'}" stroke="#546e7a" stroke-width="3" stroke-linejoin="round"/>${dirty?'<g fill="#795548"><ellipse cx="42" cy="55" rx="9" ry="6"/><circle cx="60" cy="72" r="7"/><ellipse cx="55" cy="45" rx="4" ry="3"/><circle cx="40" cy="80" r="4"/><ellipse cx="70" cy="30" rx="4" ry="3"/></g>':'<g fill="#fff"><path d="M70 55l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M38 66l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>'}</svg>`;
+const front=(f)=>{const ball='<circle cx="50" cy="'+(f?68:30)+'" r="16" fill="#e53935"/><circle cx="44" cy="'+(f?62:24)+'" r="5" fill="#fff8"/>',box='<rect x="18" y="34" width="64" height="58" rx="6" fill="#ffb74d" stroke="#e65100" stroke-width="3"/><line x1="18" y1="50" x2="82" y2="50" stroke="#e65100" stroke-width="3"/>';return `<svg viewBox="0 0 100 100" width="100%" height="100%">${f?box+ball:ball+box}</svg>`};
+const door=(open)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="22" y="8" width="56" height="88" fill="${open?'#37474f':'#8d6e63'}" stroke="#4e342e" stroke-width="4"/>${open?'<path d="M22 8L8 16v74l14 6z" fill="#a1887f" stroke="#4e342e" stroke-width="3"/><circle cx="12" cy="54" r="2.5" fill="#ffd54f"/><rect x="22" y="82" width="56" height="14" fill="#ffe082"/>':'<rect x="30" y="18" width="40" height="28" rx="3" fill="none" stroke="#6d4c41" stroke-width="3"/><rect x="30" y="54" width="40" height="32" rx="3" fill="none" stroke="#6d4c41" stroke-width="3"/><circle cx="68" cy="52" r="4" fill="#ffd54f"/>'}</svg>`;
+const near=(n)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="58" fill="#e3f2fd"/><rect y="58" width="100" height="42" fill="#9ccc65"/><path d="M42 58h16l22 42H20z" fill="#bcaaa4"/><image href="img/1f333.svg" ${n?'x="14" y="22" width="72" height="72"':'x="44" y="42" width="16" height="16"'}/></svg>`;
+const sit=(s)=>s?`<svg viewBox="0 0 100 130" width="100%" height="100%"><line x1="5" y1="126" x2="95" y2="126" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/><rect x="22" y="78" width="48" height="8" rx="3" fill="#8d6e63"/><rect x="24" y="86" width="6" height="40" fill="#6d4c41"/><rect x="62" y="86" width="6" height="40" fill="#6d4c41"/><rect x="22" y="40" width="7" height="42" fill="#6d4c41"/><rect x="34" y="42" width="24" height="38" rx="10" fill="#f06292"/><rect x="44" y="72" width="30" height="10" rx="5" fill="#5d4037"/><rect x="66" y="72" width="9" height="34" rx="4" fill="#5d4037"/><circle cx="46" cy="28" r="15" fill="#ffcc99"/><circle cx="41" cy="26" r="2" fill="#333"/><circle cx="51" cy="26" r="2" fill="#333"/><path d="M41 33q5 4 10 0" stroke="#333" stroke-width="2" fill="none"/></svg>`:kid(56,26,'#f06292');
+const many=(n)=>{const pos=n?[[30,40],[70,40]]:[[18,22],[50,22],[82,22],[34,50],[66,50],[18,78],[50,78],[82,78]];return `<svg viewBox="0 0 100 100" width="100%" height="100%">${pos.map(([x,y])=>`<image href="img/1f34e.svg" x="${x-(n?18:12)}" y="${y-(n?18:12)}" width="${n?36:24}" height="${n?36:24}"/>`).join('')}</svg>`};
+const photo=(f)=>`<img src="img/${f}" alt="" style="height:100%;width:auto;max-width:100%;object-fit:contain">`;
+const OPP=[['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
+ ['strong','قوي',em('1f4aa'),'ضعيف',em('1f62b')],
+ ['fast','سريع',em('1f407'),'بطيء',em('1f422')],
+ ['tall','طويل',kid(70,30,'#1e88e5'),'قصير',kid(22,30,'#1e88e5')],
  ['happy','سعيد',em('1f600'),'حزين',em('1f622')],
- ['fast','سريع',em('1f407'),'بطيء',em('1f422')]];
+ ['clean','نظيف',shirt(0),'متسخ',shirt(1)],
+ ['up','فوق',table(1),'تحت',table(0)],
+ ['front','أمام',front(1),'خلف',front(0)],
+ ['open','مفتوح',door(1),'مغلق',door(0)],
+ ['full','ممتلئ',cup(1),'فارغ',cup(0)],
+ ['man','رجل',em('1f468'),'امرأة',em('1f469')],
+ ['girl','بنت',photo('tota-full.webp'),'ولد',photo('samsoom-full.webp')],
+ ['near','قريب',near(1),'بعيد',near(0)],
+ ['stand','واقف',sit(0),'جالس',sit(1)],
+ ['pretty','جميل',em('1f339'),'قبيح',em('1f940')],
+ ['night','ليل',em('1f319'),'نهار',em('2600')],
+ ['few','قليل',many(1),'كثير',many(0)],
+ ['cold','بارد',em('2744'),'حار',em('1f525')]];
 const opBox=(h,sz)=>`<span style="display:flex;align-items:flex-end;justify-content:center;width:${sz}px;height:${sz}px">${h}</span>`;
 $('#oppG').innerHTML=OPP.map((o,i)=>`<div class="opc"><button data-o="${i}" data-s="a">${opBox(o[2],96)}<b>${o[1]}</b></button><span class="vs">↔</span><button data-o="${i}" data-s="b">${opBox(o[4],96)}<b>${o[3]}</b></button></div>`).join('');
 function opShow(i,side){const o=OPP[i],w=side==='a'?o[1]:o[3],k=`op-${o[0]}-${side}`;
