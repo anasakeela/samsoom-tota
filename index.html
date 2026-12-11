@@ -668,9 +668,25 @@ const near=(n)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect wid
 const sit=(s)=>s?`<svg viewBox="0 0 100 130" width="100%" height="100%"><line x1="5" y1="126" x2="95" y2="126" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/><rect x="22" y="78" width="48" height="8" rx="3" fill="#8d6e63"/><rect x="24" y="86" width="6" height="40" fill="#6d4c41"/><rect x="62" y="86" width="6" height="40" fill="#6d4c41"/><rect x="22" y="40" width="7" height="42" fill="#6d4c41"/><rect x="34" y="42" width="24" height="38" rx="10" fill="#f06292"/><rect x="44" y="72" width="30" height="10" rx="5" fill="#5d4037"/><rect x="66" y="72" width="9" height="34" rx="4" fill="#5d4037"/><circle cx="46" cy="28" r="15" fill="#ffcc99"/><circle cx="41" cy="26" r="2" fill="#333"/><circle cx="51" cy="26" r="2" fill="#333"/><path d="M41 33q5 4 10 0" stroke="#333" stroke-width="2" fill="none"/></svg>`:kid(56,26,'#f06292');
 const many=(n)=>{const pos=n?[[30,40],[70,40]]:[[18,22],[50,22],[82,22],[34,50],[66,50],[18,78],[50,78],[82,78]];return `<svg viewBox="0 0 100 100" width="100%" height="100%">${pos.map(([x,y])=>`<image href="img/1f34e.svg" x="${x-(n?18:12)}" y="${y-(n?18:12)}" width="${n?36:24}" height="${n?36:24}"/>`).join('')}</svg>`};
 const photo=(f)=>`<img src="img/${f}" alt="" style="height:100%;width:auto;max-width:100%;object-fit:contain">`;
+const lifter=(strong)=>strong?`<svg viewBox="0 0 120 130" width="100%" height="100%">
+<rect x="6" y="14" width="10" height="30" rx="4" fill="#616161"/><rect x="16" y="20" width="7" height="18" rx="3" fill="#757575"/><rect x="104" y="14" width="10" height="30" rx="4" fill="#616161"/><rect x="97" y="20" width="7" height="18" rx="3" fill="#757575"/><rect x="18" y="27" width="84" height="4" rx="2" fill="#333"/>
+<path d="M40 70L32 30M80 70L88 30" stroke="#ffcc99" stroke-width="9" stroke-linecap="round"/>
+<rect x="44" y="62" width="32" height="34" rx="8" fill="#f4511e"/><rect x="44" y="92" width="32" height="14" rx="3" fill="#212121"/>
+<path d="M50 106v18M70 106v18" stroke="#ffcc99" stroke-width="8" stroke-linecap="round"/><path d="M44 125h12M66 125h12" stroke="#e53935" stroke-width="6" stroke-linecap="round"/>
+<circle cx="60" cy="46" r="15" fill="#ffcc99"/><path d="M45 42q2-14 15-14t15 12q-6-5-15-5t-15 7z" fill="#8d5524"/>
+<path d="M53 45q2-2 4 0M63 45q2-2 4 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M53 51q7 8 14 0z" fill="#c62828"/><circle cx="51" cy="50" r="2.5" fill="#ff8a80"/><circle cx="69" cy="50" r="2.5" fill="#ff8a80"/></svg>`
+:`<svg viewBox="0 0 120 130" width="100%" height="100%">
+<g fill="#4fc3f7"><path d="M30 30q3 5 0 7q-3-2 0-7z"/><path d="M86 34q3 5 0 7q-3-2 0-7z"/><path d="M92 22q3 5 0 7q-3-2 0-7z"/></g>
+<path d="M52 66q-6 18 2 34M66 64q4 18 4 34" stroke="#ffcc99" stroke-width="7" stroke-linecap="round" fill="none"/>
+<rect x="44" y="96" width="10" height="16" rx="3" fill="#616161"/><rect x="66" y="94" width="10" height="16" rx="3" fill="#616161"/><rect x="50" y="101" width="22" height="5" rx="2" fill="#333"/>
+<path d="M48 58q12-8 22 0l3 32H46z" fill="#ec407a"/><rect x="46" y="88" width="28" height="12" rx="3" fill="#4fc3f7"/>
+<path d="M52 100l-4 24M68 100l4 24" stroke="#ffcc99" stroke-width="6" stroke-linecap="round"/><path d="M42 125h10M70 125h10" stroke="#26a69a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="60" cy="42" r="15" fill="#ffcc99"/><path d="M45 38q2-14 15-14t15 12q-6-5-15-5t-15 7z" fill="#e64a19"/>
+<circle cx="54" cy="42" r="2" fill="#333"/><circle cx="66" cy="42" r="2" fill="#333"/><path d="M51 37l6 2M69 37l-6 2" stroke="#333" stroke-width="1.6"/><path d="M55 50q5-4 10 0" stroke="#333" stroke-width="2" fill="none"/>
+<path d="M38 76l-4-3M38 82l-5 0M82 76l4-3M82 82l5 0" stroke="#555" stroke-width="2" stroke-linecap="round"/></svg>`;
 const OPP=[['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
  ['fat','سمين',kid(46,64,'#43a047'),'نحيف',kid(46,20,'#43a047')],
- ['strong','قوي',em('1f4aa'),'ضعيف',em('1f62b')],
+ ['strong','قوي',lifter(1),'ضعيف',lifter(0)],
  ['fast','سريع',em('1f407'),'بطيء',em('1f422')],
  ['tall','طويل',kid(70,30,'#1e88e5'),'قصير',kid(22,30,'#1e88e5')],
  ['happy','سعيد',em('1f600'),'حزين',em('1f622')],
