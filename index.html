@@ -387,7 +387,7 @@ footer a{color:inherit}
 </div>
 </div></section>
 
-<footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><br><small>الرسوم من مكتبة Twemoji (رخصة CC-BY 4.0)</small></footer>
+<footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><br><small>الرسوم من مكتبة Twemoji (رخصة CC-BY 4.0) · <a href="admin.html" style="opacity:.6">🔒 إشراف</a></small></footer>
 <div class="toast" id="toast"></div>
 <style>.cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
 <style>
@@ -431,10 +431,12 @@ footer a{color:inherit}
 </style>
 <div class="cheer" id="cheer" aria-live="polite"><img src="img/samsoom-h.webp" alt=""><span>أحسنت!</span></div>
 
+<script>document.write('<script src="content.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG=Object.assign({hidden:[],removed:{},added:{}},window.SITE_CFG||{});const AUD={};const RM=(sec,i)=>(CFG.removed[sec]||[]).includes(i);const ADD=k=>CFG.added[k]||[];
 const toastEl=$('#toast');let tt;
 function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
 
@@ -466,7 +468,7 @@ let player=null;const AV='17';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
-  player=new Audio('audio/'+key+'.mp3?v='+AV);player.play().catch(()=>say(text,lang))}
+  player=new Audio(AUD[key]||('audio/'+key+'.mp3?v='+AV));player.play().catch(()=>say(text,lang))}
 function say(text,lang='ar'){
   if(T){T.speak(text,{language:lang,rate:.85}).catch(e=>{if(e&&e.code!=='viewer_stopped')web(text,lang)})}else web(text,lang)}
 
@@ -476,8 +478,10 @@ const ARN=[['١','واحد'],['٢','اثنان'],['٣','ثلاثة'],['٤','أر
 const EN=[['A','Apple','1f34e'],['B','Ball','26bd'],['C','Cat','1f408'],['D','Dog','1f415'],['E','Egg','1f95a'],['F','Fish','1f41f'],['G','Goat','1f410'],['H','Hat','1f3a9'],['I','Ice cream','1f366'],['J','Juice','1f9c3'],['K','Kite','1fa81'],['L','Lion','1f981'],['M','Moon','1f319'],['N','Nest','1faba'],['O','Orange','1f34a'],['P','Pen','1f58a'],['Q','Queen','1f451'],['R','Rain','1f327'],['S','Sun','2600'],['T','Tree','1f333'],['U','Umbrella','2602'],['V','Van','1f690'],['W','Watch','231a'],['X','Fox','1f98a'],['Y','Yo-yo','1fa80'],['Z','Zebra','1f993']];
 const ENN=['one','two','three','four','five','six','seven','eight','nine','ten'];
 const COL=[['أخضر','Green','#43a047'],['أحمر','Red','#e53935'],['أصفر','Yellow','#fdd835'],['أزرق','Blue','#1e88e5'],['برتقالي','Orange','#fb8c00'],['وردي','Pink','#f06292'],['بنفسجي','Purple','#8e24aa'],['بنّي','Brown','#795548'],['أبيض','White','#ffffff'],['أسود','Black','#212121']];
+ADD('col').forEach(c=>{const n=COL.push([c.ar,c.en,c.color||'#999']);if(c.audAr){AUD['ar-c'+n]=c.audAr;REC.add('ar-c'+n)};if(c.audEn){AUD['en-c'+n]=c.audEn;REC.add('en-c'+n)}});
 const star=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return (cx+d*Math.cos(a)).toFixed(1)+','+(cy+d*Math.sin(a)).toFixed(1)}).join(' ');
 const SH=[['مربّع','Square','<rect x="10" y="10" width="80" height="80" rx="4"/>','#1e88e5'],['مستطيل','Rectangle','<rect x="4" y="24" width="92" height="52" rx="4"/>','#8e24aa'],['مثلّث','Triangle','<polygon points="50,8 94,90 6,90"/>','#43a047'],['دائرة','Circle','<circle cx="50" cy="50" r="42"/>','#ff6b35'],['هلال','Crescent','<path d="M64 8A44 44 0 1 0 64 92A48 48 0 0 1 64 8Z"/>','#ffb300'],['نجمة','Star',`<polygon points="${star(50,54,46,19)}"/>`,'#fdd835'],['معيّن','Diamond','<polygon points="50,4 92,50 50,96 8,50"/>','#1fb5a6'],['قلب','Heart','<path d="M50 90C20 66 5 50 5 32 5 17 17 7 30 7c10 0 17 6 20 14 3-8 10-14 20-14 13 0 25 10 25 25 0 18-15 34-45 58z"/>','#e53935'],['بيضاوي','Oval','<ellipse cx="50" cy="50" rx="46" ry="30"/>','#f06292']];
+ADD('sh').forEach(x=>{const n=SH.push([x.name,'',`<image href="${esc(x.img||'')}" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>`,'#888']);if(x.aud){AUD['ar-s'+n]=x.aud;REC.add('ar-s'+n)}});
 const shapeSvg=(s,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" fill="${s[3]}">${s[2]}</svg>`;
 const pic=(c,sz)=>`<img src="img/${c}.svg" width="${sz}" height="${sz}" alt="" draggable="false">`;
 const KIDS=['#ff6b35','#1fb5a6','#7e57c2','#e53935','#1e88e5','#43a047','#f06292','#fb8c00'];
@@ -510,6 +514,7 @@ $('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b
 function ask(){if(ans&&ans.k&&REC.has(ans.k)){play(ans.k,ans.s,ans.l);return}if(ans)say(ans.l==='en'?`Where is ${ans.s}?`:`أين ${ans.s}؟`,ans.l)}
 const ch=$('#cheer');let chT;function cheer(t){ch.querySelector('span').textContent=t||'أحسنت!';ch.querySelector('img').src=Math.random()<.5?'img/samsoom-h.webp':'img/tota-h.webp';ch.classList.add('on');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),1600)}
 const LBL={ar:AR.map(a=>a[0]),num:ARN.map(n=>n[0]),col:COL.map(c=>c[0]),sh:SH.map(x=>x[0]),en:EN.map(a=>a[0])};
+for(const m of Object.keys(MODES)){const keep=MODES[m][1].map((x,i)=>!RM(m,i));MODES[m][1]=MODES[m][1].filter((x,i)=>keep[i]);if(LBL[m])LBL[m]=LBL[m].filter((x,i)=>keep[i])}
 let RNG={};try{RNG=JSON.parse(localStorage.getItem('st-range')||'{}')}catch(e){}
 const rget=()=>{const n=MODES[mode][1].length;let [f,t]=RNG[mode]||[0,n-1];f=Math.max(0,Math.min(f,n-1));t=Math.max(0,Math.min(t,n-1));if(f>t)[f,t]=[t,f];return[f,t]};
 function rngUI(){const lb=LBL[mode]||MODES[mode][1].map(x=>x.s),[f,t]=rget(),o=lb.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
@@ -623,7 +628,7 @@ function recOnly(key){if(REC.has(key)){play(key,'');return true}toast('التل�
 let qRun=0,qAud=null,qRepN=1;const QTXT=n=>AN(n);
 function qStopAll(){qRun++;try{if(qAud){qAud.pause();qAud=null}if(player)player.pause();if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
   $('#qStop').hidden=true;$('#qStat').hidden=true;$$('.aya.on,.aya.you').forEach(x=>x.classList.remove('on','you'))}
-function qPlayKey(key,run){return new Promise(res=>{if(run!==qRun)return res(0);const a=new Audio('audio/'+key+'.mp3?v='+AV);qAud=a;let t0=0;
+function qPlayKey(key,run){return new Promise(res=>{if(run!==qRun)return res(0);const a=new Audio(AUD[key]||('audio/'+key+'.mp3?v='+AV));qAud=a;let t0=0;
   a.onended=()=>res(a.duration||((Date.now()-t0)/1000));a.onerror=()=>res(0);t0=Date.now();a.play().catch(()=>res(0))})}
 function qWait(ms,run,bar){return new Promise(res=>{const t0=Date.now();const tick=()=>{if(run!==qRun)return res();const p=Math.min(1,(Date.now()-t0)/ms);if(bar)$('#qBar').style.width=(p*100)+'%';if(p>=1)res();else requestAnimationFrame(tick)};tick()})}
 function qSay(t,you){const st=$('#qStat');st.hidden=false;st.classList.toggle('you',!!you);$('#qStatT').textContent=t;$('#qBar').style.width='0'}
@@ -647,14 +652,16 @@ showSura(0);
 
 /* ---------- Duas ---------- */
 const DUA=[['1f37d','قبل الطعام','بِسْمِ اللَّهِ'],['1f60b','بعد الطعام','الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ'],['1f6cc','قبل النوم','بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا'],['1f305','عند الاستيقاظ','الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ'],['1f6bd','دخول الخلاء','اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ'],['1f6bd','الخروج من الخلاء','غُفْرَانَكَ'],['1f6aa','الخروج من البيت','بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'],['1f54c','دخول المسجد','اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ'],['1f455','لبس الثوب','الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ'],['1f927','عند العطاس','الْحَمْدُ لِلَّهِ'],['1f44b','السلام','السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ'],['1f4da','قبل التعلّم','رَبِّ زِدْنِي عِلْمًا']];
+ADD('dua').forEach(d=>{const n=DUA.push(['1f932',d.title,d.text]);if(d.aud){AUD['d-'+n]=d.aud;REC.add('d-'+n)}});
 $('#duaG').innerHTML=DUA.map((d,i)=>`<button class="dua" data-d="${i}">${pic(d[0],58)}<b>${d[1]}</b><p>${d[2]}</p></button>`).join('');
 $('#duaG').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k='d-'+(+b.dataset.d+1);if(REC.has(k))play(k,'');else toast('الدعاء بصوت المعلّم سيُضاف قريباً')};
 
 /* ---------- videos ---------- */
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const DEF=[['أنشودة الحروف العربية','أنشودة الحروف العربية للأطفال'],['الأرقام العربية للأطفال','تعليم الأرقام العربية للأطفال'],['ABC Song','ABC song for kids'],['Numbers song 1–10','numbers song 1 to 10 for kids'],['الألوان بالعربي والإنجليزي','تعليم الألوان للأطفال عربي انجليزي'],['الأشكال للأطفال','تعليم الأشكال الهندسية للأطفال'],['سور قصيرة للأطفال','تحفيظ قصار السور للأطفال'],['أذكار الصباح للأطفال','أذكار الأطفال أناشيد']].map(v=>({t:v[0],u:yt(v[1]),def:1}));
+const ADMV=ADD('vid').filter(v=>/^https:\/\//.test(v.u)).map(v=>({t:v.t,u:v.u,adm:1})),DEFV=DEF.filter((v,i)=>!RM('vid',i));
 let mine=[];try{mine=JSON.parse(localStorage.getItem('rawdati-videos')||'[]').filter(v=>/^https:\/\//.test(v.u))}catch(e){}
-function renderV(){$('#vids').innerHTML=[...mine.map((v,i)=>({...v,i})),...DEF].map(v=>`<div class="vid-wrap"><a class="vid" href="${esc(v.u)}" target="_blank" rel="noopener"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>${esc(v.t)}<small>${v.def?'نتائج بحث في يوتيوب':'فيديو أضافه ولي الأمر'}</small></span></a>${v.def?'':`<button class="x" data-x="${v.i}" aria-label="حذف">×</button>`}</div>`).join('')}
+function renderV(){$('#vids').innerHTML=[...ADMV,...mine.map((v,i)=>({...v,i})),...DEFV].map(v=>`<div class="vid-wrap"><a class="vid" href="${esc(v.u)}" target="_blank" rel="noopener"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>${esc(v.t)}<small>${v.adm?'من المعلّم':v.def?'نتائج بحث في يوتيوب':'فيديو أضافه ولي الأمر'}</small></span></a>${v.def||v.adm?'':`<button class="x" data-x="${v.i}" aria-label="حذف">×</button>`}</div>`).join('')}
 renderV();
 $('#vids').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;mine.splice(+b.dataset.x,1);try{localStorage.setItem('rawdati-videos',JSON.stringify(mine))}catch(e){}renderV()};
 $('#vForm').onsubmit=e=>{e.preventDefault();const t=$('#vT').value.trim(),u=$('#vU').value.trim();
@@ -721,6 +728,7 @@ const OPP=[['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
  ['night','ليل',em('1f319'),'نهار',em('2600')],
  ['few','قليل',many(1),'كثير',many(0)],
  ['cold','بارد',em('2744'),'حار',em('1f525')]];
+ADD('opp').forEach((o,q)=>{const id='x'+q;OPP.push([id,o.a,o.imgA?photo(o.imgA):em('2753'),o.b,o.imgB?photo(o.imgB):em('2753')]);if(o.audA){AUD['op-'+id+'-a']=o.audA;REC.add('op-'+id+'-a')};if(o.audB){AUD['op-'+id+'-b']=o.audB;REC.add('op-'+id+'-b')}});
 const opBox=(h,sz)=>`<span style="display:flex;align-items:flex-end;justify-content:center;width:${sz}px;height:${sz}px">${h}</span>`;
 $('#oppG').innerHTML=OPP.map((o,i)=>`<div class="opc"><button data-o="${i}" data-s="a">${opBox(o[2],96)}<b>${o[1]}</b></button><span class="vs">↔</span><button data-o="${i}" data-s="b">${opBox(o[4],96)}<b>${o[3]}</b></button></div>`).join('');
 function sfx(n,v=.7){if(typeof sfxOn!=='undefined'&&!sfxOn)return;try{const a=new Audio('audio/sfx-'+n+'.mp3?v='+AV);a.volume=v;a.play().catch(()=>{});return a}catch(e){}}
@@ -739,8 +747,19 @@ document.addEventListener('click',e=>{const t=e.target;
   else if(t.closest('#draw button,#paint button'))sfx('pop',.4)});
 document.addEventListener('change',e=>{if(e.target.closest('#rng select'))sfx('click',.45)});
 let lastPg=location.hash;addEventListener('hashchange',()=>{if(location.hash!==lastPg){lastPg=location.hash;sfx('whoosh',.4)}});
+/* ---------- admin config: removed items, hidden sections ---------- */
+{const G={ar:['#arL'],num:['#arN'],en:['#enL'],enn:['#enN'],col:['#colG','#colE','#colB'],sh:['#shG'],days:['#dayA','#dayE','#dayB']};
+ for(const[k,sels]of Object.entries(G))sels.forEach(sl=>$$(sl+' [data-i]').forEach(b=>{if(RM(k,+b.dataset.i))b.style.display='none'}));
+ $$('#oppG [data-o]').forEach(b=>{if(RM('opp',+b.dataset.o))b.closest('.opc').style.display='none'});
+ $$('#duaG [data-d]').forEach(b=>{if(RM('dua',+b.dataset.d))b.style.display='none'});
+ $$('#surs [data-q]').forEach(b=>{if(RM('sur',+b.dataset.q))b.style.display='none'});}
+window.__DATA={tabs:$$('#tabs a').map(a=>[a.getAttribute('href').slice(1),a.textContent.trim()]),
+ lists:{ar:['الحروف العربية',AR.map(a=>a[0]+' '+a[1])],num:['الأرقام العربية',ARN.map(n=>n[0]+' '+n[1])],en:['الحروف الإنجليزية',EN.map(a=>a[0])],enn:['الأرقام الإنجليزية',ENN.map((w,i)=>(i+1)+' '+w)],
+ col:['الألوان',COL.map(c=>c[0]+' / '+c[1])],sh:['الأشكال',SH.map(x=>x[0])],opp:['الأضداد',OPP.map(o=>o[1]+' ↔ '+o[3])],days:['أيام الأسبوع',DAYS.map(d=>d[0])],
+ sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',DEF.map(v=>v.t)]}};
 /* ---------- routing ---------- */
 const PAGES=['home','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+CFG.hidden.forEach(h=>{const k=PAGES.indexOf(h);if(k>0)PAGES.splice(k,1);$$(`a[href="#${h}"]`).forEach(a=>a.style.display='none')});
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
 addEventListener('hashchange',()=>{route();scrollTo(0,0);if(goTo){const t=$('#'+goTo);goTo=null;if(t)setTimeout(()=>t.scrollIntoView({block:'center'}),50)}});route();

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة الإشراف – تعلّم مع سمسوم وتوتة</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--line:#f0e2c4;--ink:#1d2440;--acc:#ff6b35;--ok:#2e7d32;--bad:#e53935}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif}
+header{background:#ffd23f;padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:26px}
+header a{margin-inline-start:auto;color:var(--ink);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:18px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:16px}
+.box h2{margin:0 0 8px;font-size:22px}
+.box h3{margin:14px 0 6px;font-size:19px}
+input,textarea,select{font:inherit;padding:8px 12px;border:3px solid var(--line);border-radius:12px;background:#fff;color:inherit;min-width:0}
+input[type=file]{padding:6px;max-width:100%}
+input[type=color]{padding:2px;width:60px;height:44px}
+.btn{font:inherit;font-weight:800;padding:8px 18px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;color:inherit}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-weight:700;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;color:inherit}
+.chip.off{background:#ffebee;border-color:#ef9a9a;color:var(--bad);text-decoration:line-through}
+.chip.added{background:#e8f5e9;border-color:#a5d6a7}
+.chip.added b{color:var(--bad);margin-inline-start:6px}
+.sec{display:flex;align-items:center;gap:8px;padding:6px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:700}
+.sec input{width:22px;height:22px;accent-color:var(--ok)}
+.note{font-size:15px;opacity:.75}
+.form{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));align-items:end;background:#fffdf7;border:2px dashed var(--line);border-radius:16px;padding:12px;margin-top:8px}
+.form label{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:700}
+.bar{position:sticky;bottom:0;background:#fffaf0ee;border-top:3px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+#msg{font-weight:700}
+details summary{cursor:pointer;font-weight:800;color:var(--acc)}
+ol{margin:6px 0;padding-inline-start:22px}
+code{background:#f5f5f5;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>🔒 لوحة الإشراف</h1><span>تعلّم مع سمسوم وتوتة</span><a href="./">← الموقع</a></header>
+<main>
+
+<section class="box" id="login">
+<h2>الدخول</h2>
+<p>أدخل مفتاح الدخول (كلمة السر) الخاص بك من GitHub. يُحفظ على هذا الجهاز فقط، فلا تحتاج إدخاله كل مرة.</p>
+<div class="row"><input id="tok" type="password" dir="ltr" placeholder="github_pat_..." style="flex:1;min-width:240px"><button class="btn main" id="go">دخول</button></div>
+<p id="lmsg" class="note"></p>
+<details><summary>كيف أحصل على مفتاح الدخول؟ (مرة واحدة فقط)</summary>
+<ol>
+<li>افتح هذا الرابط وأنت مسجّل في GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء مفتاح جديد</a></li>
+<li>في <b>Token name</b> اكتب: <code>samsoom-admin</code>، وفي <b>Expiration</b> اختر المدة التي تريد (مثلاً سنة).</li>
+<li>في <b>Repository access</b> اختر <b>Only select repositories</b> ثم اختر <code>samsoom-tota</code>.</li>
+<li>في <b>Permissions</b> افتح <b>Repository permissions</b> واجعل <b>Contents</b> = <b>Read and write</b>.</li>
+<li>اضغط <b>Generate token</b>، وانسخ المفتاح (يبدأ بـ <code>github_pat_</code>) والصقه هنا.</li>
+</ol>
+<p class="note">هذا المفتاح يعطي صلاحية التعديل على هذا الموقع فقط. لا تشاركه مع أحد.</p>
+</details>
+</section>
+
+<div id="app" hidden>
+<section class="box">
+<h2>إظهار الأقسام وإخفاؤها</h2>
+<p class="note">أزل العلامة عن أي قسم لإخفائه من الموقع ومن القائمة.</p>
+<div class="chips" id="secs"></div>
+</section>
+
+<section class="box">
+<h2>العناصر داخل الأقسام</h2>
+<p class="note">اضغط على أي عنصر لإخفائه (يصير أحمر مشطوباً)، واضغط مرة أخرى لإرجاعه. العناصر الخضراء أنت أضفتها؛ اضغط ✕ لحذفها.</p>
+<div id="lists"></div>
+</section>
+</div>
+</main>
+
+<div class="bar" id="bar" hidden><button class="btn ok" id="save" disabled>💾 حفظ التغييرات ونشرها</button><span id="msg"></span><button class="btn" id="out">خروج</button></div>
+
+<iframe id="site" title="" style="display:none"></iframe>
+
+<script>
+(()=>{
+const OWNER='anasakeela',REPO='samsoom-tota',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOKEN='';try{TOKEN=localStorage.getItem('st-gh-token')||''}catch(e){}
+let CFG={hidden:[],removed:{},added:{}},cfgSha=null,DATA=null,BASE={},dirty=false;
+const b64=s=>btoa(unescape(encodeURIComponent(s))),unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m)}return r.json()}
+const setMsg=(t,c)=>{$('#msg').textContent=t;$('#msg').style.color=c||''};
+const mark=()=>{dirty=true;$('#save').disabled=false;setMsg('توجد تغييرات غير محفوظة','#e65100')};
+
+$('#go').onclick=async()=>{TOKEN=$('#tok').value.trim();if(!TOKEN)return;$('#lmsg').textContent='جارٍ التحقق…';try{await start();try{localStorage.setItem('st-gh-token',TOKEN)}catch(e){}}catch(e){$('#lmsg').textContent='تعذّر الدخول: تأكد من المفتاح وصلاحياته. ('+e.message+')'}};
+$('#out').onclick=()=>{try{localStorage.removeItem('st-gh-token')}catch(e){}location.reload()};
+
+async function start(){
+  const f=await gh('content.js?ref='+Date.now());cfgSha=f.sha;const txt=unb64(f.content);
+  const j=txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1);CFG=Object.assign({hidden:[],removed:{},added:{}},JSON.parse(j));
+  DATA=await loadSite();
+  for(const[k,[,arr]]of Object.entries(DATA.lists)){const addedN=(DATA.cfg.added[k]||[]).length;BASE[k]=arr.slice(0,arr.length-addedN)}
+  $('#login').hidden=true;$('#app').hidden=false;$('#bar').hidden=false;render();setMsg('')}
+
+function loadSite(){return new Promise((res,rej)=>{const fr=$('#site');fr.onload=()=>{let n=0;const t=setInterval(()=>{const w=fr.contentWindow;if(w&&w.__DATA){clearInterval(t);res({...w.__DATA,cfg:Object.assign({added:{}},w.SITE_CFG||{})})}else if(++n>60){clearInterval(t);rej(new Error('site'))}},100)};fr.src='index.html?admin='+Date.now()})}
+
+const ADDABLE={col:'لون',sh:'شكل',opp:'زوج أضداد',dua:'دعاء',vid:'فيديو'};
+const FORMS={
+ col:[['ar','الاسم بالعربي','text'],['en','الاسم بالإنجليزي','text'],['color','اللون','color'],['audAr','صوت الاسم العربي','audio'],['audEn','صوت الاسم الإنجليزي','audio']],
+ sh:[['name','اسم الشكل','text'],['img','صورة الشكل','image'],['aud','صوت الاسم','audio']],
+ opp:[['a','الكلمة الأولى','text'],['b','ضدّها','text'],['imgA','صورة الأولى','image'],['imgB','صورة الضد','image'],['audA','صوت الأولى','audio'],['audB','صوت الضد','audio']],
+ dua:[['title','اسم الدعاء (مثلاً: قبل النوم)','text'],['text','نص الدعاء','textarea'],['aud','صوت الدعاء','audio']],
+ vid:[['t','اسم الفيديو','text'],['u','رابط يوتيوب','url']]};
+const label=(k,it)=>k==='col'?`${it.ar} / ${it.en}`:k==='sh'?it.name:k==='opp'?`${it.a} ↔ ${it.b}`:k==='dua'?it.title:k==='vid'?it.t:'';
+
+function render(){
+  $('#secs').innerHTML=DATA.tabs.filter(([h])=>h!=='home').map(([h,t])=>`<label class="sec"><input type="checkbox" data-h="${h}" ${CFG.hidden.includes(h)?'':'checked'}>${esc(t)}</label>`).join('');
+  $('#lists').innerHTML=Object.entries(DATA.lists).map(([k,[name]])=>{const rm=CFG.removed[k]||[],ad=CFG.added[k]||[];
+    return `<h3>${esc(name)}</h3><div class="chips">${BASE[k].map((t,i)=>`<button class="chip ${rm.includes(i)?'off':''}" data-k="${k}" data-i="${i}">${esc(t)}</button>`).join('')}${ad.map((it,i)=>`<span class="chip added">${esc(label(k,it))}<b data-k="${k}" data-del="${i}" role="button" title="حذف">✕</b></span>`).join('')}</div>`+
+    (ADDABLE[k]?`<details><summary>➕ إضافة ${ADDABLE[k]}</summary><form class="form" data-f="${k}">${FORMS[k].map(([n,l,t])=>`<label>${l}${t==='textarea'?`<textarea name="${n}" rows="2" required></textarea>`:t==='image'?`<input type="file" name="${n}" accept="image/*">`:t==='audio'?`<input type="file" name="${n}" accept="audio/*">`:`<input type="${t}" name="${n}" ${t==='color'?'value="#ff6b35"':'required'} ${t==='url'?'dir="ltr" placeholder="https://youtu.be/..."':''}>`}</label>`).join('')}<button class="btn main">إضافة</button></form></details>`:'')}).join('');
+}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-h]');if(!c)return;const h=c.dataset.h;CFG.hidden=CFG.hidden.filter(x=>x!==h);if(!c.checked)CFG.hidden.push(h);mark()});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip[data-i]');if(c){const k=c.dataset.k,i=+c.dataset.i,a=CFG.removed[k]=CFG.removed[k]||[];const p=a.indexOf(i);if(p>=0)a.splice(p,1);else a.push(i);if(!a.length)delete CFG.removed[k];c.classList.toggle('off');mark();return}
+  const d=e.target.closest('[data-del]');if(d){const k=d.dataset.k;if(!confirm('حذف هذا العنصر؟'))return;CFG.added[k].splice(+d.dataset.del,1);if(!CFG.added[k].length)delete CFG.added[k];render();mark()}});
+
+const readB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+async function upload(file){const ext=(file.name.match(/\.[a-z0-9]+$/i)||[''])[0].toLowerCase();const path=`media/${Date.now()}-${Math.random().toString(36).slice(2,7)}${ext}`;
+  await gh(path,{method:'PUT',body:JSON.stringify({message:'Admin: upload '+file.name,content:await readB64(file)})});return path}
+document.addEventListener('submit',async e=>{const f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();const k=f.dataset.f,btn=f.querySelector('button');
+  if(k==='vid'&&!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(f.u.value.trim())){alert('الرابط يجب أن يكون من يوتيوب');return}
+  btn.disabled=true;btn.textContent='جارٍ الرفع…';const it={};
+  try{for(const[n,,t]of FORMS[k]){const el=f.elements[n];if(t==='image'||t==='audio'){if(el.files[0])it[n]=await upload(el.files[0])}else it[n]=el.value.trim()}
+    (CFG.added[k]=CFG.added[k]||[]).push(it);render();mark();setMsg('أُضيف. اضغط «حفظ» لنشره','#e65100')}
+  catch(err){alert('تعذّر الرفع: '+err.message);btn.disabled=false;btn.textContent='إضافة'}});
+
+$('#save').onclick=async()=>{const b=$('#save');b.disabled=true;setMsg('جارٍ الحفظ…');
+  try{const body='window.SITE_CFG='+JSON.stringify(CFG)+';\n';
+    const r=await gh('content.js',{method:'PUT',body:JSON.stringify({message:'Admin: update site content',content:b64(body),sha:cfgSha})});cfgSha=r.content.sha;dirty=false;
+    setMsg('✅ تم الحفظ. يظهر على الموقع خلال دقيقة أو دقيقتين.','#2e7d32')}
+  catch(e){b.disabled=false;setMsg('تعذّر الحفظ: '+e.message,'#e53935')}};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+if(TOKEN){$('#tok').value=TOKEN;$('#go').click()}
+})();
+</script>
+</body>
+</html>
