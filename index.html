@@ -52,6 +52,7 @@ nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var
 <a href="#colors"><i style="background:#e53935"></i>الألوان</a>
 <a href="#shapes"><i style="background:#7e57c2"></i>الأشكال</a>
 <a href="#opp"><i style="background:#00897b"></i>الأضداد</a>
+<a href="#days"><i style="background:#5e35b1"></i>أيام الأسبوع</a>
 <a href="#play"><i style="background:#43a047"></i>اسمع واختر</a>
 <a href="#draw"><i style="background:#1e88e5"></i>ارسم</a>
 <a href="#paint"><i style="background:#f06292"></i>لوّن</a>
@@ -133,6 +134,7 @@ section[hidden]{display:none}
 <a href="#colors" style="--c:#e53935"><svg width="80" height="56" viewBox="0 0 80 56"><circle cx="16" cy="28" r="13" fill="#fdd835" stroke="#fff" stroke-width="3"/><circle cx="40" cy="28" r="13" fill="#1e88e5" stroke="#fff" stroke-width="3"/><circle cx="64" cy="28" r="13" fill="#43a047" stroke="#fff" stroke-width="3"/></svg>الألوان</a>
 <a href="#shapes" style="--c:#7e57c2"><svg width="90" height="56" viewBox="0 0 90 56" fill="#fff"><circle cx="15" cy="30" r="13"/><rect x="34" y="17" width="25" height="25" rx="3"/><polygon points="76,15 89,42 63,42"/></svg>الأشكال</a>
 <a href="#opp" style="--c:#00897b"><img src="img/1f992.svg" alt="">الأضداد</a>
+<a href="#days" style="--c:#5e35b1"><img src="img/1f4c5.svg" alt="">أيام الأسبوع</a>
 <a href="#play" style="--c:#43a047"><img src="img/1f3af.svg" alt="">اسمع واختر</a>
 <a href="#draw" style="--c:#0097a7"><img src="img/1f58d.svg" alt="">ارسم</a>
 <a href="#paint" style="--c:#d81b60"><img src="img/1f3a8.svg" alt="">لوّن</a>
@@ -179,6 +181,14 @@ section[hidden]{display:none}
 <h3 class="sub">الألوان بالعربي</h3><div class="grid" id="colG"></div>
 <h3 class="sub" dir="ltr" style="text-align:left">Colors in English</h3><div class="grid" id="colE" dir="ltr"></div>
 <h3 class="sub">بالعربي والإنجليزي معاً</h3><div class="grid" id="colB"></div>
+</div></section>
+
+<section id="days" class="band" hidden><div class="wrap">
+<h2>أيام الأسبوع · Days</h2><p class="lead">اضغط على اليوم لتسمع اسمه.</p>
+<div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/samsoom-full.webp" alt=""></div>
+<h3 class="sub">أيام الأسبوع بالعربي</h3><div class="grid" id="dayA"></div>
+<h3 class="sub" dir="ltr" style="text-align:left">Days of the week</h3><div class="grid" id="dayE" dir="ltr"></div>
+<h3 class="sub">بالعربي والإنجليزي معاً</h3><div class="grid" id="dayB"></div>
 </div></section>
 
 <section id="opp" class="band" hidden><div class="wrap">
@@ -439,7 +449,7 @@ function web(text,lang){
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=.8;
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
-const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...['big','fat','strong','fast','tall','happy','clean','up','front','open','full','man','girl','near','stand','pretty','night','few','cold'].flatMap(x=>['op-'+x+'-a','op-'+x+'-b']),...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
+const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...[...Array(7)].flatMap((_,i)=>['ar-d'+(i+1),'en-d'+(i+1)]),...['big','fat','strong','fast','tall','happy','clean','up','front','open','full','man','girl','near','stand','pretty','night','few','cold'].flatMap(x=>['op-'+x+'-a','op-'+x+'-b']),...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
 function oops(card,en){const o=document.querySelector('.oops');if(o)o.remove();card.querySelectorAll('.xmark').forEach(x=>x.remove());
   const x=document.createElement('span');x.className='xmark';x.innerHTML='<img src="img/274c.svg" alt="">';card.appendChild(x);setTimeout(()=>x.remove(),1400);
   const d=document.createElement('div');d.className='oops';d.innerHTML=`<div class="ic"><img src="img/1f494.svg" alt=""><img src="img/1f620.svg" alt=""></div><b>${en?'Try again':'حاول مرة أخرى'}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
@@ -452,7 +462,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);sfx('sparkle',.45);setTimeout(()=>c.remove(),3800)}
 let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
-let player=null;const AV='15';
+let player=null;const AV='16';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -657,6 +667,13 @@ $('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);t
 $('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encodeURIComponent('تعلّم مع سمسوم وتوتة – '+SITE);
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
+/* ---------- days ---------- */
+const DAYS=[['الأحد','Sunday','#e53935'],['الاثنين','Monday','#fb8c00'],['الثلاثاء','Tuesday','#fdd835'],['الأربعاء','Wednesday','#43a047'],['الخميس','Thursday','#1e88e5'],['الجمعة','Friday','#8e24aa'],['السبت','Saturday','#f06292']];
+const dSt=d=>`background:${d[2]};color:${d[2]==='#fdd835'?'#222':'#fff'}`,dBig=(d,i,t)=>`<span style="display:inline-grid;place-items:center;width:170px;height:170px;border-radius:32px;background:${d[2]};color:${d[2]==='#fdd835'?'#222':'#fff'};font-size:30px;font-weight:800;box-shadow:0 8px 0 #0002"><span style="font-size:64px;line-height:1">${i+1}</span>${t}</span>`;
+cards($('#dayA'),DAYS.map((d,i)=>({st:dSt(d),h:`<b style="font-size:26px">${d[0]}</b>`,go:()=>board('days',dBig(d,i,d[0]),d[0],()=>play('ar-d'+(i+1),d[0]))})));
+cards($('#dayE'),DAYS.map((d,i)=>({st:dSt(d),h:`<b style="font-size:clamp(15px,4.6vw,22px)">${d[1]}</b>`,go:()=>board('days',dBig(d,i,d[1]),d[1],()=>play('en-d'+(i+1),d[1],'en'))})));
+cards($('#dayB'),DAYS.map((d,i)=>({st:dSt(d),h:`<b style="font-size:24px">${d[0]}</b><small style="color:inherit;opacity:.9;font-size:17px;font-weight:800" dir="ltr">${d[1]}</small>`,go:()=>board('days',dBig(d,i,d[0]),`${d[0]} · ${d[1]}`,()=>{play('ar-d'+(i+1),d[0]);const p=player;if(p)p.onended=()=>setTimeout(()=>{if(player===p)play('en-d'+(i+1),d[1],'en')},250)})})));
+board('days',dBig(DAYS[0],0,DAYS[0][0]),DAYS[0][0],()=>{});
 /* ---------- opposites ---------- */
 const kid=(h,w,c)=>`<svg viewBox="0 0 100 130" width="100%" height="100%"><line x1="5" y1="126" x2="95" y2="126" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/><g transform="translate(50 126)"><rect x="${-w*.35}" y="-24" width="${w*.25}" height="24" rx="5" fill="#5d4037"/><rect x="${w*.1}" y="-24" width="${w*.25}" height="24" rx="5" fill="#5d4037"/><rect x="${-w/2}" y="${-24-h}" width="${w}" height="${h+4}" rx="${Math.min(w,h)/2.2}" fill="${c}"/><circle cy="${-24-h-15}" r="15" fill="#ffcc99"/><circle cx="-5" cy="${-24-h-17}" r="2" fill="#333"/><circle cx="5" cy="${-24-h-17}" r="2" fill="#333"/><path d="M-5 ${-24-h-10}q5 4 10 0" stroke="#333" stroke-width="2" fill="none"/></g></svg>`;
 const table=(up)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="12" y="46" width="76" height="9" rx="3" fill="#8d6e63"/><rect x="18" y="55" width="7" height="40" fill="#6d4c41"/><rect x="75" y="55" width="7" height="40" fill="#6d4c41"/><circle cx="50" cy="${up?30:83}" r="13" fill="#e53935"/><circle cx="45" cy="${up?25:78}" r="4" fill="#fff8"/></svg>`;
@@ -723,7 +740,7 @@ document.addEventListener('click',e=>{const t=e.target;
 document.addEventListener('change',e=>{if(e.target.closest('#rng select'))sfx('click',.45)});
 let lastPg=location.hash;addEventListener('hashchange',()=>{if(location.hash!==lastPg){lastPg=location.hash;sfx('whoosh',.4)}});
 /* ---------- routing ---------- */
-const PAGES=['home','opp','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+const PAGES=['home','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
 addEventListener('hashchange',()=>{route();scrollTo(0,0);if(goTo){const t=$('#'+goTo);goTo=null;if(t)setTimeout(()=>t.scrollIntoView({block:'center'}),50)}});route();
