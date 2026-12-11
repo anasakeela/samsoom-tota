@@ -438,7 +438,7 @@ function web(text,lang){
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=.8;
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
-const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
+const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...['big','strong','fast','tall','happy','clean','up','front','open','full','man','girl','near','stand','pretty','night','few','cold'].flatMap(x=>['op-'+x+'-a','op-'+x+'-b']),...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
 function oops(card,en){const o=document.querySelector('.oops');if(o)o.remove();card.querySelectorAll('.xmark').forEach(x=>x.remove());
   const x=document.createElement('span');x.className='xmark';x.innerHTML='<img src="img/274c.svg" alt="">';card.appendChild(x);setTimeout(()=>x.remove(),1400);
   const d=document.createElement('div');d.className='oops';d.innerHTML=`<div class="ic"><img src="img/1f494.svg" alt=""><img src="img/1f620.svg" alt=""></div><b>${en?'Try again':'حاول مرة أخرى'}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
@@ -451,7 +451,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
 let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
-let player=null;const AV='12';
+let player=null;const AV='13';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -688,10 +688,14 @@ const OPP=[['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
  ['cold','بارد',em('2744'),'حار',em('1f525')]];
 const opBox=(h,sz)=>`<span style="display:flex;align-items:flex-end;justify-content:center;width:${sz}px;height:${sz}px">${h}</span>`;
 $('#oppG').innerHTML=OPP.map((o,i)=>`<div class="opc"><button data-o="${i}" data-s="a">${opBox(o[2],96)}<b>${o[1]}</b></button><span class="vs">↔</span><button data-o="${i}" data-s="b">${opBox(o[4],96)}<b>${o[3]}</b></button></div>`).join('');
-function opShow(i,side){const o=OPP[i],w=side==='a'?o[1]:o[3],k=`op-${o[0]}-${side}`;
-  board('opp',`<span class="opx">${opBox(o[2],side==='a'?150:110)}${opBox(o[4],side==='b'?150:110)}</span>`,`${o[1]} ↔ ${o[3]}`,()=>{play(k,w);const p=player,ok=`op-${o[0]}-${side==='a'?'b':'a'}`,ow=side==='a'?o[3]:o[1];if(REC.has(k)&&p)p.onended=()=>setTimeout(()=>{if(player===p)play(ok,ow)},300);else setTimeout(()=>play(ok,ow),1300)})}
+function sfx(n,v=.7){try{const a=new Audio('audio/sfx-'+n+'.mp3?v='+AV);a.volume=v;a.play().catch(()=>{});return a}catch(e){}}
+function opShow(i,side){const o=OPP[i],w=side==='a'?o[1]:o[3],k=`op-${o[0]}-${side}`,ok=`op-${o[0]}-${side==='a'?'b':'a'}`,ow=side==='a'?o[3]:o[1];
+  board('opp',`<span class="opx">${opBox(o[2],side==='a'?150:110)}${opBox(o[4],side==='b'?150:110)}</span>`,`${o[1]} ↔ ${o[3]}`,()=>{play(k,w);const p=player;
+    const next=()=>{if(player!==p)return;sfx('switch');setTimeout(()=>{if(player===p)play(ok,ow)},380)};
+    if(REC.has(k)&&p)p.onended=()=>setTimeout(next,200);else setTimeout(()=>play(ok,ow),1300)})}
 $('#oppG').onclick=e=>{const b=e.target.closest('[data-o]');if(b)opShow(+b.dataset.o,b.dataset.s)};
 board('opp',`<span class="opx">${opBox(OPP[0][2],150)}${opBox(OPP[0][4],110)}</span>`,'طويل ↔ قصير',()=>{});
+document.addEventListener('click',e=>{if(e.target.closest('#tabs a,.menu a,#modes .btn,#surs .btn'))sfx('click',.5)});
 /* ---------- routing ---------- */
 const PAGES=['home','opp','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
