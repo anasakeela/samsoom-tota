@@ -117,15 +117,13 @@ section[hidden]{display:none}
 </style>
 <section id="home" class="band"><div class="wrap hero">
 <div class="stage">
-<div class="txt"><h2>أهلاً بك! تعال نتعلّم ونلعب معاً</h2><p>للأطفال في سنّ البستان والروضة. اختر من الأسفل ما تحب أن تتعلّمه!</p></div>
+<div class="txt"><h2>أهلاً بك! تعال نتعلّم ونلعب معاً</h2><p>هنا نتعلّم الأساسيات: الحروف والأرقام والألوان والأشكال. اختر من الأسفل!</p></div>
 <div class="pair"><div class="in"><img src="img/pair-stand.webp" alt="سمسوم وتوتة" width="612" height="900">
 <span class="bub" style="--c:#1fb5a6;left:34%;top:-46px">أنا سمسوم</span><span class="bub t" style="--c:#f06292;left:75%;top:calc(11% - 46px)">وأنا توتة</span></div></div>
 </div>
 </div>
 <div class="wrap" style="margin-top:22px">
-<h2>ماذا نتعلّم اليوم؟</h2><p class="lead">اختر صفّك لترى دروس هذا الشهر، أو العب في أي قسم.</p>
-<div class="lvl" id="lvlS"><button class="btn" data-l="bus">البستان</button><button class="btn" data-l="tam">التمهيدي</button></div>
-<div class="month" id="nowCard" hidden></div>
+<h2>ماذا نتعلّم اليوم؟</h2><p class="lead">اضغط على أي قسم لتبدأ التعلّم واللعب.</p>
 <div class="menu">
 <a href="#ar" style="--c:#ff6b35"><b>أ ب ت</b>الحروف العربية</a>
 <a href="#ar" data-go="arN" style="--c:#fb8c00"><b>١ ٢ ٣</b>الأرقام العربية</a>
@@ -155,20 +153,6 @@ section[hidden]{display:none}
 .rev{color:var(--acc);font-weight:800}
 </style>
 
-<style>
-.kgtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.sem{margin:18px 0 10px;font-size:24px;color:#2e7d32}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.mgrid .month{margin:0}
-.mgrid .month.now{border-color:#2e7d32;box-shadow:0 0 0 3px #2e7d3233}
-.now-tag{background:#2e7d32;color:#fff;border-radius:999px;font-size:14px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle}
-</style>
-<section id="kg" class="band" hidden><div class="wrap">
-<h2>خطة الروضة</h2><p class="lead">السنة فصلان، كل فصل ٤ أشهر. اختر المستوى لترى ما يُدرَّس كل شهر. اضغط على أي حرف أو لون لتفتحه.</p>
-<div class="kgtop"><div class="lvl" id="lvlK" style="margin:0"><button class="btn" data-l="bus">البستان (الأصغر)</button><button class="btn" data-l="tam">التمهيدي (الأكبر)</button></div>
-<div class="lvl" style="margin:0"><button class="btn" id="kgCopy">نسخ الخطة</button><button class="btn main" id="kgSave">تحميل الخطة (Excel)</button></div></div>
-<div id="kgPlan"></div>
-</div></section>
 
 <section id="ar" class="band" hidden><div class="wrap">
 <h2>الحروف العربية</h2><p class="lead">اضغط على الحرف لتسمع اسمه وكلمة تبدأ به.</p>
@@ -548,56 +532,6 @@ $('#vForm').onsubmit=e=>{e.preventDefault();const t=$('#vT').value.trim(),u=$('#
 
 $('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);toast('تم نسخ الرابط')}catch(e){const r=document.createRange();r.selectNodeContents($('#siteLink'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('الرابط محدّد، انسخه يدوياً')}};
 
-/* ---------- kindergarten plan ---------- */
-const MON=['سبتمبر','أكتوبر','نوفمبر','ديسمبر','فبراير','مارس','أبريل','مايو'];
-const RG=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-const PLAN={
- bus:{name:'البستان',m:[
-  {ar:RG(0,3),arn:[1,2],en:[0,1],col:[0,2],sh:[0],q:[0],d:[0,1]},
-  {ar:RG(4,7),arn:[3,4],en:[2,3],col:[1],sh:[1],q:[0],d:[10]},
-  {ar:RG(8,10),arn:[5],en:[4,5],col:[3],sh:[2],q:[1],d:[2,3]},
-  {ar:RG(11,13),en:[],col:[],sh:[],q:[4],d:[11],note:'مراجعة ما سبق: الأرقام ١–٥ والألوان والأشكال'},
-  {ar:RG(14,17),arn:[6,7],en:[6,7],col:[4],sh:[3],q:[5],d:[4,5]},
-  {ar:RG(18,21),arn:[8],en:[8,9],col:[5,6],sh:[4],q:[5],d:[6]},
-  {ar:RG(22,24),arn:[9,10],en:[10,11],col:[7,8],sh:[5],q:[],d:[7]},
-  {ar:RG(25,27),col:[9],d:[9],note:'مراجعة شاملة لكل ما تعلّمناه'}]},
- tam:{name:'التمهيدي',m:[
-  {ar:RG(0,4),arn:[1,2,3],en:RG(0,3),col:[0,1,2],sh:[0,1],q:[0],d:[0,1]},
-  {ar:RG(5,9),arn:[4,5],en:RG(4,7),enn:[1,2,3],col:[3,4],sh:[2,3],q:[1],d:[2,3]},
-  {ar:RG(10,14),arn:[6,7],en:RG(8,11),enn:[4,5],col:[5,6],sh:[4],q:[2],d:[4,5]},
-  {ar:RG(15,17),arn:[8],en:[12,13],enn:[6],col:[7],sh:[5],q:[3],d:[6],note:'مراجعة الفصل الأول'},
-  {ar:RG(18,21),arn:[9,10],en:RG(14,17),enn:[7,8],col:[8,9],sh:[6],q:[4],d:[7,8]},
-  {ar:RG(22,25),en:RG(18,21),enn:[9,10],col:[10,11],sh:[7],q:[5],d:[9,10]},
-  {ar:[26,27],en:RG(22,25),q:[6],d:[11]},
-  {note:'مراجعة شاملة لكل ما تعلّمناه، والاستعداد للصف الأول'}]}};
-function nowIdx(){const m=new Date().getMonth();return {8:0,9:1,10:2,11:3,0:3,1:4,2:5,3:6,4:7}[m]??0}
-const chp=(h,href)=>`<a class="chip" href="${href}">${h}</a>`;
-function rows(x){const r=[];const add=(t,a)=>{if(a&&a.length)r.push(`<div class="prow"><span>${t}</span>${a.join('')}</div>`)};
-  add('الحروف العربية',(x.ar||[]).map(i=>chp(AR[i][0],'#ar')));
-  add('الأرقام العربية',(x.arn||[]).map(n=>chp(ARN[n-1][0],'#ar')));
-  add('English',(x.en||[]).map(i=>chp(`<span dir="ltr">${EN[i][0]}</span>`,'#en')));
-  add('Numbers',(x.enn||[]).map(n=>chp(n,'#en')));
-  add('الألوان',(x.col||[]).map(i=>chp(`<i style="background:${COL[i][2]}"></i>${COL[i][0]}`,'#colors')));
-  add('الأشكال',(x.sh||[]).map(i=>chp(SH[i][0],'#shapes')));
-  add('السورة',(x.q||[]).map(i=>chp('سورة '+SUR[i][1],'#quran')));
-  add('الدعاء',(x.d||[]).map(i=>chp(DUA[i][1],'#duas')));
-  if(x.note)r.push(`<div class="prow rev">${x.note}</div>`);return r.join('')}
-let lvl='bus';try{lvl=localStorage.getItem('rawdati-level')||'bus'}catch(e){}
-function setLvl(l){lvl=l;try{localStorage.setItem('rawdati-level',l)}catch(e){}
-  $$('#lvlS .btn,#lvlK .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));renderKg();renderNow()}
-function renderKg(){const P=PLAN[lvl],n=nowIdx();let h='';
-  [[0,'الفصل الأول (سبتمبر – ديسمبر)'],[4,'الفصل الثاني (فبراير – مايو)']].forEach(([st,t])=>{h+=`<h3 class="sem">${t}</h3><div class="mgrid">`;
-    for(let i=st;i<st+4;i++)h+=`<div class="month${i===n?' now':''}"><h3>${MON[i]}${i===n?'<span class="now-tag">هذا الشهر</span>':''}</h3>${rows(P.m[i])}</div>`;h+='</div>'});
-  $('#kgPlan').innerHTML=h}
-function renderNow(){const c=$('#nowCard'),i=nowIdx();c.hidden=false;c.innerHTML=`<h3>دروس شهر ${MON[i]} – ${PLAN[lvl].name}</h3>`+rows(PLAN[lvl].m[i])}
-$('#lvlS').onclick=$('#lvlK').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLvl(b.dataset.l)};
-function planText(sep){const P=PLAN[lvl];const L=[['الشهر','الحروف العربية','الأرقام العربية','English','Numbers','الألوان','الأشكال','السورة','الدعاء','ملاحظة'].join(sep)];
-  P.m.forEach((x,i)=>L.push([MON[i],(x.ar||[]).map(j=>AR[j][0]).join(' '),(x.arn||[]).map(n=>ARN[n-1][0]).join(' '),(x.en||[]).map(j=>EN[j][0]).join(' '),(x.enn||[]).join(' '),(x.col||[]).map(j=>COL[j][0]).join('، '),(x.sh||[]).map(j=>SH[j][0]).join('، '),(x.q||[]).map(j=>SUR[j][1]).join('، '),(x.d||[]).map(j=>DUA[j][1]).join('، '),x.note||''].map(v=>sep===','?'"'+v+'"':v).join(sep)));return L.join('\n')}
-$('#kgCopy').onclick=async()=>{const t='خطة '+PLAN[lvl].name+' – تعلّم مع سمسوم وتوتة\n\n'+PLAN[lvl].m.map((x,i)=>MON[i]+': '+planText('|').split('\n')[i+1].split('|').slice(1).filter(Boolean).join(' / ')).join('\n');
-  try{await navigator.clipboard.writeText(t);toast('تم نسخ الخطة، الصقها في واتساب')}catch(e){toast('لم يسمح المتصفح بالنسخ')}};
-$('#kgSave').onclick=async()=>{const data='﻿'+planText(',');const name=`خطة ${PLAN[lvl].name}.csv`;
-  if(D){try{await D.save({filename:name,data});toast('تم التحميل');return}catch(e){if(e&&e.code==='declined')return}}if(STANDALONE){dl(new Blob([data],{type:'text/csv'}),name);return}toast('التحميل غير متاح هنا، استخدم «نسخ الخطة»')};
-setLvl(lvl);
 
 $('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encodeURIComponent('تعلّم مع سمسوم وتوتة – '+SITE);
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
