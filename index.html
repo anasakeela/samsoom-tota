@@ -462,7 +462,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);sfx('sparkle',.45);setTimeout(()=>c.remove(),3800)}
 let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
-let player=null;const AV='16';
+let player=null;const AV='17';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -668,7 +668,7 @@ $('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encode
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
 /* ---------- days ---------- */
-const DAYS=[['الأحد','Sunday','#e53935'],['الاثنين','Monday','#fb8c00'],['الثلاثاء','Tuesday','#fdd835'],['الأربعاء','Wednesday','#43a047'],['الخميس','Thursday','#1e88e5'],['الجمعة','Friday','#8e24aa'],['السبت','Saturday','#f06292']];
+const DAYS=[['السبت','Saturday','#f06292'],['الأحد','Sunday','#e53935'],['الاثنين','Monday','#fb8c00'],['الثلاثاء','Tuesday','#fdd835'],['الأربعاء','Wednesday','#43a047'],['الخميس','Thursday','#1e88e5'],['الجمعة','Friday','#8e24aa']];
 const dSt=d=>`background:${d[2]};color:${d[2]==='#fdd835'?'#222':'#fff'}`,dBig=(d,i,t)=>`<span style="display:inline-grid;place-items:center;width:170px;height:170px;border-radius:32px;background:${d[2]};color:${d[2]==='#fdd835'?'#222':'#fff'};font-size:30px;font-weight:800;box-shadow:0 8px 0 #0002"><span style="font-size:64px;line-height:1">${i+1}</span>${t}</span>`;
 cards($('#dayA'),DAYS.map((d,i)=>({st:dSt(d),h:`<b style="font-size:26px">${d[0]}</b>`,go:()=>board('days',dBig(d,i,d[0]),d[0],()=>play('ar-d'+(i+1),d[0]))})));
 cards($('#dayE'),DAYS.map((d,i)=>({st:dSt(d),h:`<b style="font-size:clamp(15px,4.6vw,22px)">${d[1]}</b>`,go:()=>board('days',dBig(d,i,d[1]),d[1],()=>play('en-d'+(i+1),d[1],'en'))})));
