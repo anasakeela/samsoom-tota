@@ -370,7 +370,7 @@ function web(text,lang){
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=.8;
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
-const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(12)].map((_,i)=>'ar-c'+(i+1)),...[...Array(8)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1))]);
+const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(12)].map((_,i)=>'ar-c'+(i+1)),...[...Array(8)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1))]);
 let player=null;const AV='3';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
@@ -399,7 +399,7 @@ function cards(el,items){el.innerHTML=items.map((it,i)=>`<button class="c" data-
 
 cards($('#arL'),AR.map((a,i)=>({h:`${pic(a[3],40)}<b style="color:${KIDS[i%8]}">${a[0]}</b><small>${a[2]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${a[0]}</span>${pic(a[3],140)}`,`${a[1]} · ${a[2]}`,()=>play('ar-l'+(i+1),a[1]))})));
 cards($('#arN'),ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b><small>${n[1]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${n[0]}</span>${dots(i+1,KIDS[i%8])}`,n[1],()=>play('ar-n'+(i+1),n[1]))})));
-cards($('#enL'),EN.map((a,i)=>({h:`${pic(a[2],40)}<b style="color:${KIDS[i%8]}">${a[0]}<span style="font-size:.6em">${a[0].toLowerCase()}</span></b><small>${a[1]}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${a[0]}${a[0].toLowerCase()}</span>${pic(a[2],140)}`,`${a[0]} is for ${a[1]}`,()=>say(`${a[0]}. ${a[0]} is for ${a[1]}`,'en'))})));
+cards($('#enL'),EN.map((a,i)=>({h:`${pic(a[2],40)}<b style="color:${KIDS[i%8]}">${a[0]}<span style="font-size:.6em">${a[0].toLowerCase()}</span></b><small>${a[1]}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${a[0]}${a[0].toLowerCase()}</span>${pic(a[2],140)}`,`${a[0]} is for ${a[1]}`,()=>play('en-l'+(i+1),a[0],'en'))})));
 cards($('#enN'),ENN.map((w,i)=>({h:`<b style="color:${KIDS[i%8]}">${i+1}</b><small>${w}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${i+1}</span>${dots(i+1,KIDS[i%8])}`,w,()=>play('en-n'+(i+1),w,'en'))})));
 cards($('#colG'),COL.map((c,i)=>({st:`background:${c[2]};color:${['#fdd835','#ffffff','#4fc3f7'].includes(c[2])?'#222':'#fff'}`,h:`<b style="font-size:26px">${c[0]}</b><small style="color:inherit;opacity:.85" dir="ltr">${c[1]}</small>`,go:()=>board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:${c[2]};border:4px solid var(--line);display:inline-block"></span>`,`${c[0]} · ${c[1]}`,()=>{play('ar-c'+(i+1),c[0]);setTimeout(()=>say(c[1],'en'),1400)})})));
 cards($('#shG'),SH.map((s,i)=>({h:`${shapeSvg(s,60)}<small>${s[0]} · ${s[1]}</small>`,go:()=>board('shapes',shapeSvg(s,150),`${s[0]} · ${s[1]}`,()=>{play('ar-s'+(i+1),s[0]);setTimeout(()=>say(s[1],'en'),1400)})})));
@@ -408,11 +408,11 @@ board('colors',`<span style="width:150px;height:150px;border-radius:50%;backgrou
 $$('[data-again]').forEach(b=>{});
 
 /* ---------- game ---------- */
-const MODES={ar:['الحروف العربية',AR.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[1],l:'ar',k:'ar-ln'+(i+1)}))],num:['الأرقام',ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b>`,s:n[1],l:'ar',k:'ar-n'+(i+1)}))],col:['الألوان',COL.map((c,i)=>({h:`<span style="width:90px;height:90px;border-radius:50%;background:${c[2]};border:3px solid #ccc"></span>`,s:c[0],l:'ar',k:'ar-c'+(i+1)}))],sh:['الأشكال',SH.map((s,i)=>({h:shapeSvg(s,96),s:s[0],l:'ar',k:'ar-s'+(i+1)}))],en:['English',EN.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[0],l:'en'}))]};
+const MODES={ar:['الحروف العربية',AR.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[1],l:'ar',k:'ar-ln'+(i+1)}))],num:['الأرقام',ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b>`,s:n[1],l:'ar',k:'ar-n'+(i+1)}))],col:['الألوان',COL.map((c,i)=>({h:`<span style="width:90px;height:90px;border-radius:50%;background:${c[2]};border:3px solid #ccc"></span>`,s:c[0],l:'ar',k:'ar-c'+(i+1)}))],sh:['الأشكال',SH.map((s,i)=>({h:shapeSvg(s,96),s:s[0],l:'ar',k:'ar-s'+(i+1)}))],en:['English',EN.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[0],l:'en',k:'en-l'+(i+1)}))]};
 let mode='ar',ans=null,stars=0,locked=false;
 $('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="btn" data-m="${k}" aria-pressed="${k===mode}">${v[0]}</button>`).join('');
 $('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#modes .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));newQ(true)};
-function ask(){if(ans&&ans.k&&REC.has(ans.k)){play(ans.k,ans.s);return}if(ans)say(ans.l==='en'?`Where is ${ans.s}?`:`أين ${ans.s}؟`,ans.l)}
+function ask(){if(ans&&ans.k&&REC.has(ans.k)){play(ans.k,ans.s,ans.l);return}if(ans)say(ans.l==='en'?`Where is ${ans.s}?`:`أين ${ans.s}؟`,ans.l)}
 const ch=$('#cheer');let chT;function cheer(){ch.querySelector('img').src=Math.random()<.5?'img/samsoom-h.webp':'img/tota-h.webp';ch.classList.add('on');clearTimeout(chT);chT=setTimeout(()=>ch.classList.remove('on'),1600)}
 function newQ(speak){const pool=MODES[mode][1].slice().sort(()=>Math.random()-.5).slice(0,4);ans=pool[Math.floor(Math.random()*4)];locked=false;
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
