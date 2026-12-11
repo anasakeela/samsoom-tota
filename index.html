@@ -522,7 +522,7 @@ board('colors',`<span style="width:150px;height:150px;border-radius:50%;backgrou
 $$('[data-again]').forEach(b=>{});
 
 /* ---------- game ---------- */
-const ANI=[['duck','بطة','1f986'],['chick','كتكوت','1f424'],['dog','كلب','1f415'],['rabbit','أرنب','1f407'],['cat','قطة','1f408'],['monkey','قرد','1f412'],['horse','حصان','1f40e'],['dove','حمامة','1f54a'],['donkey','حمار','1facf'],['sheep','خروف','1f411'],['rooster','ديك','1f413'],['camel','جمل','1f42a'],['crow','غراب','1f426-200d-2b1b'],['frog','ضفدع','1f438'],['cow','بقرة','1f404']];
+const ANI=[['duck','بطة','1f986'],['chick','كتكوت','1f424'],['dog','كلب','1f415'],['rabbit','أرنب','1f407'],['cat','قطة','1f408'],['monkey','قرد','1f412'],['horse','حصان','1f40e'],['dove','حمامة','1f54a'],['donkey','حمار','1facf'],['sheep','خروف','1f411'],['rooster','ديك','1f413'],['camel','جمل','1f42a'],['crow','غراب','1f426-200d-2b1b'],['frog','ضفدع','1f438']];
 ANI.forEach(a=>{if(a[0]!=='cow')REC.add('an-'+a[0]);REC.add('as-'+a[0])});
 const MODES={ani:['الحيوانات',ANI.map(a=>({h:pic(a[2],96),s:a[1],l:'ar',k:'an-'+a[0]}))],ar:['الحروف العربية',AR.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[1],l:'ar',k:'ar-ln'+(i+1)}))],num:['الأرقام',ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b>`,s:n[1],l:'ar',k:'ar-n'+(i+1)}))],col:['الألوان',COL.map((c,i)=>({h:`<span style="width:90px;height:90px;border-radius:50%;background:${c[2]};border:3px solid #ccc"></span>`,s:c[0],l:'ar',k:'ar-c'+(i+1)}))],sh:['الأشكال',SH.map((s,i)=>({h:shapeSvg(s,96),s:s[0],l:'ar',k:'ar-s'+(i+1)}))],en:['English',EN.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[0],l:'en',k:'en-l'+(i+1)}))]};
 let mode='ar',ans=null,stars=0,locked=false;
