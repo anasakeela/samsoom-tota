@@ -277,6 +277,19 @@ section[hidden]{display:none}
 
 <style>
 .sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:4px solid var(--line);margin-bottom:18px}.sechead img{width:auto;margin-bottom:-4px}@media(max-width:600px){.sechead img{display:none}}
+.vthumb{display:flex;flex-direction:column;gap:8px;text-align:start;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer;width:100%}
+.vthumb .im{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.vthumb .im img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb .im i{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:#ff3d00e6;display:grid;place-items:center}
+.vplayer{position:fixed;inset:0;z-index:70;background:#000c;display:grid;place-items:center;padding:12px}
+.vbox{width:min(960px,100%);background:var(--card);border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.vhead{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:20px}
+.vframe{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vshield{position:absolute;left:0;right:0;z-index:2}.vshield.top{top:0;height:22%}.vshield.br{left:auto;right:0;bottom:0;width:28%;height:20%}.vshield.all{inset:0;display:none}.vframe.on .vshield.all{display:block}
+.vend{position:absolute;inset:0;z-index:3;background:#1d2440f2;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.vctl{display:flex;gap:10px;justify-content:center}
+.vplayer[hidden],.vend[hidden]{display:none}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .vid{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;font-weight:700;min-height:84px}
 .vid .pl{flex:none;width:54px;height:40px;border-radius:12px;background:#e62117;display:grid;place-items:center}
@@ -338,8 +351,12 @@ section[hidden]{display:none}
 </div></section>
 
 <section id="videos" class="band" hidden><div class="wrap">
-<div class="sechead"><div><h2>فيديوهات تعليمية</h2><p class="lead">اضغط على البطاقة ليفتح يوتيوب. البطاقات الجاهزة تفتح نتائج بحث؛ ويستطيع ولي الأمر إضافة فيديو معيّن بالأسفل.</p></div><img src="img/pair-side-r.webp" alt="" style="height:190px"></div>
+<div class="sechead"><div><h2>فيديوهات تعليمية</h2><p class="lead">اضغط على الفيديو ليعمل هنا داخل الموقع.</p></div><img src="img/pair-side-r.webp" alt="" style="height:190px"></div>
 <div class="vids" id="vids"></div>
+<div class="vplayer" id="vPl" hidden><div class="vbox"><div class="vhead"><b id="vTitle"></b><button class="btn" id="vClose">✕ إغلاق</button></div>
+<div class="vframe"><iframe id="vIf" title="فيديو" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="vshield top"></div><div class="vshield br"></div><div class="vshield all" id="vShield"></div>
+<div class="vend" id="vEnd" hidden><button class="btn main" id="vAgain">↻ شاهد مرة أخرى</button><button class="btn" id="vBack">رجوع للفيديوهات</button></div></div>
+<div class="vctl"><button class="btn main" id="vPlay">⏸ إيقاف</button><button class="btn" id="vRe">⏮ من البداية</button></div></div></div>
 <form class="add" id="vForm"><input id="vT" placeholder="اسم الفيديو" required><input id="vU" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." required><button class="btn main">إضافة فيديو</button></form>
 <p class="lead" id="vMsg" style="margin-top:8px"></p>
 </div></section>
@@ -680,7 +697,27 @@ const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q
 const DEF=[['أنشودة الحروف العربية','أنشودة الحروف العربية للأطفال'],['الأرقام العربية للأطفال','تعليم الأرقام العربية للأطفال'],['ABC Song','ABC song for kids'],['Numbers song 1–10','numbers song 1 to 10 for kids'],['الألوان بالعربي والإنجليزي','تعليم الألوان للأطفال عربي انجليزي'],['الأشكال للأطفال','تعليم الأشكال الهندسية للأطفال'],['سور قصيرة للأطفال','تحفيظ قصار السور للأطفال'],['أذكار الصباح للأطفال','أذكار الأطفال أناشيد']].map(v=>({t:v[0],u:yt(v[1]),def:1}));
 const ADMV=ADD('vid').filter(v=>/^https:\/\//.test(v.u)).map(v=>({t:v.t,u:v.u,adm:1})),DEFV=DEF.filter((v,i)=>!RM('vid',i));
 let mine=[];try{mine=JSON.parse(localStorage.getItem('rawdati-videos')||'[]').filter(v=>/^https:\/\//.test(v.u))}catch(e){}
-function renderV(){$('#vids').innerHTML=[...ADMV,...mine.map((v,i)=>({...v,i})),...DEFV].map(v=>`<div class="vid-wrap"><a class="vid" href="${esc(v.u)}" target="_blank" rel="noopener"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>${esc(v.t)}<small>${v.adm?'من المعلّم':v.def?'نتائج بحث في يوتيوب':'فيديو أضافه ولي الأمر'}</small></span></a>${v.def||v.adm?'':`<button class="x" data-x="${v.i}" aria-label="حذف">×</button>`}</div>`).join('')}
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:null};
+function renderV(){const L=[...ADMV,...mine.map((v,i)=>({...v,i}))].filter(v=>ytId(v.u));
+  $('#vids').innerHTML=L.length?L.map(v=>`<div class="vid-wrap"><button class="vthumb" data-y="${ytId(v.u)}" data-t="${esc(v.t)}"><span class="im"><img src="https://i.ytimg.com/vi/${ytId(v.u)}/hqdefault.jpg" alt="" loading="lazy"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></span>${esc(v.t)}</button>${v.adm?'':`<button class="x" data-x="${v.i}" aria-label="حذف">×</button>`}</div>`).join(''):'<p class="lead">سيضيف المعلّم الفيديوهات هنا قريباً إن شاء الله.</p>'}
+/* in-site player: YouTube with its links covered, so the child stays inside */
+const vIf=$('#vIf'),vFr=$('.vframe');let vOn=false,vT0=0;
+const ycmd=(f,a=[])=>{try{vIf.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
+function vOpen(id,t){$('#vTitle').textContent=t;$('#vEnd').hidden=true;vFr.classList.remove('on');vOn=false;$('#vPlay').textContent='⏸ إيقاف';
+  vIf.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&fs=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  $('#vPl').hidden=false;document.body.style.overflow='hidden';clearTimeout(vT0);vT0=setTimeout(()=>vFr.classList.add('on'),6000)}
+function vClose(){vIf.src='about:blank';$('#vPl').hidden=true;document.body.style.overflow=''}
+vIf.addEventListener('load',()=>{try{vIf.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(e){}});
+addEventListener('message',e=>{if(!/youtube/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch(x){return}const st=d&&d.info&&d.info.playerState;
+  if(st===1){vOn=true;vFr.classList.add('on');$('#vEnd').hidden=true;$('#vPlay').textContent='⏸ إيقاف'}
+  else if(st===2)$('#vPlay').textContent='▶ تشغيل';
+  else if(st===0){$('#vEnd').hidden=false;$('#vPlay').textContent='▶ تشغيل'}});
+$('#vids').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)vOpen(b.dataset.y,b.dataset.t)});
+$('#vClose').onclick=vClose;$('#vBack').onclick=vClose;
+$('#vPlay').onclick=()=>{if($('#vPlay').textContent.includes('إيقاف')){ycmd('pauseVideo');$('#vPlay').textContent='▶ تشغيل'}else{ycmd('playVideo');$('#vPlay').textContent='⏸ إيقاف'}};
+$('#vRe').onclick=()=>{ycmd('seekTo',[0,true]);ycmd('playVideo');$('#vEnd').hidden=true};
+$('#vAgain').onclick=()=>{ycmd('seekTo',[0,true]);ycmd('playVideo');$('#vEnd').hidden=true};
+addEventListener('hashchange',()=>{if(!$('#vPl').hidden)vClose()});
 renderV();
 $('#vids').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;mine.splice(+b.dataset.x,1);try{localStorage.setItem('rawdati-videos',JSON.stringify(mine))}catch(e){}renderV()};
 $('#vForm').onsubmit=e=>{e.preventDefault();const t=$('#vT').value.trim(),u=$('#vU').value.trim();
@@ -779,7 +816,7 @@ let lastPg=location.hash;addEventListener('hashchange',()=>{if(location.hash!==l
 window.__DATA={tabs:$$('#tabs a').map(a=>[a.getAttribute('href').slice(1),a.textContent.trim()]),
  lists:{ani:['الحيوانات',ANI.map(a=>a[1])],ar:['الحروف العربية',AR.map(a=>a[0]+' '+a[1])],num:['الأرقام العربية',ARN.map(n=>n[0]+' '+n[1])],en:['الحروف الإنجليزية',EN.map(a=>a[0])],enn:['الأرقام الإنجليزية',ENN.map((w,i)=>(i+1)+' '+w)],
  col:['الألوان',COL.map(c=>c[0]+' / '+c[1])],sh:['الأشكال',SH.map(x=>x[0])],opp:['الأضداد',OPP.map(o=>o[1]+' ↔ '+o[3])],days:['أيام الأسبوع',DAYS.map(d=>d[0])],
- sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',DEF.map(v=>v.t)]}};
+ sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',[]]}};
 /* ---------- routing ---------- */
 const PAGES=['home','nums','animals','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 CFG.hidden.forEach(h=>{const k=PAGES.indexOf(h);if(k>0)PAGES.splice(k,1);$$(`a[href="#${h}"]`).forEach(a=>a.style.display='none')});
