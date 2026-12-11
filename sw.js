@@ -1,5 +1,5 @@
 /* تعلّم مع سمسوم وتوتة – works offline: everything is saved on first visit */
-const C='st-v4';
+const C='st-v5';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','content.js','manifest.json','icon-192.png'])).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k!==C)await caches.delete(k);
