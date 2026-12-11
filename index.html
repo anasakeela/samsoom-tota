@@ -316,7 +316,7 @@ section[hidden]{display:none}
 <h2>قصار السور</h2><p class="lead">اختر السورة، واضغط على أي آية لتسمعها. اختر عدد التكرار، أو فعّل «ردِّد ورائي» للحفظ.</p>
 <div class="surs" id="surs"></div>
 <div class="mushaf"><h3 id="qName"></h3><div class="basm" id="qBasm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="ayat" id="qAyat"></div>
-<div class="qtools"><button class="btn main" id="qAll">▶ استمع للسورة كاملة</button><button class="btn stop" id="qStop" hidden>⏹ توقّف</button></div>
+<div class="qtools"><button class="btn main" id="qAll">▶ استمع للسورة كاملة</button><button class="btn" id="qPause" hidden>⏸ إيقاف مؤقت</button><button class="btn stop" id="qStop" hidden>⏹ توقّف</button></div>
 <div class="qopts" id="qOpts"><div class="qrow"><b>تكرار كل آية:</b><span class="qrep" id="qRep"><button class="btn" data-r="1" aria-pressed="true">١</button><button class="btn" data-r="2">٢</button><button class="btn" data-r="3">٣</button><button class="btn" data-r="5">٥</button><button class="btn" data-r="10">١٠</button></span></div>
 <label class="qrow qtalk"><input type="checkbox" id="qTalk"><span>🗣️ ردِّد ورائي<small>بعد كل آية تتوقف التلاوة بقدر الآية ليعيدها الطفل</small></span></label></div>
 <div class="qstat" id="qStat" hidden><span id="qStatT"></span><i><b id="qBar"></b></i></div>
@@ -643,14 +643,14 @@ function showSura(i){if(typeof qStopAll==='function')qStopAll();qs=i;const x=SUR
 $('#surs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$$('#surs .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));showSura(+b.dataset.q)};
 function recOnly(key){if(REC.has(key)){play(key,'');return true}toast('التلاوة بصوت المعلّم ستُضاف قريباً');return false}
 /* Quran player: repeat count, stop, "repeat after me" pause */
-let qRun=0,qAud=null,qRepN=1;const QTXT=n=>AN(n);
+let qRun=0,qAud=null,qRepN=1,qPaused=false;const QTXT=n=>AN(n);
 function qStopAll(){qRun++;try{if(qAud){qAud.pause();qAud=null}if(player)player.pause();if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
-  $('#qStop').hidden=true;$('#qStat').hidden=true;$$('.aya.on,.aya.you').forEach(x=>x.classList.remove('on','you'))}
+  $('#qStop').hidden=true;$('#qPause').hidden=true;qPaused=false;$('#qPause').textContent='⏸ إيقاف مؤقت';$('#qStat').hidden=true;$$('.aya.on,.aya.you').forEach(x=>x.classList.remove('on','you'))}
 function qPlayKey(key,run){return new Promise(res=>{if(run!==qRun)return res(0);const a=new Audio(AUD[key]||('audio/'+key+'.mp3?v='+AV));qAud=a;let t0=0;
   a.onended=()=>res(a.duration||((Date.now()-t0)/1000));a.onerror=()=>res(0);t0=Date.now();a.play().catch(()=>res(0))})}
-function qWait(ms,run,bar){return new Promise(res=>{const t0=Date.now();const tick=()=>{if(run!==qRun)return res();const p=Math.min(1,(Date.now()-t0)/ms);if(bar)$('#qBar').style.width=(p*100)+'%';if(p>=1)res();else requestAnimationFrame(tick)};tick()})}
+function qWait(ms,run,bar){return new Promise(res=>{let el=0,last=Date.now();const tick=()=>{if(run!==qRun)return res();const now=Date.now();if(!qPaused)el+=now-last;last=now;const p=Math.min(1,el/ms);if(bar)$('#qBar').style.width=(p*100)+'%';if(p>=1)res();else requestAnimationFrame(tick)};tick()})}
 function qSay(t,you){const st=$('#qStat');st.hidden=false;st.classList.toggle('you',!!you);$('#qStatT').textContent=t;$('#qBar').style.width='0'}
-async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qTalk').checked;$('#qStop').hidden=false;
+async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qTalk').checked;$('#qStop').hidden=false;$('#qPause').hidden=false;
   for(const n of list){const el=$(`#qAyat .aya[data-n="${n}"]`);
     for(let r=1;r<=qRepN;r++){if(run!==qRun)return;
       $$('.aya.on,.aya.you').forEach(x=>x.classList.remove('on','you'));if(el){el.classList.add('on');el.scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -661,9 +661,10 @@ async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qT
   if(run===qRun){qStopAll();celebrate(praise())}}
 $('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;const k=`q-${SUR[qs][0]}-${a.dataset.n}`;if(!REC.has(k)){toast('التلاوة بصوت المعلّم ستُضاف قريباً');return}qAyat([+a.dataset.n])};
 $('#qAll').onclick=()=>{const id=SUR[qs][0];
-  if(qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(()=>{if(run===qRun)qStopAll()});return}
+  if(qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;$('#qPause').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(()=>{if(run===qRun)qStopAll()});return}
   if(!REC.has(`q-${id}-1`)){recOnly('q-'+id);return}qAyat(SUR[qs][2].map((_,i)=>i+1))};
 $('#qStop').onclick=qStopAll;
+$('#qPause').onclick=()=>{qPaused=!qPaused;$('#qPause').textContent=qPaused?'▶ استمر':'⏸ إيقاف مؤقت';$('#qPause').classList.toggle('main',qPaused);try{if(qAud){qPaused?qAud.pause():qAud.play()}}catch(e){}};
 $('#qRep').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;qRepN=+b.dataset.r;$$('#qRep .btn').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 addEventListener('hashchange',()=>{if(location.hash!=='#quran')qStopAll()});
 showSura(0);
