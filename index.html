@@ -51,6 +51,7 @@ nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var
 <a href="#en"><i style="background:#1fb5a6"></i>English ABC 123</a>
 <a href="#colors"><i style="background:#e53935"></i>الألوان</a>
 <a href="#shapes"><i style="background:#7e57c2"></i>الأشكال</a>
+<a href="#opp"><i style="background:#00897b"></i>الأضداد</a>
 <a href="#play"><i style="background:#43a047"></i>اسمع واختر</a>
 <a href="#draw"><i style="background:#1e88e5"></i>ارسم</a>
 <a href="#paint"><i style="background:#f06292"></i>لوّن</a>
@@ -131,6 +132,7 @@ section[hidden]{display:none}
 <a href="#en" style="--c:#1e88e5"><b dir="ltr">A B C</b>English</a>
 <a href="#colors" style="--c:#e53935"><svg width="80" height="56" viewBox="0 0 80 56"><circle cx="16" cy="28" r="13" fill="#fdd835" stroke="#fff" stroke-width="3"/><circle cx="40" cy="28" r="13" fill="#1e88e5" stroke="#fff" stroke-width="3"/><circle cx="64" cy="28" r="13" fill="#43a047" stroke="#fff" stroke-width="3"/></svg>الألوان</a>
 <a href="#shapes" style="--c:#7e57c2"><svg width="90" height="56" viewBox="0 0 90 56" fill="#fff"><circle cx="15" cy="30" r="13"/><rect x="34" y="17" width="25" height="25" rx="3"/><polygon points="76,15 89,42 63,42"/></svg>الأشكال</a>
+<a href="#opp" style="--c:#00897b"><img src="img/1f992.svg" alt="">الأضداد</a>
 <a href="#play" style="--c:#43a047"><img src="img/1f3af.svg" alt="">اسمع واختر</a>
 <a href="#draw" style="--c:#0097a7"><img src="img/1f58d.svg" alt="">ارسم</a>
 <a href="#paint" style="--c:#d81b60"><img src="img/1f3a8.svg" alt="">لوّن</a>
@@ -177,6 +179,12 @@ section[hidden]{display:none}
 <h3 class="sub">الألوان بالعربي</h3><div class="grid" id="colG"></div>
 <h3 class="sub" dir="ltr" style="text-align:left">Colors in English</h3><div class="grid" id="colE" dir="ltr"></div>
 <h3 class="sub">بالعربي والإنجليزي معاً</h3><div class="grid" id="colB"></div>
+</div></section>
+
+<section id="opp" class="band" hidden><div class="wrap">
+<h2>الأضداد</h2><p class="lead">اضغط على أي صورة لتسمع الكلمة وضدّها.</p>
+<div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/tota-full.webp" alt=""></div>
+<div class="opg" id="oppG"></div>
 </div></section>
 
 <section id="shapes" class="band" hidden><div class="wrap">
@@ -386,6 +394,14 @@ footer a{color:inherit}
 .rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;margin:0 0 14px;font-weight:700}
 .rng select{font:inherit;font-size:20px;font-weight:800;padding:6px 10px;border-radius:12px;border:3px solid var(--line);background:var(--bg);color:inherit;min-width:70px}
 .rng small{opacity:.7}
+.opg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.opc{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;background:var(--card);border:3px solid var(--line);border-radius:24px;box-shadow:0 5px 0 var(--line);overflow:hidden}
+.opc button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:12px 6px 10px;min-height:150px}
+.opc button:active{transform:scale(.96)}
+.opc button b{font-size:24px;font-weight:800}
+.opc .vs{display:grid;place-items:center;font-size:22px;color:#00897b;font-weight:800}
+.opc button:focus-visible{outline:3px solid #00897b;border-radius:16px}
+.opx{display:flex;gap:30px;align-items:flex-end;justify-content:center}
 .cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cele .msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffffff0;border:5px solid #ffd23f;border-radius:44px;padding:18px 40px 22px;box-shadow:0 12px 0 #0002,0 0 0 12px #ffffff80;animation:celePop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
 .cele .msg b{font-size:clamp(70px,16vw,130px);line-height:1;font-weight:800;color:#ff6b35;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 6px 0 #0002,0 0 30px #fff}
@@ -640,8 +656,28 @@ $('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);t
 $('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encodeURIComponent('تعلّم مع سمسوم وتوتة – '+SITE);
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
+/* ---------- opposites ---------- */
+const kid=(h,w,c)=>`<svg viewBox="0 0 100 130" width="100%" height="100%"><line x1="5" y1="126" x2="95" y2="126" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/><g transform="translate(50 126)"><rect x="${-w*.35}" y="-24" width="${w*.25}" height="24" rx="5" fill="#5d4037"/><rect x="${w*.1}" y="-24" width="${w*.25}" height="24" rx="5" fill="#5d4037"/><rect x="${-w/2}" y="${-24-h}" width="${w}" height="${h+4}" rx="${Math.min(w,h)/2.2}" fill="${c}"/><circle cy="${-24-h-15}" r="15" fill="#ffcc99"/><circle cx="-5" cy="${-24-h-17}" r="2" fill="#333"/><circle cx="5" cy="${-24-h-17}" r="2" fill="#333"/><path d="M-5 ${-24-h-10}q5 4 10 0" stroke="#333" stroke-width="2" fill="none"/></g></svg>`;
+const table=(up)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="12" y="46" width="76" height="9" rx="3" fill="#8d6e63"/><rect x="18" y="55" width="7" height="40" fill="#6d4c41"/><rect x="75" y="55" width="7" height="40" fill="#6d4c41"/><circle cx="50" cy="${up?30:83}" r="13" fill="#e53935"/><circle cx="45" cy="${up?25:78}" r="4" fill="#fff8"/></svg>`;
+const cup=(full)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M25 12h50l-7 80H32z" fill="#e3f2fd" stroke="#90a4ae" stroke-width="4" stroke-linejoin="round"/>${full?'<path d="M29 24h42l-6 64H35z" fill="#42a5f5"/>':''}</svg>`;
+const em=(c,sz=100)=>`<img src="img/${c}.svg" alt="" style="width:${sz}%;height:auto">`;
+const OPP=[['tall','طويل',kid(70,30,'#1e88e5'),'قصير',kid(22,30,'#1e88e5')],
+ ['fat','سمين',kid(46,64,'#43a047'),'ضعيف',kid(46,20,'#43a047')],
+ ['up','فوق',table(1),'أسفل',table(0)],
+ ['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
+ ['full','ممتلئ',cup(1),'فارغ',cup(0)],
+ ['hot','حار',em('1f525'),'بارد',em('2744')],
+ ['day','نهار',em('2600'),'ليل',em('1f319')],
+ ['happy','سعيد',em('1f600'),'حزين',em('1f622')],
+ ['fast','سريع',em('1f407'),'بطيء',em('1f422')]];
+const opBox=(h,sz)=>`<span style="display:flex;align-items:flex-end;justify-content:center;width:${sz}px;height:${sz}px">${h}</span>`;
+$('#oppG').innerHTML=OPP.map((o,i)=>`<div class="opc"><button data-o="${i}" data-s="a">${opBox(o[2],96)}<b>${o[1]}</b></button><span class="vs">↔</span><button data-o="${i}" data-s="b">${opBox(o[4],96)}<b>${o[3]}</b></button></div>`).join('');
+function opShow(i,side){const o=OPP[i],w=side==='a'?o[1]:o[3],k=`op-${o[0]}-${side}`;
+  board('opp',`<span class="opx">${opBox(o[2],side==='a'?150:110)}${opBox(o[4],side==='b'?150:110)}</span>`,`${o[1]} ↔ ${o[3]}`,()=>{play(k,w);const p=player,ok=`op-${o[0]}-${side==='a'?'b':'a'}`,ow=side==='a'?o[3]:o[1];if(REC.has(k)&&p)p.onended=()=>setTimeout(()=>{if(player===p)play(ok,ow)},300);else setTimeout(()=>play(ok,ow),1300)})}
+$('#oppG').onclick=e=>{const b=e.target.closest('[data-o]');if(b)opShow(+b.dataset.o,b.dataset.s)};
+board('opp',`<span class="opx">${opBox(OPP[0][2],150)}${opBox(OPP[0][4],110)}</span>`,'طويل ↔ قصير',()=>{});
 /* ---------- routing ---------- */
-const PAGES=['home','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+const PAGES=['home','opp','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
 addEventListener('hashchange',()=>{route();scrollTo(0,0);if(goTo){const t=$('#'+goTo);goTo=null;if(t)setTimeout(()=>t.scrollIntoView({block:'center'}),50)}});route();
