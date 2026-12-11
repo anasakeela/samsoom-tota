@@ -56,6 +56,17 @@ a.nfix{font-size:22px;padding:0 12px}
 nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;border:2px solid transparent}
 nav a i{width:12px;height:12px;border-radius:50%;display:inline-block}
 nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+
+/* ===== SIDEBAR on laptops (remove this block to go back to the top bar) ===== */
+@media (min-width:1100px){
+  body{padding-inline-start:250px}
+  nav{position:fixed;top:0;bottom:0;inset-inline-start:0;width:250px;box-sizing:border-box;padding:14px 12px;overflow-y:auto;scrollbar-width:thin;box-shadow:-4px 0 18px #0001}
+  nav .navbar{flex-direction:column;align-items:stretch;max-width:none;gap:6px}
+  nav .navbar>.nfix{justify-content:center}#nMenu{display:none}
+  nav .row{flex-direction:column;overflow:visible;gap:6px}
+  nav a{padding:8px 14px;min-height:42px;font-size:16px}
+  .cheer{right:274px}
+}
 </style>
 <header><div class="top"><a href="#home" class="ava" aria-label="الرئيسية"><img src="img/samsoom-h.webp" alt="سمسوم"><img src="img/tota-h.webp" alt="توتة"></a><div><h1>تعلّم مع سمسوم وتوتة</h1><p>ألمس البطاقة… أسمعها… وأتعلّم</p></div><div class="langs" id="langs" aria-label="اللغة · Language"><button data-l="ar" lang="ar">ع</button><button data-l="en" lang="en">EN</button></div><button class="sfxb" id="themeBtn" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button><button class="sfxb" id="sfxBtn" aria-label="المؤثرات الصوتية" title="المؤثرات الصوتية">🔔</button></div></header>
 <nav><div class="navbar"><a href="#home" class="nfix" aria-label="الرئيسية" title="الرئيسية">🏠</a><button class="nfix nmenu" id="nMenu" aria-label="كل الأقسام">☰ <span>الأقسام</span></button><div class="row" id="tabs">
@@ -527,7 +538,7 @@ footer a{color:inherit}
 .gcv{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;background:#FFF8EC;border:3px solid var(--line);border-radius:26px;touch-action:none;cursor:pointer}
 .fcols{display:flex;justify-content:center;gap:10px;margin:0 0 12px}.fcols button{width:46px;height:46px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}.fcols button[aria-pressed=true]{box-shadow:0 0 0 4px #3D2412;transform:scale(1.12)}
 .sboxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:0 auto 16px}
-.sbox{min-height:130px;border:4px dashed var(--line);border-radius:24px;display:grid;place-items:center;background:var(--card);font-weight:800;font-size:26px;color:var(--ink);padding:8px}.sbox.over{border-color:var(--acc);transform:scale(1.04)}.sbox.ok{border-style:solid;border-color:#43a047;background:light-dark(#e8f5e9,#20382a)}.sbox.no{animation:no .3s 2}
+.shbox{min-height:130px;border:4px dashed var(--line);border-radius:24px;display:grid;place-items:center;background:var(--card);font-weight:800;font-size:26px;color:var(--ink);padding:8px}.shbox.over{border-color:var(--acc);transform:scale(1.04)}.shbox.ok{border-style:solid;border-color:#43a047;background:light-dark(#e8f5e9,#20382a)}.shbox.no{animation:no .3s 2}
 .stray{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;min-height:110px}.sp{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:relative;z-index:5;padding:6px;border-radius:18px}.sp.sel{outline:4px solid var(--acc)}.sp svg{display:block}
 .seq{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;background:var(--card);border:3px dashed var(--line);border-radius:24px;padding:16px;margin:0 auto 16px;max-width:760px}
 .seq>span{width:84px;height:84px;display:grid;place-items:center;border-radius:18px;background:#fff8;font-size:52px;font-weight:800;color:#ff6b35}.seq>span img{width:70px;height:70px}.seq .qm{border:3px dashed #ff6b35;background:#fff3e8}
@@ -831,19 +842,19 @@ $('#fDone').onclick=()=>{if(!FC)return;if(FC.lines.length<3){say('ارسم ال�
 /* shapes into their boxes */
 let shLeft=0;
 function newShp(){const pool=SH.map((_,i)=>i).filter(i=>!RM('sh',i)),K=shuf(pool).slice(0,4);shLeft=K.length;
-  $('#shBox').innerHTML=K.map(i=>`<div class="sbox" data-i="${i}">${SH[i][0]}</div>`).join('');
+  $('#shBox').innerHTML=K.map(i=>`<div class="shbox" data-i="${i}">${SH[i][0]}</div>`).join('');
   $('#shTray').innerHTML=shuf(K).map(i=>`<div class="sp" data-i="${i}" aria-label="${SH[i][0]}">${shapeSvg(SH[i],92)}</div>`).join('')}
 (()=>{const T=$('#shTray');let d=null,sel=null;
-  const boxAt=(el,x,y)=>{el.style.visibility='hidden';const b=document.elementFromPoint(x,y)?.closest('.sbox');el.style.visibility='';return b};
+  const boxAt=(el,x,y)=>{el.style.visibility='hidden';const b=document.elementFromPoint(x,y)?.closest('.shbox');el.style.visibility='';return b};
   const drop=(el,b)=>{el.style.transform='';if(!b||b.classList.contains('ok'))return;const i=+el.dataset.i;
     if(+b.dataset.i===i){b.classList.add('ok');b.innerHTML=`${shapeSvg(SH[i],70)}<span>${SH[i][0]}</span>`;el.remove();play('ar-s'+(i+1),SH[i][0]);if(--shLeft===0)setTimeout(()=>win('sh',newShp),700)}
     else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');sfx('wrong',.5)}};
   T.onpointerdown=e=>{const el=e.target.closest('.sp');if(!el)return;e.preventDefault();d={el,x:e.clientX,y:e.clientY,moved:false};try{el.setPointerCapture(e.pointerId)}catch(_){}};
   T.onpointermove=e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>8)d.moved=true;d.el.style.transform=`translate(${dx}px,${dy}px)`;
-    $$('.sbox').forEach(b=>b.classList.remove('over'));const b=boxAt(d.el,e.clientX,e.clientY);if(b)b.classList.add('over')};
-  T.onpointerup=T.onpointercancel=e=>{if(!d)return;const {el,moved}=d;d=null;$$('.sbox').forEach(b=>b.classList.remove('over'));
+    $$('.shbox').forEach(b=>b.classList.remove('over'));const b=boxAt(d.el,e.clientX,e.clientY);if(b)b.classList.add('over')};
+  T.onpointerup=T.onpointercancel=e=>{if(!d)return;const {el,moved}=d;d=null;$$('.shbox').forEach(b=>b.classList.remove('over'));
     if(moved)drop(el,boxAt(el,e.clientX,e.clientY));else{if(sel)sel.classList.remove('sel');sel=sel===el?null:el;if(sel){sel.classList.add('sel');const i=+el.dataset.i;play('ar-s'+(i+1),SH[i][0])}}};
-  $('#shBox').onclick=e=>{const b=e.target.closest('.sbox');if(b&&sel){const el=sel;sel.classList.remove('sel');sel=null;drop(el,b)}}})();
+  $('#shBox').onclick=e=>{const b=e.target.closest('.shbox');if(b&&sel){const el=sel;sel.classList.remove('sel');sel=null;drop(el,b)}}})();
 $('#trNew').onclick=newTrace;$('#mzNew').onclick=newMaze;$('#fNew').onclick=newFace;$('#shNew').onclick=newShp;
 $('#pNew').onclick=newPat;$('#cNew').onclick=newCnt;$('#bNew').onclick=newBig;$('#bAgain').onclick=bAsk;$('#memNew').onclick=newMem;
 
