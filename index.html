@@ -391,7 +391,8 @@ function web(text,lang){
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=.8;
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
-const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
+const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),'w-mumtaz','w-rai3',...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
+function praise(){const k=Math.random()<.5?'w-mumtaz':'w-rai3';play(k,'ممتاز')}
 let player=null;const AV='11';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
@@ -442,7 +443,7 @@ const ch=$('#cheer');let chT;function cheer(){ch.querySelector('img').src=Math.r
 function newQ(speak){const pool=MODES[mode][1].slice().sort(()=>Math.random()-.5).slice(0,4);ans=pool[Math.floor(Math.random()*4)];locked=false;
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
-  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;cheer();say(ans.l==='en'?'Great job!':'أحسنت! ممتاز',ans.l);setTimeout(()=>newQ(true),1800)}
+  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;cheer();praise();setTimeout(()=>newQ(true),1800)}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);newQ(false);
 
@@ -555,7 +556,7 @@ async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qT
       const d=await qPlayKey(`q-${id}-${n}`,run);if(run!==qRun)return;
       if(talk&&d){if(el){el.classList.remove('on');el.classList.add('you')}qSay('🗣️ دورك! ردِّد الآية',true);await qWait(d*1000+600,run,true)}
       else await qWait(600,run)}}
-  if(run===qRun){qStopAll();toast('أحسنت! 🌟')}}
+  if(run===qRun){qStopAll();{toast('أحسنت! 🌟');praise()}}}
 $('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;const k=`q-${SUR[qs][0]}-${a.dataset.n}`;if(!REC.has(k)){toast('التلاوة بصوت المعلّم ستُضاف قريباً');return}qAyat([+a.dataset.n])};
 $('#qAll').onclick=()=>{const id=SUR[qs][0];
   if(qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(()=>{if(run===qRun)qStopAll()});return}
