@@ -172,9 +172,10 @@ section[hidden]{display:none}
 </div></section>
 
 <section id="colors" class="band" hidden><div class="wrap">
-<h2>الألوان · Colors</h2><p class="lead">اضغط على اللون لتسمع اسمه بالعربي والإنجليزي.</p>
+<h2>الألوان · Colors</h2><p class="lead">اضغط على اللون لتسمع اسمه.</p>
 <div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/tota-full.webp" alt=""></div>
-<div class="grid" id="colG"></div>
+<h3 class="sub">الألوان بالعربي</h3><div class="grid" id="colG"></div>
+<h3 class="sub" dir="ltr" style="text-align:left">Colors in English</h3><div class="grid" id="colE" dir="ltr"></div>
 </div></section>
 
 <section id="shapes" class="band" hidden><div class="wrap">
@@ -420,7 +421,9 @@ cards($('#arL'),AR.map((a,i)=>({h:`${pic(a[3],40)}<b style="color:${KIDS[i%8]}">
 cards($('#arN'),ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b><small>${n[1]}</small>`,go:()=>board('ar',`<span style="color:${KIDS[i%8]}">${n[0]}</span>${dots(i+1,KIDS[i%8])}`,n[1],()=>play('ar-n'+(i+1),n[1]))})));
 cards($('#enL'),EN.map((a,i)=>({h:`${pic(a[2],40)}<b style="color:${KIDS[i%8]}">${a[0]}<span style="font-size:.6em">${a[0].toLowerCase()}</span></b><small>${a[1]}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${a[0]}${a[0].toLowerCase()}</span>${pic(a[2],140)}`,`${a[0]} is for ${a[1]}`,()=>play('en-l'+(i+1),a[0],'en'))})));
 cards($('#enN'),ENN.map((w,i)=>({h:`<b style="color:${KIDS[i%8]}">${i+1}</b><small>${w}</small>`,go:()=>board('en',`<span style="color:${KIDS[i%8]}">${i+1}</span>${dots(i+1,KIDS[i%8])}`,w,()=>play('en-n'+(i+1),w,'en'))})));
-cards($('#colG'),COL.map((c,i)=>({st:`background:${c[2]};color:${['#fdd835','#ffffff','#4fc3f7'].includes(c[2])?'#222':'#fff'}`,h:`<b style="font-size:26px">${c[0]}</b><small style="color:inherit;opacity:.85" dir="ltr">${c[1]}</small>`,go:()=>board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:${c[2]};border:4px solid var(--line);display:inline-block"></span>`,`${c[0]} · ${c[1]}`,()=>{play('ar-c'+(i+1),c[0]);setTimeout(()=>say(c[1],'en'),1400)})})));
+const colSt=c=>`background:${c[2]};color:${['#fdd835','#ffffff','#4fc3f7'].includes(c[2])?'#222':'#fff'}`,colDot=c=>`<span style="width:150px;height:150px;border-radius:50%;background:${c[2]};border:4px solid var(--line);display:inline-block"></span>`;
+cards($('#colG'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:26px">${c[0]}</b>`,go:()=>board('colors',colDot(c),c[0],()=>play('ar-c'+(i+1),c[0]))})));
+cards($('#colE'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:24px">${c[1]}</b>`,go:()=>board('colors',colDot(c),c[1],()=>play('en-c'+(i+1),c[1],'en'))})));
 cards($('#shG'),SH.map((s,i)=>({h:`${shapeSvg(s,60)}<small>${s[0]} · ${s[1]}</small>`,go:()=>board('shapes',shapeSvg(s,150),`${s[0]} · ${s[1]}`,()=>{play('ar-s'+(i+1),s[0]);setTimeout(()=>say(s[1],'en'),1400)})})));
 board('ar',`<span style="color:#ff6b35">ا</span>${pic('1f407',140)}`,'ألف · أرنب',()=>{});board('en',`<span style="color:#ff6b35">Aa</span>${pic('1f34e',140)}`,'A is for Apple',()=>{});
 board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:#e53935;display:inline-block"></span>`,'أحمر · Red',()=>{});board('shapes',shapeSvg(SH[0],150),'دائرة · Circle',()=>{});
