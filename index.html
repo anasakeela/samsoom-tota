@@ -67,7 +67,7 @@ nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var
 <a href="#opp"><i style="background:#00897b"></i>الأضداد</a>
 <a href="#animals"><i style="background:#6d4c41"></i>الحيوانات</a>
 <a href="#days"><i style="background:#5e35b1"></i>أيام الأسبوع</a>
-<a href="#play"><i style="background:#43a047"></i>اسمع واختر</a>
+<a href="#play"><i style="background:#43a047"></i>الألعاب</a>
 <a href="#draw"><i style="background:#1e88e5"></i>ارسم</a>
 <a href="#paint"><i style="background:#f06292"></i>لوّن</a>
 <a href="#quran"><i style="background:#2e7d32"></i>قصار السور</a>
@@ -150,7 +150,7 @@ section[hidden]{display:none}
 <a href="#opp" style="--c:#00897b"><img src="img/1f992.svg" alt="">الأضداد</a>
 <a href="#animals" style="--c:#6d4c41"><img src="img/1f42a.svg" alt="">الحيوانات</a>
 <a href="#days" style="--c:#5e35b1"><img src="img/1f4c5.svg" alt="">أيام الأسبوع</a>
-<a href="#play" style="--c:#43a047"><img src="img/1f3af.svg" alt="">اسمع واختر</a>
+<a href="#play" style="--c:#43a047"><img src="img/1f3ae.svg" alt="">الألعاب</a>
 <a href="#draw" style="--c:#0097a7"><img src="img/1f58d.svg" alt="">ارسم</a>
 <a href="#paint" style="--c:#d81b60"><img src="img/1f3a8.svg" alt="">لوّن</a>
 <a href="#quran" style="--c:#2e7d32"><img src="img/1f4d6.svg" alt="">قصار السور</a>
@@ -243,11 +243,18 @@ section[hidden]{display:none}
 @media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="play" class="band" hidden><div class="wrap">
-<h2>اسمع واختر</h2><p class="lead">لعبة صغيرة: اسمع الكلمة ثم اضغط على الصورة الصحيحة.</p>
+<h2>الألعاب</h2><p class="lead">اختر لعبة، والعب وتعلّم!</p>
+<div class="gtabs" id="gtabs"><button class="gt" data-g="listen" aria-pressed="true"><img src="img/1f3af.svg" alt="">اسمع واختر</button><button class="gt" data-g="match" aria-pressed="false"><img src="img/1f524.svg" alt="">وصّل الحرف بالصورة</button><button class="gt" data-g="shadow" aria-pressed="false"><img src="img/1f43b.svg" alt="">وصّل بالظل</button><button class="gt" data-g="house" aria-pressed="false"><img src="img/1f3e0.svg" alt="">أدخل الحرف بيته</button></div>
+<div id="gListen">
+<p class="lead">اسمع الكلمة، ثم اضغط على الصورة الصحيحة.</p>
 <div class="modes" id="modes"></div>
 <div class="rng" id="rng"><b>🎯 اختبر:</b><span>من</span><select id="rFrom"></select><span>إلى</span><select id="rTo"></select><button class="btn" id="rAll">الكل</button><small id="rInfo"></small></div>
 <div class="q"><button class="btn main" id="qAgain">اسمع مرة أخرى</button><button class="btn" id="qNext">سؤال جديد</button><span class="stars" id="qStars">النجوم: 0</span></div>
 <div class="pw"><img class="pside" src="img/pair-side-l.webp" alt="سمسوم وتوتة ينظران إلى الصور"><div class="opts" id="opts"></div></div>
+</div>
+<div id="gMatch" hidden><p class="lead">اسحب بإصبعك من الصورة إلى الحرف الذي تبدأ به، أو اضغط على الصورة ثم على الحرف.</p><div class="mwrap" id="mBoard"></div><div class="gbar"><button class="btn main" id="mNew">جولة جديدة</button></div></div>
+<div id="gShadow" hidden><p class="lead">وصّل كل صورة ملوّنة بظلّها.</p><div class="mwrap" id="sBoard"></div><div class="gbar"><button class="btn main" id="sNew">جولة جديدة</button></div></div>
+<div id="gHouse" hidden><p class="lead">اسحب الحرف وأدخله في البيت الذي تبدأ صورته بهذا الحرف.</p><div class="houses" id="hHouses"></div><div class="hdock"><div class="hl" id="hLetter"></div></div><div class="gbar"><button class="btn" id="hNew">حرف آخر</button><span class="stars" id="hStars">النجوم: 0</span></div></div>
 </div></section>
 
 <style>
@@ -464,6 +471,26 @@ footer a{color:inherit}
 .opx{display:flex;gap:30px;align-items:flex-end;justify-content:center}
 .langs{margin-inline-start:auto;display:flex;gap:2px;background:#fff8;border:3px solid #0002;border-radius:999px;padding:3px;align-self:center;flex:none}.langs button{font:inherit;font-weight:800;font-size:16px;min-width:40px;height:40px;border:0;border-radius:999px;background:none;cursor:pointer;color:inherit}.langs button[aria-pressed=true]{background:#1d2440;color:#fff}.langs+.sfxb,.sfxb+.sfxb{margin-inline-start:8px}
 .sfxb{margin-inline-start:auto;align-self:center;font-size:26px;width:52px;height:52px;border-radius:50%;border:3px solid #0002;background:#fff8;cursor:pointer;flex:none}
+.gtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 16px}
+.gt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;border-radius:20px;background:var(--card);border:3px solid var(--line);font-weight:800;font-size:17px;color:var(--ink);padding:6px 10px;box-shadow:0 4px 0 var(--line)}
+.gt img{width:34px;height:34px}.gt[aria-pressed=true]{background:#43a047;border-color:#43a047;color:#fff;box-shadow:0 4px 0 #2e7d32}
+.gbar{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.mwrap{position:relative;max-width:620px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,1.3fr) minmax(0,1fr)}
+.mcol{display:flex;flex-direction:column;gap:14px;align-items:center;position:relative;z-index:2}
+.mlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.mi{width:min(118px,100%);aspect-ratio:1;border-radius:24px;background:var(--card);border:4px solid var(--line);display:grid;place-items:center;font-size:clamp(40px,11vw,60px);font-weight:800;color:var(--ink);box-shadow:0 5px 0 var(--line);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .15s,border-color .15s}
+.mi img{width:72%;height:72%;pointer-events:none}.mi.sel{border-color:var(--acc);transform:scale(1.06)}
+.mi.done{border-color:#43a047;background:light-dark(#e8f5e9,#20382a);cursor:default}.mi.no{animation:no .3s 2;border-color:#e53935}
+.sil img{filter:brightness(0);opacity:.28}.mi.done.sil img{filter:none;opacity:1;transition:filter .4s,opacity .4s}
+.houses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:620px;margin:0 auto}
+.house{display:flex;flex-direction:column;align-items:center;border-radius:18px;transition:transform .15s}
+.house .roof{width:100%;aspect-ratio:2.2;background:#e8a33d;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house .hb{width:84%;aspect-ratio:1;background:var(--card);border:4px solid #e8a33d;border-top:0;border-radius:0 0 18px 18px;display:grid;place-items:center;position:relative}
+.house .hb img{width:62%;height:62%}.house .hb b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,11vw,64px);color:#2e7d32}
+.house.over{transform:scale(1.07)}.house.over .hb{border-color:var(--acc)}.house.no{animation:no .3s 2}
+.hdock{display:flex;justify-content:center;margin-top:22px;min-height:130px}
+.hl{width:120px;height:120px;border-radius:28px;background:#ff6b35;color:#fff;display:grid;place-items:center;font-size:72px;font-weight:800;box-shadow:0 6px 0 #c2410c;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:relative;z-index:5}
+.hl.drag{transition:none;box-shadow:0 14px 30px #0004}
 .cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cele .msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffffff0;border:5px solid #ffd23f;border-radius:44px;padding:18px 40px 22px;box-shadow:0 12px 0 #0002,0 0 0 12px #ffffff80;animation:celePop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
 .cele .msg b{font-size:clamp(70px,16vw,130px);line-height:1;font-weight:800;color:#ff6b35;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 6px 0 #0002,0 0 30px #fff}
@@ -586,7 +613,60 @@ $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const
   if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise());setTimeout(()=>newQ(true),2600)}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');sfx('wrong',.5);say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);rngUI();newQ(false);
-addEventListener('hashchange',()=>{if(location.hash==='#play')setTimeout(ask,450)});
+addEventListener('hashchange',()=>{if(location.hash==='#play'&&GAME==='listen')setTimeout(ask,450)});
+/* ---------- games: tabs, connect-the-pairs, letter houses ---------- */
+let GAME='listen';
+function showGame(g){GAME=g;$$('#gtabs .gt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+  $('#gListen').hidden=g!=='listen';$('#gMatch').hidden=g!=='match';$('#gShadow').hidden=g!=='shadow';$('#gHouse').hidden=g!=='house';
+  if(g==='match')newMatch();if(g==='shadow')newShadow();if(g==='house')newHouse();if(g==='listen')setTimeout(ask,300)}
+$('#gtabs').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sfx('click',.45);showGame(b.dataset.g)}};
+const arPool=()=>{const r=RNG.ar;let idx=AR.map((_,i)=>i);if(r){const[f,t]=[Math.min(...r),Math.max(...r)];idx=idx.filter(i=>i>=f&&i<=t)}idx=idx.filter(i=>!RM('ar',i));return idx.length>=4?idx:AR.map((_,i)=>i)};
+function pairBoard(board,pairs,silhouette,onAll){
+  const B=shuf(pairs),A=pairs;let sel=null,drag=null,done=0;const SV='http://www.w3.org/2000/svg';
+  board.innerHTML=`<div class="mcol">${A.map(p=>`<button class="mi" data-k="${p.k}" data-s="a" aria-label="${esc(p.label)}">${p.a}</button>`).join('')}</div><div></div><div class="mcol">${B.map(p=>`<button class="mi${silhouette?' sil':''}" data-k="${p.k}" data-s="b" aria-label="${esc(silhouette?'ظل '+p.label:p.blabel||p.label)}">${p.b}</button>`).join('')}</div><svg class="mlines" aria-hidden="true"></svg>`;
+  const svg=board.querySelector('svg'),links=[];
+  const pt=(el,toward)=>{const r=el.getBoundingClientRect(),o=board.getBoundingClientRect(),rtl=getComputedStyle(board).direction==='rtl';const aSide=el.dataset.s==='a';const right=(aSide===rtl);return [ (right?r.left:r.right)-o.left, r.top+r.height/2-o.top ]};
+  const mk=(x1,y1,x2,y2,c,dash)=>{const l=document.createElementNS(SV,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('stroke',c);l.setAttribute('stroke-width',7);l.setAttribute('stroke-linecap','round');if(dash)l.setAttribute('stroke-dasharray','2 14');svg.appendChild(l);return l};
+  const redraw=()=>{svg.querySelectorAll('line.ok').forEach(l=>l.remove());links.forEach(([a,b])=>{const p=pt(a),q=pt(b);mk(p[0],p[1],q[0],q[1],'#43a047').classList.add('ok')})};
+  const tryPair=(x,y)=>{if(!x||!y||x.dataset.s===y.dataset.s||x.classList.contains('done')||y.classList.contains('done'))return false;
+    const a=x.dataset.s==='a'?x:y,b=a===x?y:x;
+    if(a.dataset.k===b.dataset.k){a.classList.add('done');b.classList.add('done');links.push([a,b]);redraw();sfx('pop',.5);const p=pairs.find(p=>p.k===a.dataset.k);if(p&&p.say)p.say();
+      if(++done===pairs.length)setTimeout(()=>{celebrate(praise());setTimeout(onAll,2600)},700)}
+    else{[a,b].forEach(e=>{e.classList.remove('no');void e.offsetWidth;e.classList.add('no')});sfx('wrong',.5);const p=pt(a),q=pt(b),l=mk(p[0],p[1],q[0],q[1],'#e53935');setTimeout(()=>l.remove(),600)}
+    return true};
+  board.onpointerdown=e=>{const it=e.target.closest('.mi');if(!it||it.classList.contains('done'))return;e.preventDefault();
+    const p=pt(it);drag={it,x:e.clientX,y:e.clientY,moved:false,line:mk(p[0],p[1],p[0],p[1],'#7B4A26',true)};try{board.setPointerCapture(e.pointerId)}catch(x){}};
+  board.onpointermove=e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>10)drag.moved=true;const o=board.getBoundingClientRect();drag.line.setAttribute('x2',e.clientX-o.left);drag.line.setAttribute('y2',e.clientY-o.top)};
+  board.onpointerup=board.onpointercancel=e=>{if(!drag)return;const d=drag;drag=null;d.line.remove();
+    const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.mi');
+    if(d.moved){tryPair(d.it,t&&board.contains(t)?t:null);if(sel){sel.classList.remove('sel');sel=null}return}
+    if(sel&&sel!==d.it&&sel.dataset.s!==d.it.dataset.s){tryPair(sel,d.it);sel.classList.remove('sel');sel=null}
+    else{if(sel)sel.classList.remove('sel');sel=sel===d.it?null:d.it;if(sel){sel.classList.add('sel');const p=pairs.find(p=>p.k===sel.dataset.k);if(p&&p.say&&sel.dataset.s==='a')p.say()}}};
+  addEventListener('resize',redraw)}
+function newMatch(){const idx=shuf(arPool()).slice(0,4);
+  pairBoard($('#mBoard'),idx.map(i=>({k:'l'+i,a:pic(AR[i][3],80),b:AR[i][0],label:AR[i][2],blabel:AR[i][1],say:()=>play('ar-l'+(i+1),AR[i][1])})),false,newMatch)}
+function newShadow(){const list=shuf(ANI.map((a,i)=>i).filter(i=>!RM('ani',i))).slice(0,4);
+  pairBoard($('#sBoard'),list.map(i=>({k:'s'+i,a:pic(ANI[i][2],80),b:pic(ANI[i][2],80),label:ANI[i][1],say:()=>play('an-'+ANI[i][0],ANI[i][1])})),true,newShadow)}
+$('#mNew').onclick=newMatch;$('#sNew').onclick=newShadow;
+let hStars=0,hAns=null;
+function newHouse(){const idx=shuf(arPool()).slice(0,3);hAns=idx[Math.floor(Math.random()*3)];
+  $('#hHouses').innerHTML=idx.map(i=>`<div class="house" data-i="${i}"><div class="roof"></div><div class="hb">${pic(AR[i][3],80)}</div></div>`).join('');
+  const L=$('#hLetter');L.textContent=AR[hAns][0];L.style.transform='';L.setAttribute('aria-label','الحرف '+AR[hAns][1]);setTimeout(()=>play('ar-ln'+(hAns+1),AR[hAns][1]),300)}
+(()=>{const L=$('#hLetter');let d=null,selH=false;
+  const houseAt=(x,y)=>{L.style.visibility='hidden';const h=document.elementFromPoint(x,y)?.closest('.house');L.style.visibility='';return h};
+  const drop=h=>{if(!h){L.style.transform='';return}const i=+h.dataset.i;
+    if(i===hAns){const r=h.querySelector('.hb').getBoundingClientRect(),l=L.getBoundingClientRect();L.style.transition='transform .35s';L.style.transform=`translate(${r.left+r.width/2-(l.left-(parseFloat(L.dataset.tx)||0))-l.width/2}px,${r.top+r.height/2-(l.top-(parseFloat(L.dataset.ty)||0))-l.height/2}px) scale(.55)`;
+      h.querySelector('.hb').insertAdjacentHTML('beforeend',`<b>${AR[i][0]}</b>`);h.querySelector('.hb img').style.opacity='.25';hStars++;$('#hStars').textContent='النجوم: '+hStars;
+      play('ar-l'+(i+1),AR[i][1]);setTimeout(()=>{L.style.transition='';celebrate(praise());setTimeout(newHouse,2600)},800)}
+    else{h.classList.remove('no');void h.offsetWidth;h.classList.add('no');sfx('wrong',.5);L.style.transition='transform .3s';L.style.transform='';setTimeout(()=>L.style.transition='',320)}};
+  L.onpointerdown=e=>{e.preventDefault();d={x:e.clientX,y:e.clientY,moved:false};L.classList.add('drag');try{L.setPointerCapture(e.pointerId)}catch(x){}};
+  L.onpointermove=e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>8)d.moved=true;L.dataset.tx=dx;L.dataset.ty=dy;L.style.transform=`translate(${dx}px,${dy}px)`;
+    $$('.house').forEach(h=>h.classList.remove('over'));const h=houseAt(e.clientX,e.clientY);if(h)h.classList.add('over')};
+  L.onpointerup=L.onpointercancel=e=>{if(!d)return;const m=d.moved;d=null;L.classList.remove('drag');$$('.house').forEach(h=>h.classList.remove('over'));
+    if(m)drop(houseAt(e.clientX,e.clientY));else{selH=true;play('ar-ln'+(hAns+1),AR[hAns][1])}L.dataset.tx=0;L.dataset.ty=0};
+  $('#hHouses').onclick=e=>{const h=e.target.closest('.house');if(h&&selH){selH=false;drop(h)}};})();
+$('#hNew').onclick=newHouse;
+
 
 /* ---------- downloads ---------- */
 function showImg(url){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><img src="${url}" alt="الصورة"><p>اضغط مطوّلاً على الصورة (أو بالزر الأيمن) لحفظها أو طباعتها.</p><button class="btn main">إغلاق</button></div>`;m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()};document.body.append(m)}
@@ -855,7 +935,7 @@ window.__DATA={tabs:$$('#tabs a').map(a=>[a.getAttribute('href').slice(1),a.text
  col:['الألوان',COL.map(c=>c[0]+' / '+c[1])],sh:['الأشكال',SH.map(x=>x[0])],opp:['الأضداد',OPP.map(o=>o[1]+' ↔ '+o[3])],days:['أيام الأسبوع',DAYS.map(d=>d[0])],
  sur:['قصار السور',SUR.map(x=>'سورة '+x[1])],dua:['الأدعية',DUA.map(d=>d[1])],vid:['الفيديوهات',[]]}};
 /* ---------- language: Arabic / English interface ---------- */
-const I18N={"الوضع الليلي":"Night mode","الوضع النهاري":"Day mode","الأقسام":"Sections","كل الأقسام":"All sections","إغلاق":"Close","⛶ ملء الشاشة":"⛶ Full screen","🗗 تصغير":"🗗 Exit full screen","⭐ فيديوهات المعلّم":"⭐ Teacher's videos","فيديوهات مختارة من الموقع، تظهر لكل الأطفال.":"Videos chosen by the teacher, shown to all children.","👨‍👩‍👧 فيديوهات ولي الأمر":"👨‍👩‍👧 Parent's videos","يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.":"Added by the parent on this device for their child only.","لم تُضِف فيديوهات بعد. أضف رابط فيديو من يوتيوب بالأسفل.":"No videos yet. Add a YouTube link below.","حذف":"Delete","تعلّم مع سمسوم وتوتة":"Learn with Samsoom & Tota","ألمس البطاقة… أسمعها… وأتعلّم":"Tap a card… hear it… learn!","الرئيسية":"Home","الحروف العربية":"Arabic letters","English ABC":"English ABC","الأرقام 123":"Numbers 123","الألوان":"Colors","الأشكال":"Shapes","الأضداد":"Opposites","الحيوانات":"Animals","أيام الأسبوع":"Days of the week","اسمع واختر":"Listen & choose","ارسم":"Draw","لوّن":"Color in","قصار السور":"Short surahs","الأدعية":"Duas","فيديوهات":"Videos","ركن ولي الأمر":"Parents' corner","تواصل وشارك":"Contact & share",
+const I18N={"الألعاب":"Games","اختر لعبة، والعب وتعلّم!":"Pick a game, play and learn!","وصّل الحرف بالصورة":"Match letter & picture","وصّل بالظل":"Match the shadow","أدخل الحرف بيته":"Letter to its house","اسمع الكلمة، ثم اضغط على الصورة الصحيحة.":"Listen, then tap the right picture.","اسحب بإصبعك من الصورة إلى الحرف الذي تبدأ به، أو اضغط على الصورة ثم على الحرف.":"Drag from the picture to the letter it starts with, or tap the picture then the letter.","جولة جديدة":"New round","وصّل كل صورة ملوّنة بظلّها.":"Match each picture to its shadow.","اسحب الحرف وأدخله في البيت الذي تبدأ صورته بهذا الحرف.":"Drag the letter into the house whose picture starts with it.","حرف آخر":"Another letter","الوضع الليلي":"Night mode","الوضع النهاري":"Day mode","الأقسام":"Sections","كل الأقسام":"All sections","إغلاق":"Close","⛶ ملء الشاشة":"⛶ Full screen","🗗 تصغير":"🗗 Exit full screen","⭐ فيديوهات المعلّم":"⭐ Teacher's videos","فيديوهات مختارة من الموقع، تظهر لكل الأطفال.":"Videos chosen by the teacher, shown to all children.","👨‍👩‍👧 فيديوهات ولي الأمر":"👨‍👩‍👧 Parent's videos","يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.":"Added by the parent on this device for their child only.","لم تُضِف فيديوهات بعد. أضف رابط فيديو من يوتيوب بالأسفل.":"No videos yet. Add a YouTube link below.","حذف":"Delete","تعلّم مع سمسوم وتوتة":"Learn with Samsoom & Tota","ألمس البطاقة… أسمعها… وأتعلّم":"Tap a card… hear it… learn!","الرئيسية":"Home","الحروف العربية":"Arabic letters","English ABC":"English ABC","الأرقام 123":"Numbers 123","الألوان":"Colors","الأشكال":"Shapes","الأضداد":"Opposites","الحيوانات":"Animals","أيام الأسبوع":"Days of the week","اسمع واختر":"Listen & choose","ارسم":"Draw","لوّن":"Color in","قصار السور":"Short surahs","الأدعية":"Duas","فيديوهات":"Videos","ركن ولي الأمر":"Parents' corner","تواصل وشارك":"Contact & share",
 "أهلاً بك! تعال نتعلّم ونلعب معاً":"Welcome! Let's learn and play together","هنا نتعلّم الأساسيات: الحروف والأرقام والألوان والأشكال. اختر من الأسفل!":"Here we learn the basics: letters, numbers, colors and shapes. Pick one below!","أنا سمسوم":"I'm Samsoom","وأنا توتة":"And I'm Tota","ماذا نتعلّم اليوم؟":"What shall we learn today?","اضغط على أي قسم لتبدأ التعلّم واللعب.":"Tap any section to start learning and playing.","الأرقام · 123":"Numbers · 123",
 "اضغط على الحرف لتسمع اسمه وكلمة تبدأ به.":"Tap a letter to hear its name.","الأرقام · Numbers":"Numbers","اضغط على الرقم لتسمع اسمه.":"Tap a number to hear it.","الأرقام بالعربي":"Numbers in Arabic","بالعربي والإنجليزي معاً":"Arabic and English together","الألوان · Colors":"Colors","اضغط على اللون لتسمع اسمه.":"Tap a color to hear its name.","الألوان بالعربي":"Colors in Arabic","اضغط على الحيوان لتسمع اسمه وصوته.":"Tap an animal to hear its name and sound.","أيام الأسبوع · Days":"Days of the week","اضغط على اليوم لتسمع اسمه.":"Tap a day to hear its name.","أيام الأسبوع بالعربي":"Days in Arabic","اضغط على أي صورة لتسمع الكلمة وضدّها.":"Tap a picture to hear the word and its opposite.","اضغط على الشكل لتسمع اسمه.":"Tap a shape to hear its name.",
 "لعبة صغيرة: اسمع الكلمة ثم اضغط على الصورة الصحيحة.":"A little game: listen, then tap the right picture.","الأرقام":"Numbers","🎯 اختبر:":"🎯 Test:","من":"from","إلى":"to","الكل":"All","اسمع مرة أخرى":"Listen again","سؤال جديد":"New question",
