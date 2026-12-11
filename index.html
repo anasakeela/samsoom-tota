@@ -472,7 +472,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);sfx('sparkle',.45);setTimeout(()=>c.remove(),3800)}
 let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
-let player=null;const AV='19';
+let player=null;const AV='20';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -516,7 +516,7 @@ $$('[data-again]').forEach(b=>{});
 
 /* ---------- game ---------- */
 const ANI=[['duck','بطة','1f986'],['chick','كتكوت','1f424'],['dog','كلب','1f415'],['rabbit','أرنب','1f407'],['cat','قطة','1f408'],['monkey','قرد','1f412'],['horse','حصان','1f40e'],['dove','حمامة','1f54a'],['donkey','حمار','1facf'],['sheep','خروف','1f411'],['rooster','ديك','1f413'],['camel','جمل','1f42a'],['crow','غراب','1f426-200d-2b1b'],['frog','ضفدع','1f438'],['cow','بقرة','1f404']];
-ANI.forEach(a=>{if(a[0]!=='cow'){REC.add('an-'+a[0]);REC.add('as-'+a[0])}});
+ANI.forEach(a=>{if(a[0]!=='cow')REC.add('an-'+a[0]);REC.add('as-'+a[0])});
 const MODES={ani:['الحيوانات',ANI.map(a=>({h:pic(a[2],96),s:a[1],l:'ar',k:'an-'+a[0]}))],ar:['الحروف العربية',AR.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[1],l:'ar',k:'ar-ln'+(i+1)}))],num:['الأرقام',ARN.map((n,i)=>({h:`<b style="color:${KIDS[i%8]}">${n[0]}</b>`,s:n[1],l:'ar',k:'ar-n'+(i+1)}))],col:['الألوان',COL.map((c,i)=>({h:`<span style="width:90px;height:90px;border-radius:50%;background:${c[2]};border:3px solid #ccc"></span>`,s:c[0],l:'ar',k:'ar-c'+(i+1)}))],sh:['الأشكال',SH.map((s,i)=>({h:shapeSvg(s,96),s:s[0],l:'ar',k:'ar-s'+(i+1)}))],en:['English',EN.map((a,i)=>({h:`<b style="color:${KIDS[i%8]}">${a[0]}</b>`,s:a[0],l:'en',k:'en-l'+(i+1)}))]};
 let mode='ar',ans=null,stars=0,locked=false;
 $('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button class="btn" data-m="${k}" aria-pressed="${k===mode}">${v[0]}</button>`).join('');
@@ -685,7 +685,7 @@ $('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encode
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
 /* ---------- animals ---------- */
-cards($('#aniG'),ANI.map((a,i)=>({h:`${pic(a[2],70)}<small style="font-size:20px;font-weight:800">${a[1]}</small>`,go:()=>board('animals',pic(a[2],170),a[1],()=>{play('an-'+a[0],a[1]);const p=player;if(p&&REC.has('as-'+a[0]))p.onended=()=>setTimeout(()=>{if(player===p)play('as-'+a[0],'')},250)})})));
+cards($('#aniG'),ANI.map((a,i)=>({h:`${pic(a[2],70)}<small style="font-size:20px;font-weight:800">${a[1]}</small>`,go:()=>board('animals',pic(a[2],170),a[1],()=>{play('an-'+a[0],a[1]);const p=player;if(!REC.has('an-'+a[0])){setTimeout(()=>play('as-'+a[0],''),1200);return}if(p&&REC.has('as-'+a[0]))p.onended=()=>setTimeout(()=>{if(player===p)play('as-'+a[0],'')},250)})})));
 board('animals',pic(ANI[0][2],170),ANI[0][1],()=>{});
 /* ---------- days ---------- */
 const DAYS=[['السبت','Saturday','#f06292'],['الأحد','Sunday','#e53935'],['الاثنين','Monday','#fb8c00'],['الثلاثاء','Tuesday','#fdd835'],['الأربعاء','Wednesday','#43a047'],['الخميس','Thursday','#1e88e5'],['الجمعة','Friday','#8e24aa']];
