@@ -44,7 +44,7 @@ nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);bor
 nav a i{width:12px;height:12px;border-radius:50%;display:inline-block}
 nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 </style>
-<header><div class="top"><a href="#home" class="ava" aria-label="الرئيسية"><img src="img/samsoom-h.webp" alt="سمسوم"><img src="img/tota-h.webp" alt="توتة"></a><div><h1>تعلّم مع سمسوم وتوتة</h1><p>ألمس البطاقة… أسمعها… وأتعلّم</p></div></div></header>
+<header><div class="top"><a href="#home" class="ava" aria-label="الرئيسية"><img src="img/samsoom-h.webp" alt="سمسوم"><img src="img/tota-h.webp" alt="توتة"></a><div><h1>تعلّم مع سمسوم وتوتة</h1><p>ألمس البطاقة… أسمعها… وأتعلّم</p></div><button class="sfxb" id="sfxBtn" aria-label="المؤثرات الصوتية" title="المؤثرات الصوتية">🔔</button></div></header>
 <nav><div class="row" id="tabs">
 <a href="#home"><i style="background:#1d2440"></i>الرئيسية</a>
 <a href="#ar"><i style="background:#ff6b35"></i>الحروف والأرقام العربية</a>
@@ -402,6 +402,7 @@ footer a{color:inherit}
 .opc .vs{display:grid;place-items:center;font-size:22px;color:#00897b;font-weight:800}
 .opc button:focus-visible{outline:3px solid #00897b;border-radius:16px}
 .opx{display:flex;gap:30px;align-items:flex-end;justify-content:center}
+.sfxb{margin-inline-start:auto;align-self:center;font-size:26px;width:52px;height:52px;border-radius:50%;border:3px solid #0002;background:#fff8;cursor:pointer;flex:none}
 .cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cele .msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffffff0;border:5px solid #ffd23f;border-radius:44px;padding:18px 40px 22px;box-shadow:0 12px 0 #0002,0 0 0 12px #ffffff80;animation:celePop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
 .cele .msg b{font-size:clamp(70px,16vw,130px);line-height:1;font-weight:800;color:#ff6b35;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 6px 0 #0002,0 0 30px #fff}
@@ -449,9 +450,9 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<8;i++)h+=`<img class="fly" src="img/${fl[i%fl.length]}.svg" alt="" style="left:${R(5,90)}%;--w:${R(34,56)}px;--d:${R(2,3)}s;--dl:${R(.1,.8)}s">`;
   const cols=['#ff6b35','#fdd835','#43a047','#1e88e5','#e53935','#f06292','#8e24aa','#1fb5a6'];
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
-  c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
+  c.innerHTML=h;document.body.appendChild(c);sfx('sparkle',.45);setTimeout(()=>c.remove(),3800)}
 let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
-let player=null;const AV='14';
+let player=null;const AV='15';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -705,14 +706,22 @@ const OPP=[['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
  ['cold','بارد',em('2744'),'حار',em('1f525')]];
 const opBox=(h,sz)=>`<span style="display:flex;align-items:flex-end;justify-content:center;width:${sz}px;height:${sz}px">${h}</span>`;
 $('#oppG').innerHTML=OPP.map((o,i)=>`<div class="opc"><button data-o="${i}" data-s="a">${opBox(o[2],96)}<b>${o[1]}</b></button><span class="vs">↔</span><button data-o="${i}" data-s="b">${opBox(o[4],96)}<b>${o[3]}</b></button></div>`).join('');
-function sfx(n,v=.7){try{const a=new Audio('audio/sfx-'+n+'.mp3?v='+AV);a.volume=v;a.play().catch(()=>{});return a}catch(e){}}
+function sfx(n,v=.7){if(typeof sfxOn!=='undefined'&&!sfxOn)return;try{const a=new Audio('audio/sfx-'+n+'.mp3?v='+AV);a.volume=v;a.play().catch(()=>{});return a}catch(e){}}
 function opShow(i,side){const o=OPP[i],w=side==='a'?o[1]:o[3],k=`op-${o[0]}-${side}`,ok=`op-${o[0]}-${side==='a'?'b':'a'}`,ow=side==='a'?o[3]:o[1];
   board('opp',`<span class="opx">${opBox(o[2],side==='a'?150:110)}${opBox(o[4],side==='b'?150:110)}</span>`,`${o[1]} ↔ ${o[3]}`,()=>{play(k,w);const p=player;
     const next=()=>{if(player!==p)return;sfx('switch');setTimeout(()=>{if(player===p)play(ok,ow)},380)};
     if(REC.has(k)&&p)p.onended=()=>setTimeout(next,200);else setTimeout(()=>play(ok,ow),1300)})}
 $('#oppG').onclick=e=>{const b=e.target.closest('[data-o]');if(b)opShow(+b.dataset.o,b.dataset.s)};
 board('opp',`<span class="opx">${opBox(OPP[0][2],150)}${opBox(OPP[0][4],110)}</span>`,'طويل ↔ قصير',()=>{});
-document.addEventListener('click',e=>{if(e.target.closest('#tabs a,.menu a,#modes .btn,#surs .btn'))sfx('click',.5)});
+let sfxOn=true;try{sfxOn=localStorage.getItem('sfx-off')!=='1'}catch(e){}
+const sfxBtn=$('#sfxBtn');const sfxUI=()=>{sfxBtn.textContent=sfxOn?'🔔':'🔕';sfxBtn.setAttribute('aria-pressed',sfxOn)};sfxUI();
+sfxBtn.onclick=()=>{sfxOn=!sfxOn;try{localStorage.setItem('sfx-off',sfxOn?'0':'1')}catch(e){}sfxUI();if(sfxOn)sfx('ding',.5)};
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('#tabs a,.menu a,.ava'))return; // page change -> whoosh in hashchange
+  if(t.closest('#modes .btn,#surs .btn,#qRep .btn,#rAll,#qNext,#qAll,#qStop,.lvl .btn,.tools .btn,.qtalk'))sfx('click',.45);
+  else if(t.closest('#draw button,#paint button'))sfx('pop',.4)});
+document.addEventListener('change',e=>{if(e.target.closest('#rng select'))sfx('click',.45)});
+let lastPg=location.hash;addEventListener('hashchange',()=>{if(location.hash!==lastPg){lastPg=location.hash;sfx('whoosh',.4)}});
 /* ---------- routing ---------- */
 const PAGES=['home','opp','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
