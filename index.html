@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تعلّم مع سمسوم وتوتة</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffd23f"><meta name="description" content="أداة تعليمية لأطفال الروضة: الحروف والأرقام العربية والإنجليزية والألوان والأشكال وقصار السور والأدعية">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffd23f"><meta name="description" content="أداة تعليمية لأطفال البستان والروضة: الحروف والأرقام العربية والإنجليزية والألوان والأشكال وقصار السور والأدعية">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,6 @@ nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var
 <nav><div class="row" id="tabs">
 <a href="#home"><i style="background:#1d2440"></i>الرئيسية</a>
 <a href="#learn"><i style="background:#ff6b35"></i>ركن الطالب</a>
-<a href="#kg"><i style="background:#2e7d32"></i>خطة الروضة</a>
 <a href="#ar"><i style="background:#ff6b35"></i>الحروف والأرقام العربية</a>
 <a href="#en"><i style="background:#1fb5a6"></i>English ABC 123</a>
 <a href="#colors"><i style="background:#e53935"></i>الألوان</a>
@@ -119,13 +118,12 @@ section[hidden]{display:none}
 </style>
 <section id="home" class="band"><div class="wrap hero">
 <div class="stage">
-<div class="txt"><h2>أهلاً بك! تعال نتعلّم ونلعب معاً</h2><p>من أنت؟ اختر من الأسفل.</p></div>
+<div class="txt"><h2>أهلاً بك! تعال نتعلّم ونلعب معاً</h2><p>للأطفال في سنّ البستان والروضة. اضغط لتبدأ!</p></div>
 <div class="pair"><div class="in"><img src="img/pair-stand.webp" alt="سمسوم وتوتة" width="612" height="900">
 <span class="bub" style="--c:#1fb5a6;left:34%;top:-46px">أنا سمسوم</span><span class="bub t" style="--c:#f06292;left:75%;top:calc(11% - 46px)">وأنا توتة</span></div></div>
 </div>
 <div class="who">
-<a href="#learn" class="wc st"><span class="wimg"><img src="img/samsoom-full.webp" alt=""><img src="img/tota-full.webp" alt=""></span><span><b>أنا طالب</b><small>ألعب وأتعلّم الحروف والأرقام والألوان والسور</small></span></a>
-<a href="#kg" class="wc kg"><span class="wimg"><img src="img/1f3eb.svg" alt="" style="height:96px"></span><span><b>أنا روضة / معلّمة</b><small>خطة البستان والتمهيدي، شهراً بشهر</small></span></a>
+<a href="#learn" class="wc st"><span class="wimg"><img src="img/samsoom-full.webp" alt=""><img src="img/tota-full.webp" alt=""></span><span><b>هيّا نتعلّم!</b><small>ألعب وأتعلّم الحروف والأرقام والألوان والسور</small></span></a>
 </div>
 </div></section>
 
@@ -357,7 +355,7 @@ footer a{color:inherit}
 <div class="cbox"><h3>راسلنا</h3><p>أ. أنس حسام عكيلة – غزة، فلسطين</p>
 <a class="big wa" href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب: <span dir="ltr">+970 597 198 376</span></a>
 <a class="big fb" href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">صفحتي على فيسبوك</a></div>
-<div class="cbox"><h3>أرسل الموقع لصديق أو لروضة</h3><p>شارك الرابط مع الأهل والأصدقاء ومعلّمات الروضات.</p>
+<div class="cbox"><h3>أرسل الموقع لصديق</h3><p>شارك الرابط مع الأهل والأصدقاء ومعلّمات الروضات.</p>
 <div class="lnk" id="siteLink">https://claude.ai/artifact/Ah1SGNtK6AYjNeEKMuUaJK</div>
 <button class="big sh" id="copyLink">انسخ الرابط</button>
 <a class="big wa" id="waShare" href="https://wa.me/" target="_blank" rel="noopener">أرسله عبر واتساب</a></div>
@@ -609,7 +607,7 @@ $('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encode
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
 /* ---------- routing ---------- */
-const PAGES=['home','learn','kg','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+const PAGES=['home','learn','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
 addEventListener('hashchange',()=>{route();scrollTo(0,0);if(goTo){const t=$('#'+goTo);goTo=null;if(t)setTimeout(()=>t.scrollIntoView({block:'center'}),50)}});route();
