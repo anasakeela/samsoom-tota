@@ -513,7 +513,7 @@ function newQ(speak){const all=MODES[mode][1],[f,t]=rget(),inR=all.slice(f,t+1);
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
   if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise());setTimeout(()=>newQ(true),2600)}
-  else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
+  else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');sfx('wrong',.5);say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);rngUI();newQ(false);
 
 /* ---------- downloads ---------- */
