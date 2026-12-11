@@ -180,7 +180,7 @@ section[hidden]{display:none}
 </div></section>
 
 <section id="shapes" class="band" hidden><div class="wrap">
-<h2>الأشكال · Shapes</h2><p class="lead">اضغط على الشكل لتسمع اسمه.</p>
+<h2>الأشكال</h2><p class="lead">اضغط على الشكل لتسمع اسمه.</p>
 <div class="board"><div><div class="big" data-big></div><div class="cap" data-cap></div></div><button class="say" data-again aria-label="أعد النطق"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><img class="guide" src="img/samsoom-full.webp" alt=""></div>
 <div class="grid" id="shG"></div>
 </div></section>
@@ -391,8 +391,8 @@ function web(text,lang){
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ar-SA';u.rate=.8;
   const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;speechSynthesis.speak(u)}
 /* recorded human voice: files in audio/, key -> file */
-const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),...[...Array(8)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
-let player=null;const AV='8';
+const REC=new Set([...[...Array(10)].map((_,i)=>'ar-n'+(i+1)),...[...Array(28)].flatMap((_,i)=>['ar-l'+(i+1),'ar-ln'+(i+1)]),...[...Array(10)].map((_,i)=>'ar-c'+(i+1)),...[...Array(10)].map((_,i)=>'en-c'+(i+1)),...[...Array(9)].map((_,i)=>'ar-s'+(i+1)),...[...Array(10)].map((_,i)=>'en-n'+(i+1)),...[...Array(26)].map((_,i)=>'en-l'+(i+1)),...Object.entries({fatiha:7,nas:6,falaq:5,ikhlas:4,masad:5,nasr:3,kafirun:6,kawthar:3,maun:7,quraysh:4}).flatMap(([k,n])=>['q-'+k,...[...Array(n)].map((_,i)=>'q-'+k+'-'+(i+1))])]);
+let player=null;const AV='9';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if(T)T.stop();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
@@ -407,7 +407,7 @@ const EN=[['A','Apple','1f34e'],['B','Ball','26bd'],['C','Cat','1f408'],['D','Do
 const ENN=['one','two','three','four','five','six','seven','eight','nine','ten'];
 const COL=[['أخضر','Green','#43a047'],['أحمر','Red','#e53935'],['أصفر','Yellow','#fdd835'],['أزرق','Blue','#1e88e5'],['برتقالي','Orange','#fb8c00'],['وردي','Pink','#f06292'],['بنفسجي','Purple','#8e24aa'],['بنّي','Brown','#795548'],['أبيض','White','#ffffff'],['أسود','Black','#212121']];
 const star=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;return (cx+d*Math.cos(a)).toFixed(1)+','+(cy+d*Math.sin(a)).toFixed(1)}).join(' ');
-const SH=[['دائرة','Circle','<circle cx="50" cy="50" r="42"/>','#ff6b35'],['مربّع','Square','<rect x="10" y="10" width="80" height="80" rx="4"/>','#1e88e5'],['مثلّث','Triangle','<polygon points="50,8 94,90 6,90"/>','#43a047'],['مستطيل','Rectangle','<rect x="4" y="24" width="92" height="52" rx="4"/>','#8e24aa'],['نجمة','Star',`<polygon points="${star(50,54,46,19)}"/>`,'#fdd835'],['قلب','Heart','<path d="M50 90C20 66 5 50 5 32 5 17 17 7 30 7c10 0 17 6 20 14 3-8 10-14 20-14 13 0 25 10 25 25 0 18-15 34-45 58z"/>','#e53935'],['معيّن','Diamond','<polygon points="50,4 92,50 50,96 8,50"/>','#1fb5a6'],['بيضاوي','Oval','<ellipse cx="50" cy="50" rx="46" ry="30"/>','#f06292']];
+const SH=[['مربّع','Square','<rect x="10" y="10" width="80" height="80" rx="4"/>','#1e88e5'],['مستطيل','Rectangle','<rect x="4" y="24" width="92" height="52" rx="4"/>','#8e24aa'],['مثلّث','Triangle','<polygon points="50,8 94,90 6,90"/>','#43a047'],['دائرة','Circle','<circle cx="50" cy="50" r="42"/>','#ff6b35'],['هلال','Crescent','<path d="M64 8A44 44 0 1 0 64 92A48 48 0 0 1 64 8Z"/>','#ffb300'],['نجمة','Star',`<polygon points="${star(50,54,46,19)}"/>`,'#fdd835'],['معيّن','Diamond','<polygon points="50,4 92,50 50,96 8,50"/>','#1fb5a6'],['قلب','Heart','<path d="M50 90C20 66 5 50 5 32 5 17 17 7 30 7c10 0 17 6 20 14 3-8 10-14 20-14 13 0 25 10 25 25 0 18-15 34-45 58z"/>','#e53935'],['بيضاوي','Oval','<ellipse cx="50" cy="50" rx="46" ry="30"/>','#f06292']];
 const shapeSvg=(s,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" fill="${s[3]}">${s[2]}</svg>`;
 const pic=(c,sz)=>`<img src="img/${c}.svg" width="${sz}" height="${sz}" alt="" draggable="false">`;
 const KIDS=['#ff6b35','#1fb5a6','#7e57c2','#e53935','#1e88e5','#43a047','#f06292','#fb8c00'];
@@ -427,9 +427,9 @@ cards($('#colG'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:26px">${c[0
 cards($('#colE'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:24px">${c[1]}</b>`,go:()=>board('colors',colDot(c),c[1],()=>play('en-c'+(i+1),c[1],'en'))})));
 function playBoth(i,c){play('ar-c'+(i+1),c[0]);const p=player;const next=()=>{if(player===p)play('en-c'+(i+1),c[1],'en')};if(p&&REC.has('ar-c'+(i+1)))p.onended=()=>setTimeout(next,250);else setTimeout(()=>say(c[1],'en'),1400)}
 cards($('#colB'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:24px">${c[0]}</b><small style="color:inherit;opacity:.9;font-size:18px;font-weight:800" dir="ltr">${c[1]}</small>`,go:()=>board('colors',colDot(c),`${c[0]} · ${c[1]}`,()=>playBoth(i,c))})));
-cards($('#shG'),SH.map((s,i)=>({h:`${shapeSvg(s,60)}<small>${s[0]} · ${s[1]}</small>`,go:()=>board('shapes',shapeSvg(s,150),`${s[0]} · ${s[1]}`,()=>{play('ar-s'+(i+1),s[0]);setTimeout(()=>say(s[1],'en'),1400)})})));
+cards($('#shG'),SH.map((s,i)=>({h:`${shapeSvg(s,60)}<small>${s[0]}</small>`,go:()=>board('shapes',shapeSvg(s,150),s[0],()=>play('ar-s'+(i+1),s[0]))})));
 board('ar',`<span style="color:#ff6b35">ا</span>${pic('1f407',140)}`,'ألف · أرنب',()=>{});board('en',`<span style="color:#ff6b35">Aa</span>${pic('1f34e',140)}`,'A is for Apple',()=>{});
-board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:#e53935;display:inline-block"></span>`,'أحمر · Red',()=>{});board('shapes',shapeSvg(SH[0],150),'دائرة · Circle',()=>{});
+board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:#e53935;display:inline-block"></span>`,'أحمر · Red',()=>{});board('shapes',shapeSvg(SH[0],150),SH[0][0],()=>{});
 $$('[data-again]').forEach(b=>{});
 
 /* ---------- game ---------- */
