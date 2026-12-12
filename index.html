@@ -527,6 +527,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <p class="rpn">يُحفظ التقرير على هذا الجهاز فقط. <button class="lnk" id="rpClr">مسح السجل</button></p></div>
 <h3 class="sub">🎙️ صوت الأم</h3>
 <div class="mom"><p>سجّلي عبارات التشجيع بصوتك، فيسمعها طفلك كلما أجاب صحيحاً بدل الصوت المعتاد. التسجيلات تبقى على هذا الجهاز فقط.</p>
+<label class="momN">اسم طفلك:<input id="momKid" placeholder="مثلاً: يوسف" maxlength="20"></label>
 <div class="momL" id="momL"></div>
 <label class="momT"><input type="checkbox" id="momOn"> استخدمي صوتي في عبارات التشجيع</label><div class="momE" id="momE" hidden></div></div>
 <h3 class="sub">⏰ مؤقّت وقت الشاشة</h3>
@@ -979,7 +980,8 @@ img[src^="img/"][src$=".svg"]{filter:drop-shadow(0 6px 5px rgb(40 25 90/.30))}
 .rpb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute);font-weight:700}.rpb i{display:block;width:100%;max-width:38px;border-radius:10px 10px 4px 4px;background:linear-gradient(#B9A6FF,var(--pri));min-height:4px}.rpb em{font-style:normal;color:var(--pri)}
 .rpt{display:flex;flex-direction:column;gap:8px}.rpt div{display:flex;align-items:center;gap:10px;font-weight:700}.rpt span{flex:none;width:118px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rpt small{white-space:nowrap}.rpt i{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--pri),#C04CFF)}.rpt small{color:var(--mute)}
 .rpn{margin:14px 0 0;font-size:13px;color:var(--mute)}.lnk{border:0;background:none;color:var(--pri);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
-.mom p{margin:0 0 12px;color:var(--mute);line-height:1.7}.momL{display:flex;flex-direction:column;gap:8px}
+.mom p{margin:0 0 12px;color:var(--mute);line-height:1.7}.momN{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:12px}.momN input{font:inherit;flex:1;max-width:220px;padding:8px 12px;border-radius:14px;border:2px solid #ddd6ff}
+.momL{display:flex;flex-direction:column;gap:8px}
 .momR{display:flex;align-items:center;gap:8px;background:#F4F0FF;border-radius:18px;padding:8px 10px}.momR span{flex:1;font-weight:700}.momR button{border:0;border-radius:99px;min-width:42px;height:42px;font:inherit;font-weight:700;cursor:pointer;background:var(--card);box-shadow:var(--sh2)}
 .momR .rec{background:var(--pri);color:#fff;padding:0 14px}.momR .rec.on{background:#E5484D;animation:momP 1s infinite}@keyframes momP{50%{opacity:.6}}.momR .ok{color:#1F9D6B}
 .momT{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700}.momT input{width:22px;height:22px;accent-color:var(--pri)}.momE{margin-top:10px;color:#E5484D;font-weight:700}
@@ -2014,7 +2016,7 @@ function draw(){const o=LOG.get(),days=[...Array(7)].map((_,i)=>{const t=new Dat
 $('#rpClr').onclick=()=>{if(!confirm('هل تريد مسح سجل التقدّم؟'))return;try{localStorage.removeItem('st-log')}catch(e){}draw()};
 addEventListener('hashchange',()=>{if(location.hash==='#parents')draw()});draw();window.repDraw=draw})();
 /* ---------- mother's voice ---------- */
-(()=>{const PH=['أحسنتَ يا حبيبي!','ما شاء الله عليك!','أنا فخورة بك!','بارك الله فيك!','رائع يا بطل!','أحبك يا صغيري!'];
+(()=>{const PH0=['أحسنتَ يا {n}!','ما شاء الله عليك!','أنا فخورة بك!','بارك الله فيك!','رائع يا بطل!','أحبك يا صغيري!'];let PH=[];const kidN=()=>{try{return(localStorage.getItem('st-kid')||'').trim()}catch(e){return''}};const mkPH=()=>{const n=kidN();PH=PH0.map(t=>t.replace('{n}',n||'(اسمه)'))};mkPH();
 let db=null,urls={},rec=null,recI=-1,chunks=[],stopT;
 const open=()=>new Promise((res,rej)=>{if(db)return res(db);const r=indexedDB.open('st-mom',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error)});
 const tx=(m,f)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('v',m),st=t.objectStore('v'),q=f(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
@@ -2029,6 +2031,7 @@ $('#momL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.r!=null){if(rec&&rec.state==='recording'){rec.stop();return}start(+b.dataset.r)}
   else if(b.dataset.p!=null)play('mom-'+b.dataset.p,'');
   else if(b.dataset.d!=null){try{await tx('readwrite',st=>st.delete(+b.dataset.d))}catch(e){}const k='mom-'+b.dataset.d;delete AUD[k];REC.delete(k);load()}};
+$('#momKid').value=kidN();$('#momKid').oninput=e=>{try{localStorage.setItem('st-kid',e.target.value.trim())}catch(x){}mkPH();apply();ui()};
 $('#momOn').onchange=e=>{try{localStorage.setItem('st-mom',e.target.checked?'1':'0')}catch(x){}apply();if(e.target.checked&&!PR.mom.length)toast('سجّلي عبارة واحدة على الأقل')};
 ui();if(window.indexedDB)load()})();
 /* ---------- parenting tips ---------- */
