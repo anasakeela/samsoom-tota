@@ -109,14 +109,15 @@ async function start(){
 
 function loadSite(){return new Promise((res,rej)=>{const fr=$('#site');fr.onload=()=>{let n=0;const t=setInterval(()=>{const w=fr.contentWindow;if(w&&w.__DATA){clearInterval(t);res({...w.__DATA,cfg:Object.assign({added:{}},w.SITE_CFG||{})})}else if(++n>150){clearInterval(t);rej(new Error('تعذّر تحميل بيانات الموقع'))}},100)};fr.src='index.html?admin='+Date.now()})}
 
-const ADDABLE={col:'لون',sh:'شكل',opp:'زوج أضداد',dua:'دعاء',vid:'فيديو'};
+const ADDABLE={col:'لون',sh:'شكل',opp:'زوج أضداد',dua:'دعاء',vid:'فيديو',clr:'صفحة تلوين'};
 const FORMS={
  col:[['ar','الاسم بالعربي','text'],['en','الاسم بالإنجليزي','text'],['color','اللون','color'],['audAr','صوت الاسم العربي','audio'],['audEn','صوت الاسم الإنجليزي','audio']],
  sh:[['name','اسم الشكل','text'],['img','صورة الشكل','image'],['aud','صوت الاسم','audio']],
  opp:[['a','الكلمة الأولى','text'],['b','ضدّها','text'],['imgA','صورة الأولى','image'],['imgB','صورة الضد','image'],['audA','صوت الأولى','audio'],['audB','صوت الضد','audio']],
  dua:[['title','اسم الدعاء (مثلاً: قبل النوم)','text'],['text','نص الدعاء','textarea'],['aud','صوت الدعاء','audio']],
- vid:[['t','اسم الفيديو','text'],['u','رابط يوتيوب','url']]};
-const label=(k,it)=>k==='col'?`${it.ar} / ${it.en}`:k==='sh'?it.name:k==='opp'?`${it.a} ↔ ${it.b}`:k==='dua'?it.title:k==='vid'?it.t:'';
+ vid:[['t','اسم الفيديو','text'],['u','رابط يوتيوب','url']],
+ clr:[['name','اسم الصفحة (مثلاً: البطل الطائر)','text'],['img','صورة التلوين (أبيض وأسود)','image']]};
+const label=(k,it)=>k==='col'?`${it.ar} / ${it.en}`:k==='sh'?it.name:k==='opp'?`${it.a} ↔ ${it.b}`:k==='dua'?it.title:k==='vid'?it.t:k==='clr'?it.name:'';
 
 function render(){
   $('#secs').innerHTML=DATA.tabs.filter(([h])=>h!=='home').map(([h,t])=>`<label class="sec"><input type="checkbox" data-h="${h}" ${CFG.hidden.includes(h)?'':'checked'}>${esc(t)}</label>`).join('');
@@ -133,6 +134,7 @@ const readB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>r
 async function upload(file){const ext=(file.name.match(/\.[a-z0-9]+$/i)||[''])[0].toLowerCase();const path=`media/${Date.now()}-${Math.random().toString(36).slice(2,7)}${ext}`;
   await gh(path,{method:'PUT',body:JSON.stringify({message:'Admin: upload '+file.name,content:await readB64(file)})});return path}
 document.addEventListener('submit',async e=>{const f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();const k=f.dataset.f,btn=f.querySelector('button');
+  if(k==='clr'&&!f.img.files[0]){alert('اختر صورة التلوين أولاً');return}
   if(k==='vid'&&!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(f.u.value.trim())){alert('الرابط يجب أن يكون من يوتيوب');return}
   btn.disabled=true;btn.textContent='جارٍ الرفع…';const it={};
   try{for(const[n,,t]of FORMS[k]){const el=f.elements[n];if(t==='image'||t==='audio'){if(el.files[0])it[n]=await upload(el.files[0])}else it[n]=el.value.trim()}
