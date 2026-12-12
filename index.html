@@ -519,6 +519,10 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 </style>
 <section id="parents" class="band" hidden><div class="wrap">
 <div class="sechead"><div><h2>ركن المعلّمة وولي الأمر</h2><p class="lead">نزّل صفحات التلوين واطبعها لطفلك، أو حوّل أي صورة إلى رسمة خطوط جاهزة للتلوين.</p></div><img src="img/st5-pair.webp" alt="" style="height:190px"></div>
+<h3 class="sub">⏰ مؤقّت وقت الشاشة</h3>
+<div class="tmc"><p>حدّد كم دقيقة يستخدم طفلك الموقع في اليوم. عند انتهاء الوقت تظهر له رسالة لطيفة بالراحة، ولا تُفتح إلا بسؤال لولي الأمر.</p>
+<div class="tmo" id="tmOpts"><button class="btn" data-m="0">بدون مؤقّت</button><button class="btn" data-m="15">١٥ دقيقة</button><button class="btn" data-m="20">٢٠ دقيقة</button><button class="btn" data-m="30">٣٠ دقيقة</button><button class="btn" data-m="45">٤٥ دقيقة</button><button class="btn" data-m="60">ساعة</button></div>
+<div class="tmst" id="tmState"></div></div>
 <h3 class="sub">🎓 شهادة تخرّج الروضة</h3>
 <div class="certf">
 <div class="cform">
@@ -951,6 +955,25 @@ img[src^="img/"][src$=".svg"]{filter:drop-shadow(0 6px 5px rgb(40 25 90/.30))}
 .cele .cf{top:46%;border-radius:4px}
 .cheer{background:var(--card);border:0;border-radius:999px;box-shadow:0 14px 34px rgb(91 60 242/.28);font-family:Rubik,sans-serif;font-weight:800;color:var(--pri);padding:8px 24px 8px 8px}
 .cheer img{width:64px;height:64px;margin-top:0;border-radius:50%;background:linear-gradient(160deg,#B9A6FF,var(--pri));object-fit:cover;object-position:top}
+</style>
+<div class="tmlock" id="tmLock" hidden><div class="tmbox"><img src="img/st5-pair-stand.webp" alt="">
+<h2>انتهى وقت الشاشة لليوم 🌙</h2><p>أحسنت يا بطل! تعلّمت اليوم أشياء جميلة.<br>حان وقت الراحة واللعب مع العائلة.</p>
+<button class="btn" id="tmPar">🔒 لولي الأمر</button>
+<div class="tmq" id="tmQ" hidden><label><span id="tmQt"></span><input id="tmA" inputmode="numeric" autocomplete="off"></label>
+<div class="tmqb"><button class="btn main" data-x="10">+١٠ دقائق</button><button class="btn" data-x="off">إيقاف المؤقّت</button></div></div></div></div>
+<style id="tmcss">
+.tmc{background:var(--card);border-radius:26px;box-shadow:var(--sh2);padding:18px 20px;margin-bottom:22px}.tmc p{margin:0 0 12px;color:var(--mute);line-height:1.7}
+.tmo{display:flex;flex-wrap:wrap;gap:8px}.tmo .btn,.tmbox .btn:not(.main){background:#F1EDFF;color:var(--ink)}.tmo .btn[aria-pressed="true"]{background:var(--pri);color:#fff}
+.tmst{margin-top:12px;font-weight:700;color:var(--pri)}.tmst:empty{display:none}
+.tmlock{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#B9A6FF,#7C5CFF);overflow:auto}
+.tmlock[hidden]{display:none}
+.tmbox{background:var(--card);border-radius:36px;box-shadow:0 30px 80px rgb(40 25 90/.35);padding:24px 26px 28px;max-width:440px;width:100%;text-align:center}
+.tmbox img{height:190px;margin-top:-80px;filter:drop-shadow(0 10px 12px rgb(40 25 90/.3))}
+.tmbox h2{font-family:Rubik,sans-serif;font-weight:800;color:var(--pri);font-size:clamp(24px,6vw,32px);margin:8px 0}
+.tmbox p{color:var(--mute);font-size:18px;line-height:1.8;margin:0 0 18px}
+.tmq{margin-top:16px}.tmq label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:18px}
+.tmq input{font:inherit;font-size:24px;text-align:center;padding:10px;border-radius:16px;border:2px solid #ddd6ff;width:140px;margin:0 auto}
+.tmqb{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 </style>
 <div class="sheet" id="sheet" hidden><div class="sbox"><div class="shead"><b>كل الأقسام</b><button id="sClose" aria-label="إغلاق">✕</button></div><div class="sgrid" id="sGrid"></div></div></div>
 <div class="cheer" id="cheer" aria-live="polite"><img src="img/st5-samsoom-h.webp" alt=""><span>أحسنت!</span></div>
@@ -1946,6 +1969,25 @@ Object.assign(I18N,{"أهلاً يا بطل!":"Hi, champ!","جاهز لنتعل�
  "العب واجمع النجوم":"Play and collect stars","ارسم بإصبعك":"Draw with your finger","وتحدّي الموهوبين":"and the talent challenge","قصص مصوّرة ومسموعة":"Illustrated audio stories","اختر قصة واستمع إليها، وتتقلّب صفحاتها وحدها مع الصوت.":"Pick a story and listen; the pages turn by themselves.","استمع وردّد":"Listen and repeat","أدعية كل يوم":"Everyday duas","شاهد وتعلّم":"Watch and learn","شهادات وأوراق طباعة":"Certificates and printables","راسلنا":"Message us",
  "→ الرئيسية":"→ Home","القصص":"Stories","القرآن":"Quran","كل الأقسام":"All sections","الرئيسية":"Home","الألعاب":"Games"});
 /* ---------- routing ---------- */
+/* ---------- screen-time timer ---------- */
+(()=>{const ld=()=>{try{return JSON.parse(localStorage.getItem('st-use')||'{}')}catch(e){return{}}},td=()=>new Date().toLocaleDateString('en-CA');
+let lim=+(localStorage.getItem('st-lim')||0),warned=false,qa=0;const L=$('#tmLock');
+function use(){const u=ld();return u.d===td()?u.s||0:0}
+function save(sec){try{localStorage.setItem('st-use',JSON.stringify({d:td(),s:sec}))}catch(e){}}
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function show(){const st=$('#tmState');$('#tmOpts').querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===lim)));
+  if(!lim){st.textContent='';return}const left=Math.max(0,Math.ceil((lim*60-use())/60));st.textContent=`استخدم طفلك اليوم ${ar(Math.floor(use()/60))} دقيقة، وباقي ${ar(left)} دقيقة.`}
+function lock(){if(!L.hidden)return;try{if(player)player.pause();document.querySelectorAll('audio,video').forEach(a=>a.pause());if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
+  $('#tmQ').hidden=true;L.hidden=false;document.body.style.overflow='hidden'}
+function unlock(){L.hidden=true;document.body.style.overflow=''}
+$('#tmOpts').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;lim=+b.dataset.m;try{localStorage.setItem('st-lim',lim)}catch(e){}warned=false;show();toast(lim?'تم ضبط المؤقّت':'تم إيقاف المؤقّت')};
+$('#tmPar').onclick=()=>{const a=3+Math.floor(Math.random()*7),b=4+Math.floor(Math.random()*6);qa=a*b;$('#tmQt').textContent=`كم حاصل ${ar(a)} × ${ar(b)} ؟`;$('#tmA').value='';$('#tmQ').hidden=false;$('#tmA').focus()};
+$('#tmQ').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const v=+$('#tmA').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  if(v!==qa){toast('الإجابة غير صحيحة');return}
+  if(b.dataset.x==='off'){lim=0;try{localStorage.setItem('st-lim',0)}catch(e){}}else{save(Math.max(0,use()-600))}warned=false;unlock();show()};
+setInterval(()=>{if(!lim||document.visibilityState!=='visible')return;if(!L.hidden)return;const s=use()+5;save(s);const left=lim*60-s;
+  if(left<=120&&left>0&&!warned){warned=true;toast('باقي دقيقتان على انتهاء وقت الشاشة')}if(left<=0)lock();if(location.hash==='#parents')show()},5000);
+addEventListener('hashchange',()=>{if(location.hash==='#parents')show()});show();if(lim&&use()>=lim*60)lock()})();
 const PAGES=['home','nums','animals','opp','days','ar','en','colors','shapes','play','draw','paint','stories','quran','duas','videos','parents','contact'];
 CFG.hidden.forEach(h=>{const k=PAGES.indexOf(h);if(k>0)PAGES.splice(k,1);$$(`a[href="#${h}"]`).forEach(a=>a.style.display='none')});
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
