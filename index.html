@@ -300,6 +300,8 @@ section[hidden]{display:none}
 .thumbs button{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px;color:#333}
 .thumbs button[aria-pressed=true]{border-color:var(--acc)}
 .thumbs svg{width:100%;height:auto;display:block}
+.pex{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:3px dashed #f4b400;border-radius:20px;padding:10px;margin-bottom:14px}.pex b{font-size:20px}.pex img{max-width:100%;max-height:300px;border-radius:12px;background:#fff}
+.thumbs button.star{position:relative}.thumbs button.star::after{content:'⭐';position:absolute;top:-8px;left:-8px;font-size:22px}
 .cbook{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start}
 .cbook .paper svg,.cbook .paper canvas{width:100%;height:auto;display:block}
 .cbook .paper canvas{cursor:pointer;touch-action:manipulation}
@@ -310,8 +312,10 @@ section[hidden]{display:none}
 @media(max-width:700px){.cbook{grid-template-columns:1fr}}
 </style>
 <section id="paint" class="band" hidden><div class="wrap">
-<h2>لوّن الصورة</h2><p class="lead">اختر صورة، ثم اختر لوناً واضغط داخل أي جزء لتلوينه.</p>
+<h2>لوّن الصورة</h2><p class="lead" id="pLead">اختر صورة، ثم اختر لوناً واضغط داخل أي جزء لتلوينه.</p>
+<div class="gtabs" id="pMode" hidden><button class="gt" data-pm="all" aria-pressed="true">🖍️ صفحات التلوين</button><button class="gt" data-pm="ex" aria-pressed="false">⭐ تحدّي الموهوبين</button></div>
 <div class="thumbs" id="thumbs"></div>
+<div class="pex" id="pEx" hidden><b>🎨 لوّن صورتك مثل هذه الصورة تماماً</b><img id="pExImg" alt="الصورة الملوّنة"></div>
 <div class="cbook"><div class="paper" id="pBox"></div>
 <div class="side"><div class="pal" id="pPal"></div><button class="btn" id="pUndo">تراجع</button><button class="btn" id="pClear">امسح الألوان</button><button class="btn main" id="pSave">حفظ الصورة الملوّنة</button></div></div>
 </div></section>
@@ -938,14 +942,21 @@ const tplSvg=(i,w='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300
 let cur=0,fill='#e53935',pu=[];
 /* pages added from the admin panel: tap to fill on a canvas */
 const PIMG=ADD('clr').filter(c=>c&&c.img);let curI=-1,pcv=null;
-$('#thumbs').innerHTML=TPL.map((t,i)=>`<button data-t="${i}" aria-pressed="${i===0}" aria-label="${t[0]}">${tplSvg(i)}</button>`).join('')+PIMG.map((c,k)=>`<button data-m="${k}" aria-pressed="false" aria-label="${esc(c.name||'صفحة تلوين')}"><img src="${esc(c.img)}" alt="" loading="lazy"></button>`).join('');
-$('#thumbs').onclick=e=>{const b=e.target.closest('[data-t],[data-m]');if(!b)return;if(b.dataset.m!=null)curI=+b.dataset.m;else{curI=-1;cur=+b.dataset.t}$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadTpl()};
+let PM='all';const PEX=PIMG.some(c=>c.ex);$('#pMode').hidden=!PEX;
+function pThumbs(){const ex=PM==='ex';const tb=ex?'':TPL.map((t,i)=>`<button data-t="${i}" aria-label="${t[0]}">${tplSvg(i)}</button>`).join('');
+  $('#thumbs').innerHTML=tb+PIMG.map((c,k)=>ex&&!c.ex?'':`<button data-m="${k}" class="${ex?'star':''}" aria-label="${esc(c.name||'صفحة تلوين')}"><img src="${esc(ex?c.ex:c.img)}" alt="" loading="lazy"></button>`).join('');
+  $('#pLead').textContent=ex?'للأطفال الأكبر وأصحاب موهبة التلوين: انظر إلى الصورة الملوّنة، ثم لوّن صورتك بنفس الألوان.':'اختر صورة، ثم اختر لوناً واضغط داخل أي جزء لتلوينه.';
+  const first=$('#thumbs button');if(first)first.click()}
+$('#pMode').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b||b.dataset.pm===PM)return;PM=b.dataset.pm;$$('#pMode .gt').forEach(x=>x.setAttribute('aria-pressed',x===b));sfx('click',.4);pThumbs()};
+$('#thumbs').onclick=e=>{const b=e.target.closest('[data-t],[data-m]');if(!b)return;if(b.dataset.m!=null)curI=+b.dataset.m;else{curI=-1;cur=+b.dataset.t}$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const ex=PM==='ex'&&curI>=0&&PIMG[curI].ex;$('#pEx').hidden=!ex;if(ex)$('#pExImg').src=PIMG[curI].ex;loadTpl()};
 function loadTpl(){pu=[];if(curI<0){pcv=null;$('#pBox').innerHTML=tplSvg(cur);return}
   const box=$('#pBox'),im=new Image(),want=curI;box.innerHTML='<p class="lead" style="text-align:center;padding:40px 0">⏳</p>';
   im.onload=()=>{if(want!==curI)return;const k=Math.min(1,1100/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
     const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data;
     for(let i=0;i<p.length;i+=4){const v=(.3*p[i]+.59*p[i+1]+.11*p[i+2])<170?0:255;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255}x.putImageData(d,0,0);pcv=c;box.innerHTML='';box.appendChild(c)};
   im.onerror=()=>{box.innerHTML='<p class="lead" style="text-align:center;padding:40px 0">تعذّر تحميل الصورة</p>'};im.src=PIMG[curI].img}
+pThumbs();
 function pFill(c,X,Y,hex){const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height,d=x.getImageData(0,0,W,H),u=new Uint32Array(d.data.buffer);
   const n=parseInt(hex.slice(1),16),col=(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0,i0=Y*W+X,t=u[i0];if(t===col||t===0xff000000)return false;
   const before=x.getImageData(0,0,W,H),st=[i0];while(st.length){let i=st.pop();if(u[i]!==t)continue;let a=i%W,y=(i-a)/W,l=a,r=a;
@@ -961,8 +972,12 @@ $('#pClear').onclick=loadTpl;
 $('#pSave').onclick=async()=>{if(pcv){celebrate(praise());savePng(pcv,`تلوين ${PIMG[curI].name||'صفحتي'}.png`);return}const s=$('#pBox svg').outerHTML;celebrate(praise());savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
 
 /* ---------- parents ---------- */
-const CLR=ADD('clr').filter(c=>c&&c.img),PGL=[...TPL.map((t,i)=>({n:t[0],i})).filter(o=>!RM('clr',o.i)),...CLR.map(c=>({n:c.name||'صفحة تلوين',src:c.img}))];
-const pgImg=o=>o.src?new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,2000/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c)};im.onerror=rej;im.src=o.src}):svgToCanvas(tplSvg(o.i));
+const CLR=ADD('clr').filter(c=>c&&c.img),PGL=[...TPL.map((t,i)=>({n:t[0],i})).filter(o=>!RM('clr',o.i)),...CLR.map(c=>({n:c.name||'صفحة تلوين',src:c.img,ex:c.ex}))];
+const imgLoad=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
+const pgImg0=o=>o.src?new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,2000/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c)};im.onerror=rej;im.src=o.src}):svgToCanvas(tplSvg(o.i));
+const pgImg=async o=>{const c=await pgImg0(o);if(!o.ex)return c;let e;try{e=await imgLoad(o.ex)}catch(_){return c}
+  const W=c.width,ew=Math.round(W*.42),eh=Math.round(e.height*ew/e.width),gap=40,out=document.createElement('canvas');out.width=W;out.height=eh+gap+c.height;const x=out.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);x.drawImage(e,(W-ew)/2,0,ew,eh);x.drawImage(c,0,eh+gap);return out};
 $('#pg').innerHTML=PGL.map((o,k)=>`<div class="pc">${o.src?`<img src="${esc(o.src)}" alt="" loading="lazy">`:tplSvg(o.i)}<span>${esc(o.n)}</span><button class="btn main" data-d="${k}">تنزيل للطباعة</button>${o.src?`<button class="btn" data-o="${k}">لوّنها في «ارسم»</button>`:''}</div>`).join('');
 $('#pg').onclick=async e=>{const b=e.target.closest('[data-d],[data-o]');if(!b)return;const o=PGL[+(b.dataset.d??b.dataset.o)];let c;try{c=await pgImg(o)}catch(_){toast('تعذّر تحميل الصورة');return}if(b.dataset.o!=null){bgImage(c);location.hash='#draw'}else savePng(c,`صفحة تلوين ${o.n}.png`)};
 $('#pgAll').onclick=e=>makePdf(e.currentTarget,PGL.length,async i=>{const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);
