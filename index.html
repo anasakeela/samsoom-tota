@@ -691,7 +691,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);sfx('sparkle',.45);setTimeout(()=>c.remove(),3800)}
 /* praise phrases in the child voice: g = games, c = colouring/drawing, q = Quran/duas/stories (falls back to g) */
-const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['pr-g3','عمل ممتاز!'],['pr-g4','أنا فخور بك!'],['pr-g5','بارك الله فيك!']],next:[['pr-g6','هيّا للتالي!']],c:[],q:[]};
+const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['pr-g3','عمل ممتاز!'],['pr-g4','أنا فخور بك!'],['pr-g5','بارك الله فيك!']],next:[['pr-g6','هيّا للتالي!']],c:[['pr-c1','تلوينك جميل!'],['pr-c2','ما أجمل رسمتك!'],['pr-c3','ألوانك رائعة!'],['pr-c4','لوحة جميلة!'],['pr-c5','ما شاء الله!']],cx:[['pr-c6','مثل الصورة تماماً!']],q:[]};
 Object.values(PR).flat().forEach(x=>REC.add(x[0]));let prLast=null;
 function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);return x[1]}
 let player=null;const AV='21';
@@ -1042,7 +1042,7 @@ $('#pExImg').onclick=e=>{if(!picking){$('#pPick').click();return}const im=e.targ
 $('#pBox').onclick=e=>{if(picking){if(pcv&&e.target===pcv){pickAt(pcv,e,pcv.width,pcv.height)}else{const r=e.target.closest('.r');if(r){const v=r.getAttribute('fill');if(/^#/.test(v)){setFill(v);pickOff();toast('أخذت اللون ✔️')}}}return}if(pcv&&e.target===pcv){const b=pcv.getBoundingClientRect(),X=Math.floor((e.clientX-b.left)*pcv.width/b.width),Y=Math.floor((e.clientY-b.top)*pcv.height/b.height);if(X>=0&&Y>=0&&X<pcv.width&&Y<pcv.height&&pFill(pcv,X,Y,fill))sfx('pop',.3);return}const r=e.target.closest('.r');if(!r)return;pu.push([r,r.getAttribute('fill')]);r.setAttribute('fill',fill)};
 $('#pUndo').onclick=()=>{const u=pu.pop();if(!u)return;if(u instanceof ImageData){if(pcv)pcv.getContext('2d').putImageData(u,0,0)}else u[0].setAttribute('fill',u[1])};
 $('#pClear').onclick=loadTpl;
-$('#pSave').onclick=async()=>{if(pcv){celebrate(praise('c'));savePng(pcv,`تلوين ${PIMG[curI].name||'صفحتي'}.png`);return}const s=$('#pBox svg').outerHTML;celebrate(praise('c'));savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
+$('#pSave').onclick=async()=>{if(pcv){celebrate(praise(PM==='ex'&&PIMG[curI]&&PIMG[curI].ex?'cx':'c'));savePng(pcv,`تلوين ${PIMG[curI].name||'صفحتي'}.png`);return}const s=$('#pBox svg').outerHTML;celebrate(praise('c'));savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
 
 /* ---------- parents ---------- */
 const CLR=ADD('clr').filter(c=>c&&c.img),PGL=[...TPL.map((t,i)=>({n:t[0],i})).filter(o=>!RM('clr',o.i)),...CLR.map(c=>({n:c.name||'صفحة تلوين',src:c.img,ex:c.ex}))];
