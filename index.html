@@ -256,7 +256,7 @@ section[hidden]{display:none}
 </style>
 <section id="play" class="band" hidden><div class="wrap">
 <h2>الألعاب</h2><p class="lead">اختر لعبة، والعب وتعلّم!</p>
-<div class="gtabs" id="gtabs"><button class="gt" data-g="listen" aria-pressed="true"><img src="img/1f3af.svg" alt="">اسمع واختر</button><button class="gt" data-g="match" aria-pressed="false"><img src="img/1f524.svg" alt="">وصّل الحرف بالصورة</button><button class="gt" data-g="shadow" aria-pressed="false"><img src="img/1f43b.svg" alt="">وصّل بالظل</button><button class="gt" data-g="house" aria-pressed="false"><img src="img/1f3e0.svg" alt="">أدخل الحرف بيته</button><button class="gt" data-g="pat" aria-pressed="false"><img src="img/2b50.svg" alt="">أكمل النمط</button><button class="gt" data-g="cnt" aria-pressed="false"><img src="img/1f34e.svg" alt="">عُدّ واختر</button><button class="gt" data-g="big" aria-pressed="false"><img src="img/1f418.svg" alt="">الكبير والصغير</button><button class="gt" data-g="mem" aria-pressed="false"><img src="img/1f0cf.svg" alt="">لعبة الذاكرة</button><button class="gt" data-g="trace" aria-pressed="false"><img src="img/1f697.svg" alt="">تتبّع الطريق</button><button class="gt" data-g="maze" aria-pressed="false"><img src="img/1f955.svg" alt="">المتاهة</button><button class="gt" data-g="face" aria-pressed="false"><img src="img/1f642.svg" alt="">ارسم الوجه</button><button class="gt" data-g="shp" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 100 100" fill="#43a047" aria-hidden="true"><polygon points="50,8 94,90 6,90"/></svg>ضع الشكل مكانه</button></div>
+<div class="gtabs" id="gtabs"><button class="gt" data-g="listen" aria-pressed="true"><img src="img/1f3af.svg" alt="">اسمع واختر</button><button class="gt" data-g="match" aria-pressed="false"><img src="img/1f524.svg" alt="">وصّل الحرف بالصورة</button><button class="gt" data-g="shadow" aria-pressed="false"><img src="img/1f43b.svg" alt="">وصّل بالظل</button><button class="gt" data-g="house" aria-pressed="false"><img src="img/1f3e0.svg" alt="">أدخل الحرف بيته</button><button class="gt" data-g="pat" aria-pressed="false"><img src="img/2b50.svg" alt="">أكمل النمط</button><button class="gt" data-g="cnt" aria-pressed="false"><img src="img/1f34e.svg" alt="">عُدّ واختر</button><button class="gt" data-g="big" aria-pressed="false"><img src="img/1f418.svg" alt="">الكبير والصغير</button><button class="gt" data-g="mem" aria-pressed="false"><img src="img/1f0cf.svg" alt="">لعبة الذاكرة</button><button class="gt" data-g="trace" aria-pressed="false"><img src="img/1f697.svg" alt="">تتبّع الطريق</button><button class="gt" data-g="maze" aria-pressed="false"><img src="img/1f955.svg" alt="">المتاهة</button><button class="gt" data-g="face" aria-pressed="false"><img src="img/1f642.svg" alt="">ركّب الوجه</button><button class="gt" data-g="shp" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 100 100" fill="#43a047" aria-hidden="true"><polygon points="50,8 94,90 6,90"/></svg>ضع الشكل مكانه</button></div>
 <div id="gListen">
 <p class="lead">اسمع الكلمة، ثم اضغط على الصورة الصحيحة.</p>
 <div class="modes" id="modes"></div>
@@ -268,11 +268,11 @@ section[hidden]{display:none}
 <div id="gShadow" hidden><p class="lead">وصّل كل صورة ملوّنة بظلّها.</p><div class="mwrap" id="sBoard"></div><div class="gbar"><button class="btn main" id="sNew">جولة جديدة</button></div></div>
 <div id="gHouse" hidden><p class="lead">اسحب الحرف وأدخله في البيت الذي تبدأ صورته بهذا الحرف.</p><div class="houses" id="hHouses"></div><div class="hdock"><div class="hl" id="hLetter"></div></div><div class="gbar"><button class="btn" id="hNew">حرف آخر</button><span class="stars" id="hStars">النجوم: 0</span></div></div>
 <div id="gPat" hidden><p class="lead">انظر إلى الصور بالترتيب، ثم اختر الصورة التي تأتي مكان علامة السؤال.</p><div class="seq" id="pSeq"></div><div class="gq" id="pOpt"></div><div class="gbar"><button class="btn" id="pNew">نمط آخر</button><span class="stars" id="pStars">النجوم: 0</span></div></div>
-<div id="gCnt" hidden><p class="lead">عُدّ الصور، ثم اضغط على العدد الصحيح.</p><div class="cntbox" id="cBox"></div><div class="gq" id="cOpt"></div><div class="gbar"><button class="btn" id="cNew">سؤال آخر</button><span class="stars" id="cStars">النجوم: 0</span></div></div>
+<div id="gCnt" hidden><p class="lead">عُدّ الصور، ثم اضغط على العدد الصحيح.</p><div class="rng"><b>🎯 الأعداد:</b><span>من</span><select id="cFrom"></select><span>إلى</span><select id="cTo"></select><button class="btn" id="cAll">الكل</button></div><div class="cntbox" id="cBox"></div><div class="gq" id="cOpt"></div><div class="gbar"><button class="btn" id="cNew">سؤال آخر</button><span class="stars" id="cStars">النجوم: 0</span></div></div>
 <div id="gBig" hidden><p class="lead" id="bAsk">اضغط على الصورة الكبيرة.</p><div class="gq bigq" id="bOpt"></div><div class="gbar"><button class="btn main" id="bAgain">اسمع مرة أخرى</button><button class="btn" id="bNew">سؤال آخر</button><span class="stars" id="bStars">النجوم: 0</span></div></div>
 <div id="gTrace" hidden><p class="lead">حرّك إصبعك على الخط المنقّط، وأوصل الصورة إلى مكانها.</p><canvas class="gcv" id="trG" width="640" height="420"></canvas><div class="gbar"><button class="btn" id="trNew">طريق آخر</button><span class="stars" id="trStars">النجوم: 0</span></div></div>
 <div id="gMaze" hidden><p class="lead">اسحب الأرنب بإصبعك في الممرات حتى يصل إلى الجزرة.</p><canvas class="gcv" id="mzG" width="600" height="660"></canvas><div class="gbar"><button class="btn" id="mzNew">متاهة أخرى</button><span class="stars" id="mzStars">النجوم: 0</span></div></div>
-<div id="gFace" hidden><p class="lead">ارسم العينين والأنف والفم بإصبعك، ثم اضغط «انتهيت».</p><div class="fcols" id="fCols"></div><canvas class="gcv" id="fcG" width="600" height="680"></canvas><div class="gbar"><button class="btn main" id="fDone">✅ انتهيت</button><button class="btn" id="fUndo">↩️ تراجع</button><button class="btn" id="fNew">وجه آخر</button></div></div>
+<div id="gFace" hidden><p class="lead">اسحب العينين والرموش والحواجب والأنف والفم، وضع كل قطعة في مكانها على الوجه.</p><canvas class="gcv" id="fcG" width="600" height="880"></canvas><div class="gbar"><button class="btn main" id="fNew">وجه آخر</button></div></div>
 <div id="gShp" hidden><p class="lead">اسحب كل شكل وضعه في المربّع المكتوب عليه اسمه.</p><div class="sboxes" id="shBox"></div><div class="stray" id="shTray"></div><div class="gbar"><button class="btn" id="shNew">جولة جديدة</button><span class="stars" id="shStars">النجوم: 0</span></div></div>
 <div id="gMem" hidden><p class="lead">اقلب بطاقتين، وابحث عن كل صورتين متشابهتين.</p><div class="mem" id="memB"></div><div class="gbar"><button class="btn main" id="memNew">لعبة جديدة</button><span class="stars" id="memInfo"></span></div></div>
 </div></section>
@@ -357,6 +357,8 @@ section[hidden]{display:none}
 .btn.stop{background:#e53935;border-color:#e53935;color:#fff}
 .qopts{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .qrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.qrow select{font:inherit;font-weight:700;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.aya.dim{opacity:.35}
 .qrep{display:flex;gap:6px}.qrep .btn{min-width:48px;padding-inline:10px}
 .qrep .btn[aria-pressed=true]{background:#2e7d32;border-color:#2e7d32;color:#fff}
 .qtalk{flex-wrap:nowrap;max-width:440px;cursor:pointer;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 14px;text-align:start}
@@ -377,6 +379,7 @@ section[hidden]{display:none}
 <div class="mushaf" dir="rtl"><h3 id="qName"></h3><div class="basm" id="qBasm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="ayat" id="qAyat"></div>
 <div class="qtools"><button class="btn main" id="qAll">▶ استمع للسورة كاملة</button><button class="btn" id="qPause" hidden>⏸ إيقاف مؤقت</button><button class="btn stop" id="qStop" hidden>⏹ توقّف</button></div>
 <div class="qopts" id="qOpts"><div class="qrow"><b>تكرار كل آية:</b><span class="qrep" id="qRep"><button class="btn" data-r="1" aria-pressed="true">١</button><button class="btn" data-r="2">٢</button><button class="btn" data-r="3">٣</button><button class="btn" data-r="5">٥</button><button class="btn" data-r="10">١٠</button></span></div>
+<div class="qrow"><b>الآيات:</b><span>من الآية</span><select id="qFrom"></select><span>إلى الآية</span><select id="qTo"></select></div>
 <label class="qrow qtalk"><input type="checkbox" id="qTalk"><span>🗣️ ردِّد ورائي<small>بعد كل آية تتوقف التلاوة بقدر الآية ليعيدها الطفل</small></span></label></div>
 <div class="qstat" id="qStat" hidden><span id="qStatT"></span><i><b id="qBar"></b></i></div>
 <p class="note" id="qNote"></p></div>
@@ -435,7 +438,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <div class="certf">
 <div class="cform">
 <label>اختر الحرف<select id="trL"></select></label>
-<div class="tools" style="margin:0"><button class="btn main" id="trPrint">🖨️ طباعة</button><button class="btn" id="trSave">⬇️ تنزيل صورة</button></div>
+<div class="tools" style="margin:0"><button class="btn main" id="trPrint">🖨️ طباعة</button><button class="btn" id="trSave">⬇️ تنزيل صورة</button><button class="btn" id="trAll">📚 كل الحروف (ملف PDF واحد)</button></div>
 <p class="lead" style="margin:0">ورقة A4: الحرف كبيراً مع صورته، ثم أسطر منقّطة لتتبّع الحرف في أول الكلمة ووسطها وآخرها.</p>
 </div>
 <canvas id="trCv" width="1240" height="1754" aria-label="معاينة ورقة التتبّع" style="width:100%;max-width:520px;height:auto;border-radius:12px;box-shadow:0 10px 30px #0002;background:#fff;justify-self:center"></canvas>
@@ -446,12 +449,13 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <div class="gtabs" id="wsT" style="flex-wrap:wrap;justify-content:flex-start">
 <button class="on" data-w="match">🍎 وصّل المتشابه</button><button data-w="count">🧺 عدّ واكتب</button><button data-w="big">🐘 الكبير والصغير</button><button data-w="shadow">🌑 وصّل بالظل</button><button data-w="maze">🐰 المتاهة</button><button data-w="pattern">⭐ أكمل النمط</button><button data-w="lines">🚗 تتبّع الخطوط</button><button data-w="shapes">✂️ قصّ والصق</button><button data-w="grid">🔳 شبكة الألغاز</button><button data-w="face">🙂 ارسم الوجه</button><button data-w="free">🖍️ الرسم الحرّ</button>
 </div>
-<div class="tools" style="margin:0"><button class="btn" id="wsNew">🔄 ورقة جديدة</button><button class="btn main" id="wsPrint">🖨️ طباعة</button><button class="btn" id="wsSave">⬇️ تنزيل صورة</button></div>
+<div class="tools" style="margin:0"><button class="btn" id="wsNew">🔄 ورقة جديدة</button><button class="btn main" id="wsPrint">🖨️ طباعة</button><button class="btn" id="wsSave">⬇️ تنزيل صورة</button><button class="btn" id="wsAll">📚 ملف التدريبات كاملاً (PDF)</button></div>
 <p class="lead" style="margin:0">ورقة A4 جاهزة للطباعة، وكل ضغطة على «ورقة جديدة» تغيّر الصور.</p>
 </div>
 <canvas id="wsCv" width="1240" height="1754" aria-label="معاينة ورقة النشاط" style="width:100%;max-width:520px;height:auto;border-radius:12px;box-shadow:0 10px 30px #0002;background:#fff;justify-self:center"></canvas>
 </div>
 <h3 class="sub">صفحات تلوين للطباعة</h3>
+<div class="tools"><button class="btn main" id="pgAll">📚 تنزيل كل صفحات التلوين (ملف PDF واحد)</button></div>
 <div class="pgrid" id="pg"></div>
 <h3 class="sub">حوّل صورة إلى صفحة تلوين</h3>
 <div class="tools"><label class="btn file main">اختر صورة من جهازك<input type="file" accept="image/*" id="cIn"></label><span class="lead" style="margin:0">مناسبة لصور الحيوانات والألعاب والرسوم البسيطة.</span></div>
@@ -496,7 +500,7 @@ footer a{color:inherit}
 </div>
 <p style="font-size:13px;opacity:.55;margin-top:18px">بعض الرسوم من مكتبة Twemoji (CC-BY 4.0).</p></div></section>
 
-<footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a></footer>
+<footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><small style="display:block;margin-top:6px;font-size:12px;opacity:.8">استخدام الأصوات من قناة [تعلم - Learn]</small></footer>
 <div class="toast" id="toast"></div>
 <style>.cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
 <style>
@@ -755,7 +759,11 @@ function newPat(){const pool=shuf(Math.random()<.5?GF:ANI.map(a=>a[2])),U=shuf([
   $('#pOpt').innerHTML=shuf([ans,...shuf([...it,pool[3]].filter(c=>c!==ans)).slice(0,2)]).map(c=>`<button data-c="${c}">${pic(c,84)}</button>`).join('');
   $('#pOpt').onclick=e=>{const b=e.target.closest('button');if(!b||$('#pOpt').dataset.lock)return;
     if(b.dataset.c===ans){$('#pOpt').dataset.lock=1;b.classList.add('yes');$('#pSeq .qm').innerHTML=pic(ans,70);$('#pSeq .qm').classList.remove('qm');win('p',()=>{delete $('#pOpt').dataset.lock;newPat()})}else bad(b)}}
-function newCnt(){const n=1+Math.random()*10|0,c=shuf(GF.concat(ANI.map(a=>a[2])))[0],box=$('#cBox'),pts=[];
+const cRng=()=>{let [f,t]=RNG.cnt||[1,10];if(f>t)[f,t]=[t,f];return[f,t]};
+(()=>{const o=ARN.map((n,i)=>`<option value="${i+1}">${n[0]}</option>`).join('');$('#cFrom').innerHTML=$('#cTo').innerHTML=o;const sync=()=>{const[f,t]=cRng();$('#cFrom').value=f;$('#cTo').value=t};sync();
+  const set=v=>{if(v)RNG.cnt=v;else delete RNG.cnt;try{localStorage.setItem('st-range',JSON.stringify(RNG))}catch(e){}sync();newCnt()};
+  $('#cFrom').onchange=$('#cTo').onchange=()=>set([+$('#cFrom').value,+$('#cTo').value]);$('#cAll').onclick=()=>set(null)})();
+function newCnt(){const [cf,ct]=cRng(),n=cf+Math.random()*(ct-cf+1)|0,c=shuf(GF.concat(ANI.map(a=>a[2])))[0],box=$('#cBox'),pts=[];
   for(let k=0;k<n;k++)for(let t=0;t<300;t++){const X=4+Math.random()*84,Y=6+Math.random()*68;if(pts.every(p=>Math.hypot((p[0]-X)*6.2,(p[1]-Y)*3)>70)){pts.push([X,Y]);break}}
   box.innerHTML=pts.map(([X,Y])=>`<img src="img/${c}.svg" alt="" style="left:${X}%;top:${Y}%">`).join('');
   const o=new Set([n]);while(o.size<3){const v=n+(Math.random()<.5?-1:1)*(1+Math.random()*2|0);if(v>=1&&v<=10)o.add(v)}
@@ -819,13 +827,20 @@ function mzStep(r,c){if(!MZ||MZ.done)return;const [pr,pc]=MZ.pos,q=MZ.w[pr][pc];
   const go=e=>{if(!MZ)return;const [r,c]=cell(e),[pr,pc]=MZ.pos;if(r===pr&&c===pc)return;if(Math.abs(r-pr)+Math.abs(c-pc)===1){if(mzStep(r,c)===false&&!on)sfx('wrong',.3)}};
   cv.onpointerdown=e=>{on=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}go(e)};cv.onpointermove=e=>{if(on)go(e)};cv.onpointerup=cv.onpointercancel=()=>{on=false};
   addEventListener('keydown',e=>{if(GAME!=='maze'||!MZ)return;const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(d){e.preventDefault();mzStep(MZ.pos[0]+d[0],MZ.pos[1]+d[1])}})})();
-/* draw the face */
-let FC=null;const FCOL=['#3D2412','#e53935','#1e88e5','#43a047','#ff6b9a','#fb8c00'];
-$('#fCols').innerHTML=FCOL.map((c,i)=>`<button style="background:${c}" data-c="${c}" aria-label="لون" aria-pressed="${i===0}"></button>`).join('');
-$('#fCols').onclick=e=>{const b=e.target.closest('button');if(!b||!FC)return;FC.col=b.dataset.c;$$('#fCols button').forEach(o=>o.setAttribute('aria-pressed',o===b));sfx('click',.3)};
-async function newFace(){const girl=Math.random()<.5,ex=await gLoad(girl?'1f467':'1f466');FC={girl,ex,lines:[],col:(FC&&FC.col)||FCOL[0]};drawFace()}
-function drawFace(){const cv=$('#fcG'),x=cv.getContext('2d'),W=cv.width,H=cv.height,{girl,ex}=FC,cx=W/2,cy=330,hc='#5B3A1E';x.clearRect(0,0,W,H);x.lineCap='round';x.lineJoin='round';
-  x.lineWidth=4;x.strokeStyle='#3D2412';x.fillStyle=girl?'#EC7FA8':'#3B82C4';x.beginPath();x.moveTo(cx-260,H);x.quadraticCurveTo(cx-250,560,cx-90,545);x.lineTo(cx+90,545);x.quadraticCurveTo(cx+250,560,cx+260,H);x.closePath();x.fill();x.stroke();
+/* build the face: drag eyes, lashes, brows, nose and mouth onto it */
+let FC=null;const FBOT=680;
+const FSL=(cx,cy)=>[['eye',cx-62,cy-5],['eye',cx+62,cy-5],['lash',cx-62,cy-30],['lash',cx+62,cy-30],['brow',cx-62,cy-62],['brow',cx+62,cy-62],['nose',cx,cy+50],['mouth',cx,cy+108]];
+function fPart(x,t,X,Y,a=1){x.save();x.globalAlpha=a;x.translate(X,Y);x.lineCap='round';x.lineJoin='round';x.strokeStyle='#3D2412';x.setLineDash([]);
+  if(t==='eye'){x.fillStyle='#fff';x.lineWidth=4;x.beginPath();x.ellipse(0,0,28,19,0,0,7);x.fill();x.stroke();x.fillStyle='#6B4226';x.beginPath();x.arc(0,1,12,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(0,1,6,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(4,-3,3,0,7);x.fill()}
+  else if(t==='lash'){x.lineWidth=4;x.beginPath();x.arc(0,22,30,Math.PI*1.18,Math.PI*1.82);x.stroke();[-.8,-.4,0,.4,.8].forEach(q=>{const bx=Math.sin(q)*30,by=22-Math.cos(q)*30;x.beginPath();x.moveTo(bx,by);x.lineTo(bx+Math.sin(q)*13,by-Math.cos(q)*13);x.stroke()})}
+  else if(t==='brow'){x.strokeStyle='#5B3A1E';x.lineWidth=11;x.beginPath();x.moveTo(-28,8);x.quadraticCurveTo(0,-12,28,8);x.stroke()}
+  else if(t==='nose'){x.lineWidth=4;x.fillStyle='#F0A982';x.beginPath();x.ellipse(0,0,16,12,0,0,7);x.fill();x.stroke()}
+  else if(t==='mouth'){x.lineWidth=4;x.fillStyle='#e53935';x.beginPath();x.moveTo(-36,-8);x.quadraticCurveTo(0,2,36,-8);x.quadraticCurveTo(0,46,-36,-8);x.closePath();x.fill();x.stroke()}
+  x.restore()}
+async function newFace(){const girl=Math.random()<.5,ex=await gLoad(girl?'1f467':'1f466');const slots=FSL(300,330).map(([t,X,Y])=>({t,X,Y,fill:false}));
+  const P=shuf(slots.map(q=>q.t)).map((t,i)=>{const X=90+(i%4)*140,Y=i<4?772:842;return{t,x:X,y:Y,hx:X,hy:Y,done:false}});FC={girl,ex,slots,P,drag:null};drawFace()}
+function drawFace(){const cv=$('#fcG'),x=cv.getContext('2d'),W=cv.width,H=cv.height,{girl,ex}=FC,cx=W/2,cy=330,hc='#5B3A1E';x.clearRect(0,0,W,H);x.lineCap='round';x.lineJoin='round';x.setLineDash([]);
+  x.lineWidth=4;x.strokeStyle='#3D2412';x.fillStyle=girl?'#EC7FA8':'#3B82C4';x.beginPath();x.moveTo(cx-260,FBOT);x.quadraticCurveTo(cx-250,560,cx-90,545);x.lineTo(cx+90,545);x.quadraticCurveTo(cx+250,560,cx+260,FBOT);x.closePath();x.fill();x.stroke();
   x.fillStyle='#F2C49B';x.fillRect(cx-55,480,110,70);
   if(girl){x.fillStyle=hc;x.beginPath();x.roundRect(cx-200,cy-160,400,340,80);x.fill()}
   x.fillStyle='#F9D8B8';[-1,1].forEach(d=>{x.beginPath();x.ellipse(cx+d*172,cy+15,30,46,0,0,7);x.fill();x.stroke()});
@@ -833,12 +848,18 @@ function drawFace(){const cv=$('#fcG'),x=cv.getContext('2d'),W=cv.width,H=cv.hei
   x.fillStyle=hc;x.beginPath();x.moveTo(cx-182,cy-55);x.ellipse(cx,cy-90,185,145,0,Math.PI*1.05,Math.PI*1.95);x.lineTo(cx+182,cy-55);x.quadraticCurveTo(cx+115,cy-140,cx+20,cy-102);x.quadraticCurveTo(cx-85,cy-150,cx-182,cy-55);x.fill();
   if(girl)[-1,1].forEach(d=>{x.fillStyle='#ff6b9a';x.beginPath();x.ellipse(cx+d*150,cy-182,30,18,d*.5,0,7);x.fill()});
   x.fillStyle='#fff';x.strokeStyle='#1e88e5';x.lineWidth=4;x.beginPath();x.roundRect(W-140,16,124,140,18);x.fill();x.stroke();if(ex)x.drawImage(ex,W-128,26,100,100);x.fillStyle='#1e88e5';x.font='700 22px "Baloo Bhaijaan 2", sans-serif';x.textAlign='center';x.fillText('مثال',W-78,146);
-  FC.lines.forEach(l=>{x.strokeStyle=l.c;x.lineWidth=12;x.beginPath();l.p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));if(l.p.length===1)x.lineTo(l.p[0][0]+.1,l.p[0][1]);x.stroke()})}
-(()=>{const cv=$('#fcG');let cur=null;
-  cv.onpointerdown=e=>{if(!FC)return;cur={c:FC.col,p:[cvPt(cv,e)]};FC.lines.push(cur);try{cv.setPointerCapture(e.pointerId)}catch(_){}drawFace()};
-  cv.onpointermove=e=>{if(!cur)return;cur.p.push(cvPt(cv,e));drawFace()};cv.onpointerup=cv.onpointercancel=()=>{cur=null}})();
-$('#fUndo').onclick=()=>{if(FC&&FC.lines.length){FC.lines.pop();drawFace()}};
-$('#fDone').onclick=()=>{if(!FC)return;if(FC.lines.length<3){say('ارسم العينين والأنف والفم أولاً');return}celebrate(praise())};
+  FC.slots.forEach(q=>{if(!q.fill)fPart(x,q.t,q.X,q.Y,.18)});
+  x.fillStyle='#FCE9C4';x.strokeStyle='#E8A33D';x.lineWidth=3;x.beginPath();x.roundRect(14,FBOT+14,W-28,H-FBOT-24,22);x.fill();x.stroke();
+  x.fillStyle='#7B4A26';x.font='700 22px Alexandria, "Baloo Bhaijaan 2", sans-serif';x.fillText('اسحب كل قطعة إلى مكانها على الوجه',cx,FBOT+44);
+  const d=FC.drag&&FC.drag.p;FC.P.forEach(p=>{if(p!==d)fPart(x,p.t,p.x,p.y)});if(d)fPart(x,d.t,d.x,d.y)}
+(()=>{const cv=$('#fcG');
+  cv.onpointerdown=e=>{if(!FC)return;const [X,Y]=cvPt(cv,e),p=[...FC.P].reverse().find(p=>!p.done&&Math.abs(X-p.x)<50&&Math.abs(Y-p.y)<38);if(!p)return;
+    FC.drag={p,dx:X-p.x,dy:Y-p.y};sfx('click',.3);try{cv.setPointerCapture(e.pointerId)}catch(_){}drawFace()};
+  cv.onpointermove=e=>{if(!FC||!FC.drag)return;const [X,Y]=cvPt(cv,e),d=FC.drag;d.p.x=X-d.dx;d.p.y=Y-d.dy;drawFace()};
+  cv.onpointerup=cv.onpointercancel=()=>{if(!FC||!FC.drag)return;const p=FC.drag.p;FC.drag=null;
+    const q=FC.slots.filter(q=>!q.fill&&q.t===p.t).sort((a,b)=>Math.hypot(a.X-p.x,a.Y-p.y)-Math.hypot(b.X-p.x,b.Y-p.y))[0];
+    if(q&&Math.hypot(q.X-p.x,q.Y-p.y)<80){q.fill=true;p.done=true;p.x=q.X;p.y=q.Y;sfx('pop',.5);if(FC.P.every(o=>o.done))setTimeout(()=>celebrate(praise()),400)}
+    else{const onFace=p.y<FBOT;p.x=p.hx;p.y=p.hy;if(onFace)sfx('wrong',.4)}drawFace()}})();
 /* shapes into their boxes */
 let shLeft=0;
 function newShp(){const pool=SH.map((_,i)=>i).filter(i=>!RM('sh',i)),K=shuf(pool).slice(0,4);shLeft=K.length;
@@ -865,6 +886,13 @@ function showImg(url){const m=document.createElement('div');m.className='modal';
 async function savePng(canvas,name){const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
   if(D){try{await D.save({filename:name,data:blob});toast('تم الحفظ');return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}
   if(STANDALONE){dl(blob,name);return}showImg(URL.createObjectURL(blob))}
+/* many A4 pages -> one PDF file */
+let jsPdfP=null;const needPdf=()=>jsPdfP||(jsPdfP=new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf);const s=document.createElement('script');s.src='jspdf.min.js';s.onload=()=>res(window.jspdf);s.onerror=()=>{jsPdfP=null;rej()};document.head.append(s)}));
+async function makePdf(btn,count,pageFn,name){if(btn.disabled)return;const old=btn.textContent;btn.disabled=true;
+  try{const {jsPDF}=await needPdf();const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+    for(let i=0;i<count;i++){btn.textContent=`⏳ جارٍ التجهيز ${AN(i+1)} من ${AN(count)}`;const c=await pageFn(i);if(i)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.88),'JPEG',0,0,210,297)}
+    const blob=doc.output('blob');if(D){try{await D.save({filename:name,data:blob});toast('تم الحفظ');return}catch(e){}}dl(blob,name);toast('تم تنزيل الملف')}
+  catch(e){toast('تعذّر تجهيز الملف، حاول مرة أخرى')}finally{btn.disabled=false;btn.textContent=old}}
 function svgToCanvas(svgStr,size=1200){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,size,size);x.drawImage(img,0,0,size,size);res(c)};img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgStr)})}
 
 /* ---------- drawing ---------- */
@@ -883,13 +911,16 @@ $('#dUndo').onclick=()=>{const d=undo.pop();if(d)cx.putImageData(d,0,0)};
 $('#dClear').onclick=()=>{snap();blank()};
 function bgImage(src){snap();blank();const r=Math.min(cv.width/src.width,cv.height/src.height),w=src.width*r,h=src.height*r;cx.drawImage(src,(cv.width-w)/2,(cv.height-h)/2,w,h)}
 $('#dBg').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>bgImage(img);img.src=URL.createObjectURL(f);e.target.value=''};
-$('#dSave').onclick=()=>savePng(cv,'رسمتي.png');
+$('#dSave').onclick=()=>{celebrate(praise());savePng(cv,'رسمتي.png')};
 
 /* ---------- colouring book ---------- */
 const R='class="r" fill="#fff"';
 const rays=Array.from({length:8},(_,k)=>{const a=k*Math.PI/4,p=(d,o)=>(150+d*Math.cos(a+o)).toFixed(1)+','+(150+d*Math.sin(a+o)).toFixed(1);return `<polygon ${R} points="${p(70,-.2)} ${p(128,0)} ${p(70,.2)}"/>`}).join('');
 const petals=Array.from({length:6},(_,k)=>`<ellipse ${R} cx="150" cy="72" rx="24" ry="34" transform="rotate(${k*60} 150 120)"/>`).join('');
 const TPL=[
+['البطل الخارق',`<path ${R} d="M112 118L66 278H234L188 118Z"/><rect ${R} x="124" y="212" width="24" height="52"/><rect ${R} x="152" y="212" width="24" height="52"/><rect ${R} x="116" y="256" width="34" height="20" rx="8"/><rect ${R} x="150" y="256" width="34" height="20" rx="8"/><rect ${R} x="86" y="126" width="22" height="66" rx="11" transform="rotate(28 97 126)"/><rect ${R} x="192" y="126" width="22" height="66" rx="11" transform="rotate(-28 203 126)"/><rect ${R} x="112" y="116" width="76" height="104" rx="20"/><rect ${R} x="112" y="194" width="76" height="13"/><rect ${R} x="141" y="192" width="18" height="17" rx="3"/><polygon ${R} points="${star(150,152,24,10)}"/><circle ${R} cx="111" cy="190" r="11"/><circle ${R} cx="189" cy="190" r="11"/><circle ${R} cx="150" cy="78" r="36"/><path ${R} d="M114 74Q116 38 150 38Q186 38 186 74Q170 56 150 60Q128 56 114 74Z"/><path ${R} d="M114 74Q150 62 186 74L186 92Q150 84 114 92Z"/><ellipse fill="#fff" cx="135" cy="81" rx="8" ry="6"/><ellipse fill="#fff" cx="165" cy="81" rx="8" ry="6"/><path d="M136 98q14 12 28 0" fill="none"/><polygon ${R} points="${star(40,60,20,8)}"/><polygon ${R} points="${star(262,48,16,7)}"/>`],
+['الأميرة',`<path ${R} d="M112 70Q100 150 118 170H182Q200 150 188 70Z"/><path ${R} d="M122 160L68 282H232L178 160Z"/><path d="M84 244Q117 262 150 244Q183 262 216 244" fill="none"/><path d="M76 264Q113 282 150 264Q187 282 224 264" fill="none"/><rect ${R} x="98" y="124" width="18" height="58" rx="9" transform="rotate(14 107 124)"/><rect ${R} x="184" y="124" width="18" height="58" rx="9" transform="rotate(-30 193 124)"/><path ${R} d="M126 118H174L182 166H118Z"/><ellipse ${R} cx="126" cy="122" rx="14" ry="10"/><ellipse ${R} cx="174" cy="122" rx="14" ry="10"/><circle ${R} cx="150" cy="80" r="30"/><path ${R} d="M120 80Q118 48 150 48Q182 48 180 80Q164 62 150 66Q134 62 120 80Z"/><polygon ${R} points="126,54 132,28 142,44 150,22 158,44 168,28 174,54"/><circle fill="#222" cx="139" cy="82" r="4"/><circle fill="#222" cx="161" cy="82" r="4"/><path d="M140 94q10 9 20 0" fill="none"/><path d="M214 140L240 96" fill="none"/><polygon ${R} points="${star(242,90,16,7)}"/><polygon ${R} points="${star(48,70,14,6)}"/>`],
+['القلعة',`<rect ${R} x="40" y="110" width="60" height="170"/><rect ${R} x="200" y="110" width="60" height="170"/><rect ${R} x="100" y="150" width="100" height="130"/><polygon ${R} points="34,112 70,46 106,112"/><polygon ${R} points="194,112 230,46 266,112"/><polygon ${R} points="112,152 150,96 188,152"/><path ${R} d="M130 280V232Q150 208 170 232V280Z"/><rect ${R} x="58" y="150" width="24" height="32" rx="12"/><rect ${R} x="218" y="150" width="24" height="32" rx="12"/><circle ${R} cx="150" cy="180" r="16"/><path d="M70 46V20" fill="none"/><polygon ${R} points="70,20 96,28 70,36"/><path d="M230 46V20" fill="none"/><polygon ${R} points="230,20 256,28 230,36"/>`],
  ['شمس',rays+`<circle ${R} cx="150" cy="150" r="62"/><circle fill="#222" cx="130" cy="140" r="6"/><circle fill="#222" cx="170" cy="140" r="6"/><path d="M125 170q25 22 50 0" fill="none"/>`],
  ['بيت',`<rect ${R} x="188" y="70" width="28" height="55"/><polygon ${R} points="50,148 150,58 250,148"/><rect ${R} x="70" y="146" width="160" height="124"/><rect ${R} x="128" y="200" width="44" height="70"/><rect ${R} x="84" y="166" width="34" height="34"/><rect ${R} x="182" y="166" width="34" height="34"/><rect ${R} x="10" y="268" width="280" height="22"/>`],
  ['سمكة',`<polygon ${R} points="215,150 280,98 280,202"/><polygon ${R} points="120,104 160,62 178,108"/><ellipse ${R} cx="135" cy="150" rx="90" ry="58"/><circle ${R} cx="82" cy="135" r="12"/><path d="M150 110q22 40 0 80" fill="none"/><circle ${R} cx="40" cy="70" r="10"/><circle ${R} cx="58" cy="40" r="7"/>`],
@@ -910,11 +941,15 @@ $('#pPal').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;fill=b.
 $('#pBox').onclick=e=>{const r=e.target.closest('.r');if(!r)return;pu.push([r,r.getAttribute('fill')]);r.setAttribute('fill',fill)};
 $('#pUndo').onclick=()=>{const u=pu.pop();if(u)u[0].setAttribute('fill',u[1])};
 $('#pClear').onclick=loadTpl;
-$('#pSave').onclick=async()=>{const s=$('#pBox svg').outerHTML;savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
+$('#pSave').onclick=async()=>{const s=$('#pBox svg').outerHTML;celebrate(praise());savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
 
 /* ---------- parents ---------- */
 $('#pg').innerHTML=TPL.map((t,i)=>`<div class="pc">${tplSvg(i)}<span>${t[0]}</span><button class="btn main" data-d="${i}">تنزيل للطباعة</button></div>`).join('');
 $('#pg').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.d;savePng(await svgToCanvas(tplSvg(i)),`صفحة تلوين ${TPL[i][0]}.png`)};
+$('#pgAll').onclick=e=>makePdf(e.currentTarget,TPL.length,async i=>{const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);
+  try{await document.fonts.load('800 80px Alexandria')}catch(_){}x.direction='rtl';x.textAlign='center';x.fillStyle='#3D2412';x.font='800 90px Alexandria, "Baloo Bhaijaan 2", sans-serif';x.fillText('لوّن '+TPL[i][0],620,230);
+  x.font='600 40px Alexandria, sans-serif';x.textAlign='right';x.fillText('الاسم: ............................',1120,340);const im=await svgToCanvas(tplSvg(i));x.drawImage(im,70,420,1100,1100);
+  x.textAlign='center';x.font='600 26px Alexandria, sans-serif';x.fillStyle='#7B4A26';x.fillText('تعلّم مع سمسوم وتوتة · anasakeela.github.io/samsoom-tota',620,1680);return c},'صفحات تلوين سمسوم وتوتة.pdf');
 let srcImg=null;const co=$('#cOut');
 function convert(){if(!srcImg)return;const sc=Math.min(1,1200/Math.max(srcImg.width,srcImg.height)),w=Math.round(srcImg.width*sc),h=Math.round(srcImg.height*sc);
   co.width=w;co.height=h;const x=co.getContext('2d');x.filter='blur(1.5px)';x.drawImage(srcImg,0,0,w,h);x.filter='none';
@@ -950,7 +985,11 @@ let qs=0;
 $('#surs').innerHTML=SUR.map((x,i)=>`<button class="btn" data-q="${i}" aria-pressed="${i===0}">سورة ${x[1]}</button>`).join('');
 function showSura(i){if(typeof qStopAll==='function')qStopAll();qs=i;const x=SUR[i];$('#qName').textContent='سورة '+x[1];$('#qBasm').hidden=x[0]==='fatiha';
   $('#qAyat').innerHTML=x[2].map((a,n)=>`<span class="aya" data-n="${n+1}">${a} ﴿${AN(n+1)}﴾</span>`).join(' ');
-  const has=REC.has('q-'+x[0])||REC.has('q-'+x[0]+'-1');$('#qNote').textContent=has?'':'التلاوة بصوت المعلّم ستُضاف قريباً إن شاء الله.';$('#qAll').hidden=!has;$('#qOpts').hidden=!REC.has('q-'+x[0]+'-1')}
+  const has=REC.has('q-'+x[0])||REC.has('q-'+x[0]+'-1');$('#qNote').textContent=has?'':'التلاوة بصوت المعلّم ستُضاف قريباً إن شاء الله.';$('#qAll').hidden=!has;$('#qOpts').hidden=!REC.has('q-'+x[0]+'-1');
+  const o=x[2].map((_,n)=>`<option value="${n+1}">${AN(n+1)}</option>`).join('');$('#qFrom').innerHTML=$('#qTo').innerHTML=o;$('#qFrom').value=1;$('#qTo').value=x[2].length;qRngUI()}
+const qRng=()=>{let f=+$('#qFrom').value||1,t=+$('#qTo').value||SUR[qs][2].length;if(f>t)[f,t]=[t,f];return[f,t]};
+function qRngUI(){const[f,t]=qRng(),n=SUR[qs][2].length,full=f===1&&t===n;$('#qAll').textContent=full?'▶ استمع للسورة كاملة':`▶ استمع من الآية ${AN(f)} إلى ${AN(t)}`;
+  $$('#qAyat .aya').forEach(a=>a.classList.toggle('dim',!full&&(+a.dataset.n<f||+a.dataset.n>t)))}
 $('#surs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$$('#surs .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));showSura(+b.dataset.q)};
 function recOnly(key){if(REC.has(key)){play(key,'');return true}toast('التلاوة بصوت المعلّم ستُضاف قريباً');return false}
 /* Quran player: repeat count, stop, "repeat after me" pause */
@@ -971,9 +1010,10 @@ async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qT
       else await qWait(600,run)}}
   if(run===qRun){qStopAll();celebrate(praise())}}
 $('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;const k=`q-${SUR[qs][0]}-${a.dataset.n}`;if(!REC.has(k)){toast('التلاوة بصوت المعلّم ستُضاف قريباً');return}qAyat([+a.dataset.n])};
-$('#qAll').onclick=()=>{const id=SUR[qs][0];
-  if(qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;$('#qPause').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(()=>{if(run===qRun)qStopAll()});return}
-  if(!REC.has(`q-${id}-1`)){recOnly('q-'+id);return}qAyat(SUR[qs][2].map((_,i)=>i+1))};
+$('#qFrom').onchange=$('#qTo').onchange=()=>{qStopAll();qRngUI()};
+$('#qAll').onclick=()=>{const id=SUR[qs][0],[qf,qt]=qRng(),qFull=qf===1&&qt===SUR[qs][2].length;
+  if(qFull&&qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;$('#qPause').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(()=>{if(run===qRun)qStopAll()});return}
+  if(!REC.has(`q-${id}-1`)){recOnly('q-'+id);return}qAyat(SUR[qs][2].map((_,i)=>i+1).filter(n=>n>=qf&&n<=qt))};
 $('#qStop').onclick=qStopAll;
 $('#qPause').onclick=()=>{qPaused=!qPaused;$('#qPause').textContent=qPaused?'▶ استمر':'⏸ إيقاف مؤقت';$('#qPause').classList.toggle('main',qPaused);try{if(qAud){qPaused?qAud.pause():qAud.play()}}catch(e){}};
 $('#qRep').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;qRepN=+b.dataset.r;$$('#qRep .btn').forEach(x=>x.setAttribute('aria-pressed',x===b))};
@@ -1166,7 +1206,7 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
   async function draw(){const [cap,cloud,star,trophy,medal,pair]=await Promise.all(['img/1f393.svg','img/2601.svg','img/2b50.svg','img/1f3c6.svg','img/1f3c5.svg','img/pair-stand.webp'].map(load));
     try{await Promise.all(['900 80px Alexandria','700 40px Alexandria','500 40px "Readex Pro"','400 40px "Readex Pro"'].map(f=>document.fonts.load(f)))}catch(e){}
     const A=(w,sz)=>`${w} ${sz}px Alexandria, "Baloo Bhaijaan 2", sans-serif`,R=(w,sz)=>`${w} ${sz}px "Readex Pro", "Baloo Bhaijaan 2", sans-serif`;
-    const rr=(a,b,c,d,r)=>{x.beginPath();x.roundRect(a,b,c,d,r)};let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+    const rr=(a,b,c,d,r)=>{x.beginPath();x.roundRect(a,b,c,d,r)};const fit=(txt,fn,w,sz,max,min=22)=>{let z=sz;x.font=fn(w,z);while(z>min&&x.measureText(txt).width>max){z-=2;x.font=fn(w,z)}};let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
     const kg=$('#ceKg').value.trim(),name=$('#ceName').value.trim(),yr=$('#ceYear').value.trim(),t=$('#ceT').value.trim(),f=G==='f',v=(m,w)=>f?w:m;
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
     let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#BFE3FF');g.addColorStop(1,'#E3F3FF');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -1189,14 +1229,15 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
       x.beginPath();x.moveTo(W/2+w2+70,y);x.lineTo(W/2+w2-10,y);x.lineTo(W/2+w2-10,y+70);x.lineTo(W/2+w2+70,y+70);x.lineTo(W/2+w2+40,y+35);x.fill();
       x.fillStyle=col;rr(W/2-w2,y-12,w2*2,82,14);x.fill();x.fillStyle='#fff';x.font=A(800,46);x.fillText(txt,W/2,y+46)};
     rib(625,'مرحلة الروضة','#1E88E5','#1565C0',230);
-    x.fillStyle='#3D2412';x.font=R(500,40);x.fillText(kg?`تتشرّف ${kg} بمنح هذه الشهادة`:'يسعدنا أن نمنح هذه الشهادة',W/2,800);
-    x.fillStyle='#7B4A26';x.font=R(500,38);x.fillText(v('للطفل البطل','للطفلة البطلة'),W/2,860);
-    x.fillStyle='#7B2CBF';x.font=A(800,name.length>14?84:108);x.fillText(name||'....................',W/2,990);
+    {const one=kg?`تتشرّف ${kg} بمنح هذه الشهادة`:'يسعدنا أن نمنح هذه الشهادة';x.font=R(500,40);
+    if(x.measureText(one).width<=540){x.fillStyle='#3D2412';x.fillText(one,W/2,800);x.fillStyle='#7B4A26';x.font=R(500,38);x.fillText(v('للطفل البطل','للطفلة البطلة'),W/2,860)}
+    else{x.fillStyle='#3D2412';fit(`تتشرّف ${kg}`,R,600,44,540,24);x.fillText(`تتشرّف ${kg}`,W/2,800);x.fillStyle='#7B4A26';x.font=R(500,36);x.fillText(v('بمنح هذه الشهادة للطفل البطل','بمنح هذه الشهادة للطفلة البطلة'),W/2,860)}}
+    x.fillStyle='#7B2CBF';fit(name||'....................',A,800,108,540,36);x.fillText(name||'....................',W/2,990);
     x.setLineDash([4,10]);x.strokeStyle='#C9A06A';x.lineWidth=4;x.beginPath();x.moveTo(260,1025);x.lineTo(W-260,1025);x.stroke();x.setLineDash([]);
     if(medal){x.save();x.translate(W-215,880);x.rotate(.18);x.drawImage(medal,-80,-80,160,160);x.restore()}
     if(pair)x.drawImage(pair,130,800,120,176);
     x.fillStyle='#3D2412';x.font=R(600,42);x.fillText(`تقديراً ${v('لإتمامه','لإتمامها')} مرحلة الروضة بنجاح وتميّز`,W/2,1100);
-    if(yr){x.font=R(500,36);x.fillStyle='#7B4A26';x.fillText(`للعام الدراسي ${AD(yr)}`,W/2,1155)}
+    if(yr){fit(`للعام الدراسي ${AD(yr)}`,R,500,36,880);x.fillStyle='#7B4A26';x.fillText(`للعام الدراسي ${AD(yr)}`,W/2,1155)}
     x.fillStyle='#43A047';rr(W/2-250,1185,500,84,42);x.fill();x.fillStyle='#fff';x.font=A(800,48);x.fillText(v('أحسنتَ يا بطل!','أحسنتِ يا بطلة!'),W/2,1243);
     x.fillStyle='#3D2412';x.font=R(400,34);
     x.fillText(v('تعلّمتَ الحروف والأرقام، وحفظتَ من كتاب الله، ولعبتَ مع أصدقائك','تعلّمتِ الحروف والأرقام، وحفظتِ من كتاب الله، ولعبتِ مع صديقاتكِ'),W/2,1325);
@@ -1205,7 +1246,7 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
     if(trophy)x.drawImage(trophy,W/2-85,1465,170,170);
     if(star){x.drawImage(star,W/2-170,1560,60,60);x.drawImage(star,W/2+110,1560,60,60)}
     x.strokeStyle='#7B4A26';x.lineWidth=3;x.beginPath();x.moveTo(W-470,1580);x.lineTo(W-170,1580);x.moveTo(170,1580);x.lineTo(470,1580);x.stroke();
-    x.fillStyle='#3D2412';x.font=R(600,34);x.fillText(t||'المعلّمة',W-320,1560);x.fillText('إدارة الروضة',320,1560);
+    x.fillStyle='#3D2412';fit(t||'المعلّمة',R,600,34,290);x.fillText(t||'المعلّمة',W-320,1560);x.font=R(600,34);x.fillText('إدارة الروضة',320,1560);
     x.fillStyle='#7B4A26';x.font=R(400,26);x.fillText('التوقيع',W-320,1618);x.fillText('الختم والتوقيع',320,1618);
     x.fillStyle='#7CA7C8';x.font=R(400,22);x.fillText('تعلّم مع سمسوم وتوتة',W/2,1662)}
   function star5(X,Y,r){x.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;x.lineTo(X+q*Math.cos(a),Y+q*Math.sin(a))}x.fill()}
@@ -1243,6 +1284,7 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
       y+=rh});
     x.font=F(600,30);x.fillStyle='#7B4A26';x.fillText('تعلّم مع سمسوم وتوتة · anasakeela.github.io/samsoom-tota',W/2,H-90)}
   $('#trL').onchange=draw;
+  $('#trAll').onclick=e=>{const keep=$('#trL').value;makePdf(e.currentTarget,AR.length,async i=>{$('#trL').value=i;await draw();return cv},'أوراق تتبع الحروف.pdf').then(()=>{$('#trL').value=keep;draw()})};
   $('#trSave').onclick=()=>cv.toBlob(b=>dl(b,'تتبع حرف '+AR[+$('#trL').value][1]+'.png'),'image/png');
   $('#trPrint').onclick=()=>{let w=$('#printCert');if(!w){w=document.createElement('div');w.id='printCert';document.body.appendChild(w)}w.innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="">`;
     document.body.classList.add('printing','portrait');setTimeout(()=>{print();document.body.classList.remove('printing','portrait')},300)};
@@ -1362,6 +1404,7 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
     else if(T==='count')await countSheet();else if(T==='big')await bigSheet();else await mazeSheet()}
   $$('#wsT button').forEach(b=>b.onclick=()=>{$$('#wsT button').forEach(o=>o.classList.toggle('on',o===b));T=b.dataset.w;draw()});
   $('#wsNew').onclick=draw;
+  $('#wsAll').onclick=e=>{const keep=T,L=$$('#wsT button').map(b=>b.dataset.w);makePdf(e.currentTarget,L.length,async i=>{T=L[i];await draw();return cv},'ملف تدريبات سمسوم وتوتة.pdf').then(()=>{T=keep;draw()})};
   $('#wsSave').onclick=()=>cv.toBlob(b=>dl(b,'ورقة نشاط - '+$('#wsT .on').textContent.replace(/^\S+\s/,'')+'.png'),'image/png');
   $('#wsPrint').onclick=()=>{let w=$('#printCert');if(!w){w=document.createElement('div');w.id='printCert';document.body.appendChild(w)}w.innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="">`;
     document.body.classList.add('printing','portrait');setTimeout(()=>{print();document.body.classList.remove('printing','portrait')},300)};
