@@ -300,7 +300,11 @@ section[hidden]{display:none}
 .thumbs button{background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px;color:#333}
 .thumbs button[aria-pressed=true]{border-color:var(--acc)}
 .thumbs svg{width:100%;height:auto;display:block}
-.pex{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:3px dashed #f4b400;border-radius:20px;padding:10px;margin-bottom:14px}.pex b{font-size:20px}.pex img{max-width:100%;max-height:300px;border-radius:12px;background:#fff}
+.pex{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:3px dashed #f4b400;border-radius:16px;padding:8px;text-align:center}.pex b{font-size:16px}.pex small{font-size:12px;opacity:.75;line-height:1.4}.pex img{width:100%;border-radius:10px;background:#fff;cursor:pointer}
+.palh{font-size:14px;margin-top:2px}.pickrow{display:flex;gap:6px}.pickrow .btn{flex:1;padding:8px 6px}#pPick[aria-pressed=true]{background:#1e88e5;border-color:#1e88e5;color:#fff}.pcust{position:relative;overflow:hidden;flex:0 0 52px!important;text-align:center}.pcust input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.picking .paper canvas,.picking .paper svg,.picking .pex img{cursor:crosshair}
+.cbook.ch{grid-template-columns:minmax(0,1fr) 230px}.cbook.ch .side{position:sticky;top:76px}
+@media(max-width:700px){.cbook.ch{grid-template-columns:minmax(0,1fr) 128px;gap:8px}.cbook.ch .sw{width:30px;height:30px;border-width:2px}.cbook.ch .side .pal{gap:5px}.cbook.ch .side .btn{font-size:14px;padding:6px 4px}.cbook.ch .pex small{display:none}}
 .thumbs button.star{position:relative}.thumbs button.star::after{content:'⭐';position:absolute;top:-8px;left:-8px;font-size:22px}
 .cbook{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start}
 .cbook .paper svg,.cbook .paper canvas{width:100%;height:auto;display:block}
@@ -315,9 +319,8 @@ section[hidden]{display:none}
 <h2>لوّن الصورة</h2><p class="lead" id="pLead">اختر صورة، ثم اختر لوناً واضغط داخل أي جزء لتلوينه.</p>
 <div class="gtabs" id="pMode" hidden><button class="gt" data-pm="all" aria-pressed="true">🖍️ صفحات التلوين</button><button class="gt" data-pm="ex" aria-pressed="false">⭐ تحدّي الموهوبين</button></div>
 <div class="thumbs" id="thumbs"></div>
-<div class="pex" id="pEx" hidden><b>🎨 لوّن صورتك مثل هذه الصورة تماماً</b><img id="pExImg" alt="الصورة الملوّنة"></div>
-<div class="cbook"><div class="paper" id="pBox"></div>
-<div class="side"><div class="pal" id="pPal"></div><button class="btn" id="pUndo">تراجع</button><button class="btn" id="pClear">امسح الألوان</button><button class="btn main" id="pSave">حفظ الصورة الملوّنة</button></div></div>
+<div class="cbook" id="cbook"><div class="paper" id="pBox"></div>
+<div class="side"><div class="pal" id="pPal"></div><b class="palh">🌈 ألوان مميزة</b><div class="pal" id="pPal2"></div><div class="pickrow"><button class="btn" id="pPick">💧 الماصّة</button><label class="btn pcust" title="لون من اختيارك">🎨<input type="color" id="pCust" value="#ff7043"></label></div><div class="pex" id="pEx" hidden><b>لوّن مثل هذه الصورة</b><img id="pExImg" alt="الصورة الملوّنة"><small>استعمل 💧 الماصّة ثم المس الصورة لتأخذ نفس اللون</small></div><button class="btn" id="pUndo">تراجع</button><button class="btn" id="pClear">امسح الألوان</button><button class="btn main" id="pSave">حفظ الصورة الملوّنة</button></div></div>
 </div></section>
 
 <style>
@@ -949,7 +952,7 @@ function pThumbs(){const ex=PM==='ex';const tb=ex?'':TPL.map((t,i)=>`<button dat
   const first=$('#thumbs button');if(first)first.click()}
 $('#pMode').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b||b.dataset.pm===PM)return;PM=b.dataset.pm;$$('#pMode .gt').forEach(x=>x.setAttribute('aria-pressed',x===b));sfx('click',.4);pThumbs()};
 $('#thumbs').onclick=e=>{const b=e.target.closest('[data-t],[data-m]');if(!b)return;if(b.dataset.m!=null)curI=+b.dataset.m;else{curI=-1;cur=+b.dataset.t}$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const ex=PM==='ex'&&curI>=0&&PIMG[curI].ex;$('#pEx').hidden=!ex;if(ex)$('#pExImg').src=PIMG[curI].ex;loadTpl()};
+  const ex=PM==='ex'&&curI>=0&&PIMG[curI].ex;$('#pEx').hidden=!ex;$('#cbook').classList.toggle('ch',!!ex);if(ex)$('#pExImg').src=PIMG[curI].ex;pickOff();loadTpl()};
 function loadTpl(){pu=[];if(curI<0){pcv=null;$('#pBox').innerHTML=tplSvg(cur);return}
   const box=$('#pBox'),im=new Image(),want=curI;box.innerHTML='<p class="lead" style="text-align:center;padding:40px 0">⏳</p>';
   im.onload=()=>{if(want!==curI)return;const k=Math.min(1,1100/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
@@ -965,8 +968,19 @@ function pFill(c,X,Y,hex){const x=c.getContext('2d',{willReadFrequently:true}),W
   x.putImageData(d,0,0);pu.push(before);if(pu.length>25)pu.shift();return true}
 loadTpl();
 $('#pPal').innerHTML=PAL.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-pressed="${c===fill}" aria-label="لون"></button>`).join('');
-$('#pPal').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;fill=b.dataset.c;$$('#pPal .sw').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('#pBox').onclick=e=>{if(pcv&&e.target===pcv){const b=pcv.getBoundingClientRect(),X=Math.floor((e.clientX-b.left)*pcv.width/b.width),Y=Math.floor((e.clientY-b.top)*pcv.height/b.height);if(X>=0&&Y>=0&&X<pcv.width&&Y<pcv.height&&pFill(pcv,X,Y,fill))sfx('pop',.3);return}const r=e.target.closest('.r');if(!r)return;pu.push([r,r.getAttribute('fill')]);r.setAttribute('fill',fill)};
+const PAL2=['#ffcdd2','#f8bbd0','#ffe0b2','#f5cba7','#c68642','#ffd700','#fff59d','#ff7043','#b71c1c','#aed581','#1b5e20','#80deea','#0d47a1','#ce93d8','#4a148c','#3e2723'];
+$('#pPal2').innerHTML=PAL2.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-pressed="false" aria-label="لون"></button>`).join('');
+const setFill=c=>{fill=c;$$('#pPal .sw,#pPal2 .sw').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));const k=$('.pcust');k.style.background=[...PAL,...PAL2].includes(c)?'':c};
+$('#pPal').onclick=$('#pPal2').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;setFill(b.dataset.c);pickOff()};
+$('#pCust').oninput=e=>{setFill(e.target.value);pickOff()};
+var picking=false;function pickOff(){picking=false;const b=document.getElementById('pPick');if(b)b.setAttribute('aria-pressed','false');const k=document.getElementById('cbook');if(k)k.classList.remove('picking')}
+$('#pPick').onclick=()=>{picking=!picking;$('#pPick').setAttribute('aria-pressed',String(picking));$('#cbook').classList.toggle('picking',picking);if(picking)toast('المس الصورة لتأخذ لونها')};
+const hex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+const pickAt=(src,e,w,h)=>{const b=e.target.getBoundingClientRect(),X=Math.floor((e.clientX-b.left)*w/b.width),Y=Math.floor((e.clientY-b.top)*h/b.height);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,0,0,w,h);const p=x.getImageData(Math.min(w-1,Math.max(0,X)),Math.min(h-1,Math.max(0,Y)),1,1).data;
+  const v=hex(p[0],p[1],p[2]);setFill(v);$('#pCust').value=v;pickOff();sfx('pop',.4);toast('أخذت اللون ✔️ الآن لوّن به')};
+$('#pExImg').onclick=e=>{if(!picking){$('#pPick').click();return}const im=e.target;pickAt(im,e,im.naturalWidth,im.naturalHeight)};
+$('#pBox').onclick=e=>{if(picking){if(pcv&&e.target===pcv){pickAt(pcv,e,pcv.width,pcv.height)}else{const r=e.target.closest('.r');if(r){const v=r.getAttribute('fill');if(/^#/.test(v)){setFill(v);pickOff();toast('أخذت اللون ✔️')}}}return}if(pcv&&e.target===pcv){const b=pcv.getBoundingClientRect(),X=Math.floor((e.clientX-b.left)*pcv.width/b.width),Y=Math.floor((e.clientY-b.top)*pcv.height/b.height);if(X>=0&&Y>=0&&X<pcv.width&&Y<pcv.height&&pFill(pcv,X,Y,fill))sfx('pop',.3);return}const r=e.target.closest('.r');if(!r)return;pu.push([r,r.getAttribute('fill')]);r.setAttribute('fill',fill)};
 $('#pUndo').onclick=()=>{const u=pu.pop();if(!u)return;if(u instanceof ImageData){if(pcv)pcv.getContext('2d').putImageData(u,0,0)}else u[0].setAttribute('fill',u[1])};
 $('#pClear').onclick=loadTpl;
 $('#pSave').onclick=async()=>{if(pcv){celebrate(praise());savePng(pcv,`تلوين ${PIMG[curI].name||'صفحتي'}.png`);return}const s=$('#pBox svg').outerHTML;celebrate(praise());savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
@@ -975,11 +989,12 @@ $('#pSave').onclick=async()=>{if(pcv){celebrate(praise());savePng(pcv,`تلوي�
 const CLR=ADD('clr').filter(c=>c&&c.img),PGL=[...TPL.map((t,i)=>({n:t[0],i})).filter(o=>!RM('clr',o.i)),...CLR.map(c=>({n:c.name||'صفحة تلوين',src:c.img,ex:c.ex}))];
 const imgLoad=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
 const pgImg0=o=>o.src?new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,2000/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c)};im.onerror=rej;im.src=o.src}):svgToCanvas(tplSvg(o.i));
-const pgImg=async o=>{const c=await pgImg0(o);if(!o.ex)return c;let e;try{e=await imgLoad(o.ex)}catch(_){return c}
+const pgImg=o=>pgImg0(o);
+const pgImgEx=async o=>{const c=await pgImg0(o);if(!o.ex)return c;let e;try{e=await imgLoad(o.ex)}catch(_){return c}
   const W=c.width,ew=Math.round(W*.42),eh=Math.round(e.height*ew/e.width),gap=40,out=document.createElement('canvas');out.width=W;out.height=eh+gap+c.height;const x=out.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,out.width,out.height);x.drawImage(e,(W-ew)/2,0,ew,eh);x.drawImage(c,0,eh+gap);return out};
-$('#pg').innerHTML=PGL.map((o,k)=>`<div class="pc">${o.src?`<img src="${esc(o.src)}" alt="" loading="lazy">`:tplSvg(o.i)}<span>${esc(o.n)}</span><button class="btn main" data-d="${k}">تنزيل للطباعة</button>${o.src?`<button class="btn" data-o="${k}">لوّنها في «ارسم»</button>`:''}</div>`).join('');
-$('#pg').onclick=async e=>{const b=e.target.closest('[data-d],[data-o]');if(!b)return;const o=PGL[+(b.dataset.d??b.dataset.o)];let c;try{c=await pgImg(o)}catch(_){toast('تعذّر تحميل الصورة');return}if(b.dataset.o!=null){bgImage(c);location.hash='#draw'}else savePng(c,`صفحة تلوين ${o.n}.png`)};
+$('#pg').innerHTML=PGL.map((o,k)=>`<div class="pc">${o.src?`<img src="${esc(o.src)}" alt="" loading="lazy">`:tplSvg(o.i)}<span>${esc(o.n)}</span><button class="btn main" data-d="${k}">تنزيل للطباعة</button>${o.ex?`<button class="btn" data-x="${k}">⭐ مع الصورة الملوّنة</button>`:''}${o.src?`<button class="btn" data-o="${k}">لوّنها في «ارسم»</button>`:''}</div>`).join('');
+$('#pg').onclick=async e=>{const b=e.target.closest('[data-d],[data-o],[data-x]');if(!b)return;const o=PGL[+(b.dataset.d??b.dataset.o??b.dataset.x)];let c;try{c=await (b.dataset.x!=null?pgImgEx:pgImg)(o)}catch(_){toast('تعذّر تحميل الصورة');return}if(b.dataset.o!=null){bgImage(c);location.hash='#draw'}else savePng(c,`صفحة تلوين ${o.n}.png`)};
 $('#pgAll').onclick=e=>makePdf(e.currentTarget,PGL.length,async i=>{const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);
   try{await document.fonts.load('800 80px Alexandria')}catch(_){}x.direction='rtl';x.textAlign='center';x.fillStyle='#3D2412';x.font='800 90px Alexandria, "Baloo Bhaijaan 2", sans-serif';x.fillText('لوّن '+PGL[i].n,620,230);
   x.font='600 40px Alexandria, sans-serif';x.textAlign='right';x.fillText('الاسم: ............................',1120,340);const im=await pgImg(PGL[i]).catch(()=>null);if(im){const k=Math.min(1100/im.width,1100/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,620-w/2,420+(1100-h)/2,w,h)}
