@@ -189,7 +189,7 @@ section[hidden]{display:none}
 </div>
 <h3 class="grp">قصص وقرآن</h3>
 <div class="bento">
-<a href="#stories" class="w big" style="--c:#3C3F9E;--c2:#6E6FE0"><span class="wi"><img src="img/1f319.svg" alt=""></span><span class="wt"><b>قصص قبل النوم</b><small>اختر أنت نهاية القصة</small></span></a>
+<a href="#stories" class="w big" style="--c:#3C3F9E;--c2:#6E6FE0"><span class="wi"><img src="img/1f319.svg" alt=""></span><span class="wt"><b>قصص قبل النوم</b><small>قصص مصوّرة ومسموعة</small></span></a>
 <a href="#quran" class="w" style="--c:#1F9D6B;--c2:#5CCB9B"><span class="wi"><img src="img/1f4d6.svg" alt=""></span><span class="wt"><b>قصار السور</b><small>استمع وردّد</small></span></a>
 <a href="#duas" class="w" style="--c:#0E9F8A;--c2:#5BD0BD"><span class="wi"><img src="img/1f932.svg" alt=""></span><span class="wt"><b>الأدعية</b><small>أدعية كل يوم</small></span></a>
 <a href="#videos" class="w wide" style="--c:#F2554B;--c2:#FF8E86"><span class="wi"><img src="img/1f4fa.svg" alt=""></span><span class="wt"><b>فيديوهات</b><small>شاهد وتعلّم</small></span></a>
@@ -458,7 +458,7 @@ section[hidden]{display:none}
 .stdua b{display:block;font-size:16px;opacity:.85}.stdua span{font-size:clamp(22px,5vw,30px);font-weight:800}
 </style>
 <section id="stories" class="band" hidden><div class="wrap">
-<h2>🌙 قصص قبل النوم</h2><p class="lead">اختر قصة، والمس الشخصيات لتتحرك وتتكلم، واختر أنت ماذا يحدث!</p>
+<h2>🌙 قصص قبل النوم</h2><p class="lead">اختر قصة واستمع إليها، وتتقلّب صفحاتها وحدها مع الصوت.</p>
 <div class="stl" id="stList"></div>
 <div class="strd" id="stRead" hidden>
 <div class="sthd"><button class="btn" id="stBack">→ كل القصص</button><h3 id="stTitle"></h3><button class="btn" id="stVoice" hidden>🔊 اسمع</button></div>
@@ -881,7 +881,7 @@ footer{border-top:0;color:var(--mute)}
 .quick{background:var(--card)}
 .goal{border-radius:30px}
 /* page bar: back button + today's stars (like the references) */
-.ptop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ptop{direction:rtl;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .pback{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh2);color:var(--ink);text-decoration:none;transition:transform .15s}
 .pback:active{transform:scale(.93)}.pback svg{width:24px;height:24px}
 [dir=ltr] .pback svg,.wrap[dir=ltr] .pback svg{transform:scaleX(-1)}
@@ -1943,7 +1943,7 @@ tabUI(location.hash.slice(1)||'home');setTimeout(()=>{const p=location.hash.slic
 Object.assign(I18N,{"أهلاً يا بطل!":"Hi, champ!","جاهز لنتعلّم شيئاً رائعاً اليوم؟":"Ready to learn something awesome today?","ابدأ التعلّم":"Start learning","قصة قبل النوم":"Bedtime story","أنا سمسوم":"I'm Samsoom","وأنا توتة":"I'm Tota",
  "الحروف":"Letters","هدف اليوم":"Today's goal","اجمع ١٠ نجوم في الألعاب والأنشطة":"Collect 10 stars in games and activities","أكمل من حيث توقفت":"Continue where you left off","عالم التعلّم":"Learning world","العب وأبدع":"Play & create","قصص وقرآن":"Stories & Quran","للمعلّمة وولي الأمر":"For teachers & parents",
  "اسمع الحرف وتعلّم كلمة تبدأ به":"Hear the letter and a word that starts with it","نعدّ معاً":"Let's count","بالعربي والإنجليزي":"In Arabic and English","دائرة، مربع، مثلث…":"Circle, square, triangle…","طويل وقصير":"Tall and short","اسمع أصواتها":"Hear their sounds","من السبت إلى الجمعة":"Saturday to Friday",
- "العب واجمع النجوم":"Play and collect stars","ارسم بإصبعك":"Draw with your finger","وتحدّي الموهوبين":"and the talent challenge","اختر أنت نهاية القصة":"You choose the ending","استمع وردّد":"Listen and repeat","أدعية كل يوم":"Everyday duas","شاهد وتعلّم":"Watch and learn","شهادات وأوراق طباعة":"Certificates and printables","راسلنا":"Message us",
+ "العب واجمع النجوم":"Play and collect stars","ارسم بإصبعك":"Draw with your finger","وتحدّي الموهوبين":"and the talent challenge","قصص مصوّرة ومسموعة":"Illustrated audio stories","اختر قصة واستمع إليها، وتتقلّب صفحاتها وحدها مع الصوت.":"Pick a story and listen; the pages turn by themselves.","استمع وردّد":"Listen and repeat","أدعية كل يوم":"Everyday duas","شاهد وتعلّم":"Watch and learn","شهادات وأوراق طباعة":"Certificates and printables","راسلنا":"Message us",
  "→ الرئيسية":"→ Home","القصص":"Stories","القرآن":"Quran","كل الأقسام":"All sections","الرئيسية":"Home","الألعاب":"Games"});
 /* ---------- routing ---------- */
 const PAGES=['home','nums','animals','opp','days','ar','en','colors','shapes','play','draw','paint','stories','quran','duas','videos','parents','contact'];
