@@ -693,7 +693,9 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
 /* praise phrases in the child voice: g = games, c = colouring/drawing, q = Quran/duas/stories (falls back to g) */
 const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['pr-g3','عمل ممتاز!'],['pr-g4','أنا فخور بك!'],['pr-g5','بارك الله فيك!'],['pr-q4','اختيار رائع!']],next:[['pr-g6','هيّا للتالي!']],c:[['pr-c1','تلوينك جميل!'],['pr-c2','ما أجمل رسمتك!'],['pr-c3','ألوانك رائعة!'],['pr-c4','لوحة جميلة!'],['pr-c5','ما شاء الله!']],cx:[['pr-c6','مثل الصورة تماماً!']],q:[['pr-q1','تلاوة جميلة!'],['pr-q2','من أهل القرآن!'],['pr-q3','حفظك الله!']],good:[['pr-q5','تصرّف جميل!']],st:[['pr-q6','تصبحون على خير!']]};
 Object.values(PR).flat().forEach(x=>REC.add(x[0]));let prLast=null;
-function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);return x[1]}
+function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);prA=REC.has(x[0])?player:null;return x[1]}
+/* run the next step only after the praise phrase has finished (at least ms) */
+let prA=null;function pDone(fn,ms=2600){setTimeout(()=>{const a=prA;let done=false;const go=()=>{if(done)return;done=true;setTimeout(fn,200)};if(a&&!a.paused&&!a.ended){a.addEventListener('ended',go,{once:true});a.addEventListener('pause',go,{once:true});a.addEventListener('error',go,{once:true});setTimeout(go,6000)}else{done=true;fn()}},ms)}
 let player=null;const AV='21';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
@@ -761,7 +763,7 @@ function newQ(speak){const all=MODES[mode][1],[f,t]=rget(),inR=all.slice(f,t+1);
   if(others.length<3)others.push(...shuf(all.filter(x=>!inR.includes(x))).slice(0,3-others.length));const pool=shuf([ans,...others]);locked=false;
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
-  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise('next'));setTimeout(()=>newQ(true),2600)}
+  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise('next'));pDone(()=>newQ(true))}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');sfx('wrong',.5);say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);rngUI();newQ(false);
 addEventListener('hashchange',()=>{if(location.hash==='#play'&&GAME==='listen')setTimeout(ask,450)});
@@ -783,7 +785,7 @@ function pairBoard(board,pairs,silhouette,onAll){
   const tryPair=(x,y)=>{if(!x||!y||x.dataset.s===y.dataset.s||x.classList.contains('done')||y.classList.contains('done'))return false;
     const a=x.dataset.s==='a'?x:y,b=a===x?y:x;
     if(a.dataset.k===b.dataset.k){a.classList.add('done');b.classList.add('done');links.push([a,b]);redraw();sfx('pop',.5);const p=pairs.find(p=>p.k===a.dataset.k);if(p&&p.say)p.say();
-      if(++done===pairs.length)setTimeout(()=>{celebrate(praise());setTimeout(onAll,2600)},700)}
+      if(++done===pairs.length)setTimeout(()=>{celebrate(praise());pDone(onAll)},700)}
     else{[a,b].forEach(e=>{e.classList.remove('no');void e.offsetWidth;e.classList.add('no')});sfx('wrong',.5);const p=pt(a),q=pt(b),l=mk(p[0],p[1],q[0],q[1],'#e53935');setTimeout(()=>l.remove(),600)}
     return true};
   board.onpointerdown=e=>{const it=e.target.closest('.mi');if(!it||it.classList.contains('done'))return;e.preventDefault();
@@ -809,7 +811,7 @@ function newHouse(){const idx=shuf(arPool()).slice(0,3);hAns=idx[Math.floor(Math
   const drop=h=>{if(!h){L.style.transform='';return}const i=+h.dataset.i;
     if(i===hAns){const r=h.querySelector('.hb').getBoundingClientRect(),l=L.getBoundingClientRect();L.style.transition='transform .35s';L.style.transform=`translate(${r.left+r.width/2-(l.left-(parseFloat(L.dataset.tx)||0))-l.width/2}px,${r.top+r.height/2-(l.top-(parseFloat(L.dataset.ty)||0))-l.height/2}px) scale(.55)`;
       h.querySelector('.hb').insertAdjacentHTML('beforeend',`<b>${AR[i][0]}</b>`);h.querySelector('.hb img').style.opacity='.25';hStars++;$('#hStars').textContent='النجوم: '+hStars;
-      play('ar-l'+(i+1),AR[i][1]);setTimeout(()=>{L.style.transition='';celebrate(praise());setTimeout(newHouse,2600)},800)}
+      play('ar-l'+(i+1),AR[i][1]);setTimeout(()=>{L.style.transition='';celebrate(praise());pDone(newHouse)},800)}
     else{h.classList.remove('no');void h.offsetWidth;h.classList.add('no');sfx('wrong',.5);L.style.transition='transform .3s';L.style.transform='';setTimeout(()=>L.style.transition='',320)}};
   L.onpointerdown=e=>{e.preventDefault();d={x:e.clientX,y:e.clientY,moved:false};L.classList.add('drag');try{L.setPointerCapture(e.pointerId)}catch(x){}};
   L.onpointermove=e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>8)d.moved=true;L.dataset.tx=dx;L.dataset.ty=dy;L.style.transform=`translate(${dx}px,${dy}px)`;
@@ -820,7 +822,7 @@ function newHouse(){const idx=shuf(arPool()).slice(0,3);hAns=idx[Math.floor(Math
 $('#hNew').onclick=newHouse;
 /* ---------- more games: pattern, count, big/small, memory ---------- */
 const GF=['1f34e','1f34c','1f347','1f34a','1f353','1f352','1f34b','1f349'],GA=ANI.map((a,i)=>i).filter(i=>!RM('ani',i));
-const gStar={};const win=(k,fn)=>{gStar[k]=(gStar[k]||0)+1;$('#'+k+'Stars').textContent='النجوم: '+gStar[k];celebrate(praise('next'));setTimeout(fn,2600)};
+const gStar={};const win=(k,fn)=>{gStar[k]=(gStar[k]||0)+1;$('#'+k+'Stars').textContent='النجوم: '+gStar[k];celebrate(praise('next'));pDone(fn)};
 const bad=(b,en)=>{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');oops(b,en);sfx('wrong',.5)};
 function newPat(){const pool=shuf(Math.random()<.5?GF:ANI.map(a=>a[2])),U=shuf([[0,1],[0,1,2],[0,0,1],[0,1,1]])[0],it=pool.slice(0,3),len=U.length*2+ (U.length===2?2:1);
   const seq=[...Array(len)].map((_,i)=>it[U[i%U.length]]),ans=seq.pop();
@@ -1569,7 +1571,7 @@ $('#stStage').onclick=e=>{const b=e.target.closest('.act');if(!b)return;const a=
   if(a.say){const st=$('#stStage');st.querySelectorAll('.bub').forEach(x=>x.remove());const r=b.getBoundingClientRect(),o=st.getBoundingClientRect(),d=document.createElement('div');d.className='bub';d.textContent=a.say;
     d.style.left=Math.min(88,Math.max(12,(r.left+r.width/2-o.left)/o.width*100))+'%';d.style.top=Math.max(14,(r.top-o.top)/o.height*100)+'%';st.appendChild(d);setTimeout(()=>d.remove(),1800)}};
 $('#stCtl').onclick=e=>{const p=ST.p[PG];const t=e.target.closest('button');if(!t)return;sfx('click',.4);
-  if(t.dataset.c!=null){const o=p.choice[+t.dataset.c];if(o.good){stStop();celebrate(praise('good'));c0=PG;setTimeout(()=>{if(PG===c0)go(o.go)},2600)}else go(o.go);return}
+  if(t.dataset.c!=null){const o=p.choice[+t.dataset.c];if(o.good){stStop();celebrate(praise('good'));c0=PG;pDone(()=>{if(PG===c0)go(o.go)},1200)}else go(o.go);return}
   if(t.hasAttribute('data-n'))go(p.next);else if(t.hasAttribute('data-b')){const prev=hist.pop();if(prev)go(prev,true)}
   else if(t.hasAttribute('data-again')){hist=[];PG=null;go(ST.start)}else if(t.hasAttribute('data-other')){const ch=Object.keys(ST.p).find(k=>ST.p[k].choice);hist=[];PG=null;go(ch)}
   else if(t.hasAttribute('data-list'))closeStory();else if(t.id==='stDua'||t.closest('#stDua')){if(REC.has('d-3'))play('d-3','');else toast('الدعاء بصوت المعلّم سيُضاف قريباً')}};
