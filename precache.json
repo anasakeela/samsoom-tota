@@ -537,8 +537,8 @@
  "audio/st-hw-p3.mp3",
  "audio/st-hw-p4.mp3",
  "audio/st-hw-p5.mp3",
- "audio/q-asr-all.mp3",
- "audio/q-asr-1.mp3",
- "audio/q-asr-2.mp3",
- "audio/q-asr-3.mp3"
+ "audio/q-asr-full.mp3",
+ "audio/q-asr-a1.mp3",
+ "audio/q-asr-a2.mp3",
+ "audio/q-asr-a3.mp3"
 ]
