@@ -565,9 +565,30 @@ footer a{color:inherit}
 </div>
 <p style="font-size:13px;opacity:.55;margin-top:18px">بعض الرسوم من مكتبة Twemoji (CC-BY 4.0).</p></div></section>
 
-<footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><small style="display:block;margin-top:6px;font-size:12px;opacity:.8">استخدام الأصوات من قناة [تعلم - Learn]</small></footer>
+<div class="mdlg" id="modeDlg" hidden role="dialog" aria-modal="true" aria-labelledby="modeH"><div class="mbox">
+<img src="img/pair-stand.webp" alt="" class="mpair">
+<h2 id="modeH">كيف تحبّ أن يعمل الموقع؟</h2>
+<p class="msub">تستطيع تغيير اختيارك لاحقاً من أسفل الصفحة.</p>
+<div class="mopts">
+<button class="mopt" id="mOnline"><img src="img/1f310.svg" alt=""><b>مع الإنترنت</b><span>يفتح بسرعة، وتُحمَّل الأصوات والصور عند استعمالها فقط.</span></button>
+<button class="mopt" id="mOffline"><img src="img/1f4e5.svg" alt=""><b>بدون إنترنت</b><span>نحمّل الموقع كاملاً مرة واحدة (حوالي ٢٠ ميغابايت)، ثم يعمل في أي وقت بلا إنترنت.</span></button>
+</div></div></div>
+<div class="dlbar" id="dlBar" hidden><span id="dlTxt"></span><i><em id="dlFill"></em></i></div>
+<footer><button class="modebtn" id="modeBtn" type="button">🌐 يعمل مع الإنترنت · تغيير</button><br>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><small style="display:block;margin-top:6px;font-size:12px;opacity:.8">استخدام الأصوات من قناة [تعلم - Learn]</small></footer>
 <div class="toast" id="toast"></div>
 <style>.rev{background:#fff3cd;border:2px solid #f4b400;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.mdlg{position:fixed;inset:0;z-index:60;background:#2b235099;display:flex;align-items:center;justify-content:center;padding:16px}
+.mdlg[hidden]{display:none}
+.mbox{background:var(--card);border:4px solid var(--line);border-radius:30px;max-width:620px;width:100%;padding:22px 20px;text-align:center;max-height:92vh;overflow:auto}
+.mpair{height:110px;width:auto}.mbox h2{margin:6px 0 4px;font-size:clamp(24px,5vw,32px)}.msub{margin:0 0 14px;opacity:.8}
+.mopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.mopts{grid-template-columns:1fr}}
+.mopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px;border-radius:24px;border:4px solid var(--line);background:var(--bg);color:inherit;font:inherit;cursor:pointer}
+.mopt img{width:58px;height:58px}.mopt b{font-size:22px}.mopt span{font-size:15px;line-height:1.6;opacity:.85}
+.mopt:hover,.mopt:focus-visible{border-color:#1e88e5}
+#mOffline{border-color:#2fb88a}
+.dlbar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:55;background:#2b2350;color:#fff;border-radius:18px;padding:10px 16px;width:min(92vw,460px);box-shadow:0 6px 20px #0004;font-weight:700;font-size:15px;cursor:pointer}
+.dlbar[hidden]{display:none}.dlbar i{display:block;height:10px;border-radius:9px;background:#ffffff33;margin-top:8px;overflow:hidden}.dlbar em{display:block;height:100%;width:0;background:#ffc93c;transition:width .3s}
+.modebtn{background:none;border:2px solid currentColor;border-radius:999px;padding:4px 14px;font:inherit;font-size:14px;color:inherit;cursor:pointer;margin-bottom:6px;opacity:.85}
 .cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
 <style>
 .opts .c{position:relative}
@@ -673,6 +694,20 @@ let T=null,D=null;const STANDALONE=!(window.claude&&window.claude.use);
 const SITE=STANDALONE?location.origin+location.pathname:'https://claude.ai/artifact/Ah1SGNtK6AYjNeEKMuUaJK';
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove()}
 if(STANDALONE&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+/* ---------- online / offline choice ---------- */
+const MODE_K='st-mode',getMode=()=>{try{return localStorage.getItem(MODE_K)}catch(e){return null}},setMode=m=>{try{localStorage.setItem(MODE_K,m)}catch(e){}};
+function modeUI(){const m=getMode();const b=document.getElementById('modeBtn');if(b)b.textContent=m==='offline'?'📥 يعمل بدون إنترنت · تغيير':'🌐 يعمل مع الإنترنت · تغيير'}
+function openMode(){const d=document.getElementById('modeDlg');if(d){d.hidden=false;document.body.style.overflow='hidden'}}
+function closeMode(){const d=document.getElementById('modeDlg');if(d){d.hidden=true;document.body.style.overflow=''}}
+function startOffline(){if(!('serviceWorker' in navigator)||!STANDALONE){toast('هذا المتصفح لا يدعم العمل بدون إنترنت');return}
+  const bar=document.getElementById('dlBar'),txt=document.getElementById('dlTxt'),fill=document.getElementById('dlFill');bar.hidden=false;txt.textContent='جارٍ تجهيز التحميل…';fill.style.width='0%';
+  const extra=[];try{(window.SITE_CFG&&SITE_CFG.added&&SITE_CFG.added.clr||[]).forEach(c=>{if(c.img)extra.push(c.img);if(c.ex)extra.push(c.ex)})}catch(e){}
+  navigator.serviceWorker.ready.then(r=>{(r.active||navigator.serviceWorker.controller).postMessage({type:'offline-all',extra})}).catch(()=>{bar.hidden=true;toast('تعذّر بدء التحميل')})}
+if(STANDALONE&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{},bar=document.getElementById('dlBar');if(!bar)return;
+  if(window.__dlQuiet){if(d.type==='dl-end')window.__dlQuiet=false;return}
+  if(d.type==='dl'){bar.hidden=false;const p=Math.round(d.done/d.total*100);document.getElementById('dlFill').style.width=p+'%';document.getElementById('dlTxt').textContent=`جارٍ تحميل الموقع ليعمل بدون إنترنت… ${String(p).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x])}٪`}
+  if(d.type==='dl-end'){if(d.miss){document.getElementById('dlTxt').textContent=`بقي ${String(d.miss).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x])} ملفاً لم يُحمَّل، اضغط للمحاولة مرة أخرى`;bar.onclick=()=>{bar.onclick=null;startOffline()}}
+    else{document.getElementById('dlTxt').textContent='✔️ تمّ! صار الموقع يعمل بدون إنترنت';setTimeout(()=>{bar.hidden=true},3500)}}});
 if(window.claude&&claude.use){claude.use('tts').then(t=>T=t).catch(()=>{});claude.use('downloads').then(d=>D=d).catch(()=>{})}
 function web(text,lang){
   if(!('speechSynthesis' in window)){toast('النطق غير متاح على هذا الجهاز');return}
@@ -1585,6 +1620,11 @@ function closeStory(){stStop();ST=null;PG=null;$('#stRead').hidden=true;$('#stLi
 $('#stBack').onclick=closeStory;
 addEventListener('hashchange',()=>{if(location.hash!=='#stories'){stStop();if(ST)closeStory()}});
 })();
+/* first visit: ask online / offline */
+(()=>{const on=()=>{setMode('online');closeMode();modeUI()},off=()=>{setMode('offline');closeMode();modeUI();startOffline()};
+  document.getElementById('mOnline').onclick=on;document.getElementById('mOffline').onclick=off;document.getElementById('modeBtn').onclick=openMode;
+  modeUI();if(STANDALONE&&!getMode())setTimeout(openMode,600);
+  else if(getMode()==='offline'&&STANDALONE&&'serviceWorker' in navigator&&navigator.onLine)setTimeout(()=>{window.__dlQuiet=true;startOffline();document.getElementById('dlBar').hidden=true},4000) /* quiet top-up of files added since */})();
 /* ---------- routing ---------- */
 const PAGES=['home','nums','animals','opp','days','ar','en','colors','shapes','play','draw','paint','stories','quran','duas','videos','parents','contact'];
 CFG.hidden.forEach(h=>{const k=PAGES.indexOf(h);if(k>0)PAGES.splice(k,1);$$(`a[href="#${h}"]`).forEach(a=>a.style.display='none')});
