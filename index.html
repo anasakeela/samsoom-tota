@@ -1821,7 +1821,7 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
   addEventListener('hashchange',()=>{if(location.hash==='#parents')draw()});if(location.hash==='#parents')draw()})();
 /* ---------- bedtime stories ---------- */
 (()=>{const S='img/st5-samsoom-full.webp',TT='img/st5-tota-full.webp';
-const STORIES=[{id:'cat',t:'سمسوم والقطة الجائعة',cover:'img/stc-cat-3.webp',sub:'عن الرحمة بالحيوان',start:'p1',rec:['p1','p2','p3','p4','b1','b2','end'],p:{
+const STORIES=[{id:'cat',t:'سمسوم والقطة الجائعة',cover:'img/stc-cat-3.webp',sub:'عن الرحمة بالحيوان',start:'p1',rec:['p1','p2','p3','p4','b1','b2','a1','a2','a3','end'],p:{
  p1:{bg:'day',n:1,pic:'img/stc-cat-1.webp',txt:'في يومٍ مشمس، خرج سمسوم يلعب بالكرة في الحديقة.',a:[{i:'2600',x:5,y:64,h:24,an:'spin',s:'sfx:sparkle'},{i:'1f333',x:70,y:16,h:56,an:'wiggle',s:'sfx:pop'},{i:S,x:36,y:10,h:72,an:'jump',s:'sfx:pop',say:'هيّا نلعب!'},{i:'26bd',x:20,y:10,h:15,an:'bounce',s:'sfx:pop'},{i:'1f98b',x:58,y:62,h:12,an:'fly',s:'sfx:sparkle'}],next:'p2'},
  p2:{bg:'day',n:2,pic:'img/stc-cat-2.webp',txt:'فجأة سمع صوتاً ضعيفاً يأتي من خلف الشجرة: مياو… مياو…',a:[{i:'1f333',x:62,y:16,h:58,an:'wiggle',s:'sfx:pop'},{i:'1f408',x:80,y:12,h:16,an:'wiggle',s:'as-cat',say:'مياو…'},{i:S,x:24,y:10,h:72,an:'look',s:'sfx:pop',say:'ما هذا الصوت؟'},{i:'26bd',x:10,y:10,h:13,an:'bounce',s:'sfx:pop'}],next:'p3'},
  p3:{bg:'day',n:3,pic:'img/stc-cat-3.webp',txt:'وجد سمسوم قطةً صغيرة جائعة، تنظر إليه بعينين حزينتين.',a:[{i:S,x:18,y:10,h:72,an:'look',s:'sfx:pop',say:'مسكينة!'},{i:'1f63f',x:56,y:12,h:30,an:'wiggle',s:'as-cat',say:'أنا جائعة…'},{i:'1f43e',x:82,y:8,h:10,an:'wiggle',s:'sfx:pop'}],next:'p4'},
