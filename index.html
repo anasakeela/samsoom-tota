@@ -263,7 +263,7 @@ section[hidden]{display:none}
 <p class="lead">اسمع الكلمة، ثم اضغط على الصورة الصحيحة.</p>
 <div class="modes" id="modes"></div>
 <div class="rng" id="rng"><b>🎯 اختبر:</b><span>من</span><select id="rFrom"></select><span>إلى</span><select id="rTo"></select><button class="btn" id="rAll">الكل</button><small id="rInfo"></small></div>
-<div class="q"><button class="btn main" id="qAgain">اسمع مرة أخرى</button><button class="btn" id="qNext">سؤال جديد</button><span class="stars" id="qStars">النجوم: 0</span></div>
+<div class="q"><button class="btn main" id="qAgain">اسمع مرة أخرى</button><button class="btn" id="qNext">سؤال جديد</button><span class="stars" id="qStars">النجوم: 0</span><span class="rev" id="qRev" hidden>🔁 نراجعها مرة أخرى</span></div>
 <div class="pw"><img class="pside" src="img/pair-side-l.webp" alt="سمسوم وتوتة ينظران إلى الصور"><div class="opts" id="opts"></div></div>
 </div>
 <div id="gMatch" hidden><p class="lead">اسحب بإصبعك من الصورة إلى الحرف الذي تبدأ به، أو اضغط على الصورة ثم على الحرف.</p><div class="mwrap" id="mBoard"></div><div class="gbar"><button class="btn main" id="mNew">جولة جديدة</button></div></div>
@@ -567,7 +567,8 @@ footer a{color:inherit}
 
 <footer>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><small style="display:block;margin-top:6px;font-size:12px;opacity:.8">استخدام الأصوات من قناة [تعلم - Learn]</small></footer>
 <div class="toast" id="toast"></div>
-<style>.cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
+<style>.rev{background:#fff3cd;border:2px solid #f4b400;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
 <style>
 .opts .c{position:relative}
 .xmark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;animation:xIn 1.3s ease forwards}
@@ -695,6 +696,9 @@ const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['
 Object.values(PR).flat().forEach(x=>REC.add(x[0]));let prLast=null;
 function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);prA=REC.has(x[0])?player:null;return x[1]}
 /* run the next step only after the praise phrase has finished (at least ms) */
+/* 'try again' phrases in the child voice */
+const TRY=['tr-1','tr-2','tr-3','tr-4','tr-5'];['tr-1','tr-2','tr-3','tr-4','tr-5','tr-6'].forEach(k=>REC.add(k));let trLast=null;
+function tryAgain(listen){const L=listen?[...TRY,'tr-6']:TRY;let k;do{k=L[Math.random()*L.length|0]}while(k===trLast);trLast=k;setTimeout(()=>{play(k,'حاول مرة أخرى');if(k==='tr-6'&&listen){const pl=player;pl.addEventListener('ended',()=>{if(player===pl)setTimeout(listen,250)},{once:true})}},350)}
 let prA=null;function pDone(fn,ms=2600){setTimeout(()=>{const a=prA;let done=false;const go=()=>{if(done)return;done=true;setTimeout(fn,200)};if(a&&!a.paused&&!a.ended){a.addEventListener('ended',go,{once:true});a.addEventListener('pause',go,{once:true});a.addEventListener('error',go,{once:true});setTimeout(go,6000)}else{done=true;fn()}},ms)}
 let player=null;const AV='21';
 function play(key,text,lang='ar'){
@@ -758,13 +762,15 @@ function rngUI(){const lb=LBL[mode]||MODES[mode][1].map(x=>x.s),[f,t]=rget(),o=l
 function rset(){RNG[mode]=[+$('#rFrom').value,+$('#rTo').value];try{localStorage.setItem('st-range',JSON.stringify(RNG))}catch(e){}rngUI();newQ(true)}
 $('#rFrom').onchange=$('#rTo').onchange=rset;$('#rAll').onclick=()=>{delete RNG[mode];try{localStorage.setItem('st-range',JSON.stringify(RNG))}catch(e){}rngUI();newQ(true)};
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);let lastAns=null;
+let MISS=[],missMode=null,wrongNow=false;
 function newQ(speak){const all=MODES[mode][1],[f,t]=rget(),inR=all.slice(f,t+1);let cand=inR.length>1?inR.filter(x=>x!==lastAns):inR;
-  ans=cand[Math.floor(Math.random()*cand.length)];lastAns=ans;const others=shuf(inR.filter(x=>x!==ans)).slice(0,3);
+  if(missMode!==mode){MISS=[];missMode=mode}const mis=MISS.filter(x=>inR.includes(x)&&x!==lastAns);wrongNow=false;
+  ans=mis.length&&Math.random()<.6?mis[Math.floor(Math.random()*mis.length)]:cand[Math.floor(Math.random()*cand.length)];$('#qRev').hidden=!MISS.includes(ans);lastAns=ans;const others=shuf(inR.filter(x=>x!==ans)).slice(0,3);
   if(others.length<3)others.push(...shuf(all.filter(x=>!inR.includes(x))).slice(0,3-others.length));const pool=shuf([ans,...others]);locked=false;
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
-  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise('next'));pDone(()=>newQ(true))}
-  else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');sfx('wrong',.5);say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
+  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;if(!wrongNow)MISS=MISS.filter(x=>x!==ans);celebrate(praise('next'));pDone(()=>newQ(true))}
+  else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');sfx('wrong',.5);wrongNow=true;if(!MISS.includes(ans))MISS.push(ans);if(ans.l==='en')say('Try again','en');else tryAgain(ask)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);rngUI();newQ(false);
 addEventListener('hashchange',()=>{if(location.hash==='#play'&&GAME==='listen')setTimeout(ask,450)});
 /* ---------- games: tabs, connect-the-pairs, letter houses ---------- */
@@ -786,7 +792,7 @@ function pairBoard(board,pairs,silhouette,onAll){
     const a=x.dataset.s==='a'?x:y,b=a===x?y:x;
     if(a.dataset.k===b.dataset.k){a.classList.add('done');b.classList.add('done');links.push([a,b]);redraw();sfx('pop',.5);const p=pairs.find(p=>p.k===a.dataset.k);if(p&&p.say)p.say();
       if(++done===pairs.length)setTimeout(()=>{celebrate(praise());pDone(onAll)},700)}
-    else{[a,b].forEach(e=>{e.classList.remove('no');void e.offsetWidth;e.classList.add('no')});sfx('wrong',.5);const p=pt(a),q=pt(b),l=mk(p[0],p[1],q[0],q[1],'#e53935');setTimeout(()=>l.remove(),600)}
+    else{[a,b].forEach(e=>{e.classList.remove('no');void e.offsetWidth;e.classList.add('no')});sfx('wrong',.5);tryAgain();const p=pt(a),q=pt(b),l=mk(p[0],p[1],q[0],q[1],'#e53935');setTimeout(()=>l.remove(),600)}
     return true};
   board.onpointerdown=e=>{const it=e.target.closest('.mi');if(!it||it.classList.contains('done'))return;e.preventDefault();
     const p=pt(it);drag={it,x:e.clientX,y:e.clientY,moved:false,line:mk(p[0],p[1],p[0],p[1],'#7B4A26',true)};try{board.setPointerCapture(e.pointerId)}catch(x){}};
@@ -812,7 +818,7 @@ function newHouse(){const idx=shuf(arPool()).slice(0,3);hAns=idx[Math.floor(Math
     if(i===hAns){const r=h.querySelector('.hb').getBoundingClientRect(),l=L.getBoundingClientRect();L.style.transition='transform .35s';L.style.transform=`translate(${r.left+r.width/2-(l.left-(parseFloat(L.dataset.tx)||0))-l.width/2}px,${r.top+r.height/2-(l.top-(parseFloat(L.dataset.ty)||0))-l.height/2}px) scale(.55)`;
       h.querySelector('.hb').insertAdjacentHTML('beforeend',`<b>${AR[i][0]}</b>`);h.querySelector('.hb img').style.opacity='.25';hStars++;$('#hStars').textContent='النجوم: '+hStars;
       play('ar-l'+(i+1),AR[i][1]);setTimeout(()=>{L.style.transition='';celebrate(praise());pDone(newHouse)},800)}
-    else{h.classList.remove('no');void h.offsetWidth;h.classList.add('no');sfx('wrong',.5);L.style.transition='transform .3s';L.style.transform='';setTimeout(()=>L.style.transition='',320)}};
+    else{h.classList.remove('no');void h.offsetWidth;h.classList.add('no');sfx('wrong',.5);tryAgain();L.style.transition='transform .3s';L.style.transform='';setTimeout(()=>L.style.transition='',320)}};
   L.onpointerdown=e=>{e.preventDefault();d={x:e.clientX,y:e.clientY,moved:false};L.classList.add('drag');try{L.setPointerCapture(e.pointerId)}catch(x){}};
   L.onpointermove=e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>8)d.moved=true;L.dataset.tx=dx;L.dataset.ty=dy;L.style.transform=`translate(${dx}px,${dy}px)`;
     $$('.house').forEach(h=>h.classList.remove('over'));const h=houseAt(e.clientX,e.clientY);if(h)h.classList.add('over')};
@@ -823,7 +829,7 @@ $('#hNew').onclick=newHouse;
 /* ---------- more games: pattern, count, big/small, memory ---------- */
 const GF=['1f34e','1f34c','1f347','1f34a','1f353','1f352','1f34b','1f349'],GA=ANI.map((a,i)=>i).filter(i=>!RM('ani',i));
 const gStar={};const win=(k,fn)=>{gStar[k]=(gStar[k]||0)+1;$('#'+k+'Stars').textContent='النجوم: '+gStar[k];celebrate(praise('next'));pDone(fn)};
-const bad=(b,en)=>{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');oops(b,en);sfx('wrong',.5)};
+const bad=(b,en)=>{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');oops(b,en);sfx('wrong',.5);if(!en)tryAgain()};
 function newPat(){const pool=shuf(Math.random()<.5?GF:ANI.map(a=>a[2])),U=shuf([[0,1],[0,1,2],[0,0,1],[0,1,1]])[0],it=pool.slice(0,3),len=U.length*2+ (U.length===2?2:1);
   const seq=[...Array(len)].map((_,i)=>it[U[i%U.length]]),ans=seq.pop();
   $('#pSeq').innerHTML=seq.map(c=>`<span>${pic(c,70)}</span>`).join('')+'<span class="qm">؟</span>';
@@ -940,7 +946,7 @@ function newShp(){const pool=SH.map((_,i)=>i).filter(i=>!RM('sh',i)),K=shuf(pool
   const boxAt=(el,x,y)=>{el.style.visibility='hidden';const b=document.elementFromPoint(x,y)?.closest('.shbox');el.style.visibility='';return b};
   const drop=(el,b)=>{el.style.transform='';if(!b||b.classList.contains('ok'))return;const i=+el.dataset.i;
     if(+b.dataset.i===i){b.classList.add('ok');b.innerHTML=`${shapeSvg(SH[i],70)}<span>${SH[i][0]}</span>`;el.remove();play('ar-s'+(i+1),SH[i][0]);if(--shLeft===0)setTimeout(()=>win('sh',newShp),700)}
-    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');sfx('wrong',.5)}};
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');sfx('wrong',.5);tryAgain()}};
   T.onpointerdown=e=>{const el=e.target.closest('.sp');if(!el)return;e.preventDefault();d={el,x:e.clientX,y:e.clientY,moved:false};try{el.setPointerCapture(e.pointerId)}catch(_){}};
   T.onpointermove=e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>8)d.moved=true;d.el.style.transform=`translate(${dx}px,${dy}px)`;
     $$('.shbox').forEach(b=>b.classList.remove('over'));const b=boxAt(d.el,e.clientX,e.clientY);if(b)b.classList.add('over')};
