@@ -1,7 +1,7 @@
 /* تعلّم مع سمسوم وتوتة – two modes:
    online  : nothing is downloaded up front; each picture/sound is saved the first time it is used
    offline : the parent chooses «بدون إنترنت» and the whole site is downloaded once (message 'offline-all') */
-const C='st-v9';
+const C='st-v10';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','content.js','manifest.json','icon-192.png'])).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim()})())});
 async function tell(m){for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage(m)}
