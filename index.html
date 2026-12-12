@@ -1010,7 +1010,7 @@ img[src^="img/"][src$=".svg"]{filter:drop-shadow(0 6px 5px rgb(40 25 90/.30))}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG=Object.assign({hidden:[],removed:{},added:{}},window.SITE_CFG||{});const AUD={'q-asr':'audio/q-asr-full.mp3','q-asr-1':'audio/q-asr-a1.mp3','q-asr-2':'audio/q-asr-a2.mp3','q-asr-3':'audio/q-asr-a3.mp3'};const RM=(sec,i)=>(CFG.removed[sec]||[]).includes(i);const ADD=k=>CFG.added[k]||[];
+const CFG=Object.assign({hidden:[],removed:{},added:{}},window.SITE_CFG||{});const AUD={'ar-s1':'audio/sh2-1.mp3','ar-s2':'audio/sh2-2.mp3','ar-s3':'audio/sh2-3.mp3','ar-s4':'audio/sh2-4.mp3','ar-s5':'audio/sh2-5.mp3','ar-s6':'audio/sh2-6.mp3','ar-s7':'audio/sh2-7.mp3','ar-s8':'audio/sh2-8.mp3','ar-s9':'audio/sh2-9.mp3','q-asr':'audio/q-asr-full.mp3','q-asr-1':'audio/q-asr-a1.mp3','q-asr-2':'audio/q-asr-a2.mp3','q-asr-3':'audio/q-asr-a3.mp3'};const RM=(sec,i)=>(CFG.removed[sec]||[]).includes(i);const ADD=k=>CFG.added[k]||[];
 const toastEl=$('#toast');let tt;
 function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
 
