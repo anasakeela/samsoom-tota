@@ -514,10 +514,6 @@
  "img/stc-par-2.webp",
  "img/stc-par-3.webp",
  "img/stc-par-4.webp",
- "img/stc-qur-1.webp",
- "img/stc-qur-2.webp",
- "img/stc-qur-3.webp",
- "img/stc-qur-4.webp",
  "img/stc-hw-1.webp",
  "img/stc-hw-2.webp",
  "img/stc-hw-3.webp",
@@ -542,5 +538,9 @@
  "audio/sh2-8.mp3",
  "audio/sh2-9.mp3",
  "audio/st-quran-qz.mp3",
- "audio/st-quran-fin.mp3"
+ "audio/st-quran-fin.mp3",
+ "img/stc-qur2-1.webp",
+ "img/stc-qur2-2.webp",
+ "img/stc-qur2-3.webp",
+ "img/stc-qur2-4.webp"
 ]
