@@ -993,7 +993,7 @@ img[src^="img/"][src$=".svg"]{filter:drop-shadow(0 6px 5px rgb(40 25 90/.30))}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG=Object.assign({hidden:[],removed:{},added:{}},window.SITE_CFG||{});const AUD={};const RM=(sec,i)=>(CFG.removed[sec]||[]).includes(i);const ADD=k=>CFG.added[k]||[];
+const CFG=Object.assign({hidden:[],removed:{},added:{}},window.SITE_CFG||{});const AUD={'q-asr':'audio/q-asr-all.mp3'};const RM=(sec,i)=>(CFG.removed[sec]||[]).includes(i);const ADD=k=>CFG.added[k]||[];
 const toastEl=$('#toast');let tt;
 function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
 
