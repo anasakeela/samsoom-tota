@@ -522,6 +522,13 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <h3 class="sub">💡 نصائح تربوية</h3>
 <div class="tips"><div class="tipc" id="tipC"></div>
 <div class="tipn"><button class="btn" id="tipP" aria-label="السابقة">→ السابقة</button><span id="tipI"></span><button class="btn main" id="tipN" aria-label="التالية">التالية ←</button></div></div>
+<h3 class="sub">📊 تقرير تقدّم الطفل</h3>
+<div class="rep" id="rep"><div class="rpk" id="rpK"></div><b class="rph">النجوم في آخر ٧ أيام</b><div class="rpb" id="rpB"></div><b class="rph">أكثر ما تعلّمه هذا الأسبوع</b><div class="rpt" id="rpT"></div>
+<p class="rpn">يُحفظ التقرير على هذا الجهاز فقط. <button class="lnk" id="rpClr">مسح السجل</button></p></div>
+<h3 class="sub">🎙️ صوت الأم</h3>
+<div class="mom"><p>سجّلي عبارات التشجيع بصوتك، فيسمعها طفلك كلما أجاب صحيحاً بدل الصوت المعتاد. التسجيلات تبقى على هذا الجهاز فقط.</p>
+<div class="momL" id="momL"></div>
+<label class="momT"><input type="checkbox" id="momOn"> استخدمي صوتي في عبارات التشجيع</label><div class="momE" id="momE" hidden></div></div>
 <h3 class="sub">⏰ مؤقّت وقت الشاشة</h3>
 <div class="tmc"><p>حدّد كم دقيقة يستخدم طفلك الموقع في اليوم. عند انتهاء الوقت تظهر له رسالة لطيفة بالراحة، ولا تُفتح إلا بسؤال لولي الأمر.</p>
 <div class="tmo" id="tmOpts"><button class="btn" data-m="0">بدون مؤقّت</button><button class="btn" data-m="15">١٥ دقيقة</button><button class="btn" data-m="20">٢٠ دقيقة</button><button class="btn" data-m="30">٣٠ دقيقة</button><button class="btn" data-m="45">٤٥ دقيقة</button><button class="btn" data-m="60">ساعة</button></div>
@@ -966,6 +973,16 @@ img[src^="img/"][src$=".svg"]{filter:drop-shadow(0 6px 5px rgb(40 25 90/.30))}
 <div class="tmq" id="tmQ" hidden><label><span id="tmQt"></span><input id="tmA" inputmode="numeric" autocomplete="off"></label>
 <div class="tmqb"><button class="btn main" data-x="10">+١٠ دقائق</button><button class="btn" data-x="off">إيقاف المؤقّت</button></div></div></div></div>
 <style id="tmcss">
+.rep,.mom{background:var(--card);border-radius:26px;box-shadow:var(--sh2);padding:18px 20px;margin-bottom:22px}
+.rpk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}.rpk div{background:#F4F0FF;border-radius:18px;padding:12px;text-align:center}.rpk b{display:block;font-family:Rubik,sans-serif;font-size:26px;color:var(--pri)}.rpk span{font-size:13px;color:var(--mute);font-weight:700}
+.rph{display:block;margin:6px 0 10px;font-size:15px}.rpb{display:flex;align-items:flex-end;gap:8px;height:140px;padding:0 4px 4px;border-bottom:2px solid #eee8ff;margin-bottom:14px}
+.rpb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute);font-weight:700}.rpb i{display:block;width:100%;max-width:38px;border-radius:10px 10px 4px 4px;background:linear-gradient(#B9A6FF,var(--pri));min-height:4px}.rpb em{font-style:normal;color:var(--pri)}
+.rpt{display:flex;flex-direction:column;gap:8px}.rpt div{display:flex;align-items:center;gap:10px;font-weight:700}.rpt span{flex:none;width:118px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rpt small{white-space:nowrap}.rpt i{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--pri),#C04CFF)}.rpt small{color:var(--mute)}
+.rpn{margin:14px 0 0;font-size:13px;color:var(--mute)}.lnk{border:0;background:none;color:var(--pri);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.mom p{margin:0 0 12px;color:var(--mute);line-height:1.7}.momL{display:flex;flex-direction:column;gap:8px}
+.momR{display:flex;align-items:center;gap:8px;background:#F4F0FF;border-radius:18px;padding:8px 10px}.momR span{flex:1;font-weight:700}.momR button{border:0;border-radius:99px;min-width:42px;height:42px;font:inherit;font-weight:700;cursor:pointer;background:var(--card);box-shadow:var(--sh2)}
+.momR .rec{background:var(--pri);color:#fff;padding:0 14px}.momR .rec.on{background:#E5484D;animation:momP 1s infinite}@keyframes momP{50%{opacity:.6}}.momR .ok{color:#1F9D6B}
+.momT{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700}.momT input{width:22px;height:22px;accent-color:var(--pri)}.momE{margin-top:10px;color:#E5484D;font-weight:700}
 .tips{margin-bottom:22px}.tipc{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#F4F0FF,var(--card));border-radius:26px;box-shadow:var(--sh2);padding:20px;min-height:150px}
 .tipc img{width:78px;height:78px;flex:none;filter:drop-shadow(0 6px 5px rgb(40 25 90/.3))}.tipc b{display:block;font-family:Rubik,sans-serif;font-weight:800;font-size:20px;color:var(--pri);margin-bottom:6px}
 .tipc p{margin:0;line-height:1.8;color:var(--ink)}.tipc small{display:inline-block;margin-bottom:6px;background:var(--pri);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
@@ -1037,7 +1054,7 @@ function celebrate(w){try{goalBump()}catch(e){}const old=document.querySelector(
 /* praise phrases in the child voice: g = games, c = colouring/drawing, q = Quran/duas/stories (falls back to g) */
 const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['pr-g3','عمل ممتاز!'],['pr-g4','أنا فخور بك!'],['pr-g5','بارك الله فيك!'],['pr-q4','اختيار رائع!']],next:[['pr-g6','هيّا للتالي!']],c:[['pr-c1','تلوينك جميل!'],['pr-c2','ما أجمل رسمتك!'],['pr-c3','ألوانك رائعة!'],['pr-c4','لوحة جميلة!'],['pr-c5','ما شاء الله!']],cx:[['pr-c6','مثل الصورة تماماً!']],q:[['pr-q1','تلاوة جميلة!'],['pr-q2','من أهل القرآن!'],['pr-q3','حفظك الله!']],good:[['pr-q5','تصرّف جميل!']],st:[['pr-q6','تصبحون على خير!']]};
 Object.values(PR).flat().forEach(x=>REC.add(x[0]));let prLast=null;
-function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);prA=REC.has(x[0])?player:null;return x[1]}
+function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);if(window.MOM_ON&&PR.mom&&PR.mom.length&&k!=='st')L=PR.mom;let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);prA=REC.has(x[0])?player:null;return x[1]}
 /* run the next step only after the praise phrase has finished (at least ms) */
 /* 'try again' phrases in the child voice */
 const TRY=['tr-1','tr-2','tr-3','tr-4','tr-5'];['tr-1','tr-2','tr-3','tr-4','tr-5','tr-6'].forEach(k=>REC.add(k));let trLast=null;
@@ -1467,11 +1484,11 @@ async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qT
       const d=await qPlayKey(`q-${id}-${n}`,run);if(run!==qRun)return;
       if(talk&&d){if(el){el.classList.remove('on');el.classList.add('you')}qSay('🗣️ دورك! ردِّد الآية',true);await qWait(d*1000+600,run,true)}
       else await qWait(600,run)}}
-  if(run===qRun){qStopAll();celebrate(praise('q'))}}
+  if(run===qRun){qStopAll();if(list.length>1)celebrate(praise('q'))}}
 $('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;const k=`q-${SUR[qs][0]}-${a.dataset.n}`;if(!REC.has(k)){toast('التلاوة بصوت المعلّم ستُضاف قريباً');return}qAyat([+a.dataset.n])};
 $('#qFrom').onchange=$('#qTo').onchange=()=>{qStopAll();qRngUI()};
 $('#qAll').onclick=()=>{const id=SUR[qs][0],[qf,qt]=qRng(),qFull=qf===1&&qt===SUR[qs][2].length;
-  if(qFull&&qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;$('#qPause').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(()=>{if(run===qRun)qStopAll()});return}
+  if(qFull&&qRepN===1&&!$('#qTalk').checked&&REC.has('q-'+id)){qStopAll();const run=++qRun;$('#qStop').hidden=false;$('#qPause').hidden=false;qSay('🔊 السورة كاملة');qPlayKey('q-'+id,run).then(d=>{if(run===qRun){qStopAll();if(d)celebrate(praise('q'))}});return}
   if(!REC.has(`q-${id}-1`)){recOnly('q-'+id);return}qAyat(SUR[qs][2].map((_,i)=>i+1).filter(n=>n>=qf&&n<=qt))};
 $('#qStop').onclick=qStopAll;
 $('#qPause').onclick=()=>{qPaused=!qPaused;$('#qPause').textContent=qPaused?'▶ استمر':'⏸ إيقاف مؤقت';$('#qPause').classList.toggle('main',qPaused);try{if(qAud){qPaused?qAud.pause():qAud.play()}}catch(e){}};
@@ -1946,7 +1963,7 @@ addEventListener('hashchange',()=>{if(location.hash!=='#stories'){stStop();if(ST
 const AR_D=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const today=()=>new Date().toISOString().slice(0,10);
 function goalGet(){try{const g=JSON.parse(localStorage.getItem('st-goal')||'{}');return g.d===today()?g.n||0:0}catch(e){return 0}}
-function goalBump(){const n=goalGet()+1;try{localStorage.setItem('st-goal',JSON.stringify({d:today(),n}))}catch(e){}goalUI()}
+function goalBump(){try{LOG.add(d=>{d.s=(d.s||0)+1})}catch(e){}const n=goalGet()+1;try{localStorage.setItem('st-goal',JSON.stringify({d:today(),n}))}catch(e){}goalUI()}
 function goalUI(){const n=goalGet(),f=$('#goalFill'),t=$('#goalNum');$$('.starN').forEach(e=>e.textContent=AR_D(n));if(!f)return;f.style.width=Math.min(100,n*10)+'%';t.textContent=n>=10?'🎉 أحسنت! أكملت هدف اليوم ('+AR_D(n)+' نجوم)':AR_D(n)+' / ١٠ نجوم'}
 function contUI(){let last=null;try{last=localStorage.getItem('st-last')}catch(e){}const card=$('#contCard'),src=last&&$(`.bento a[href="#${last}"]`);
   if(!card||!src||src.style.display==='none'){if(card)card.hidden=true;return}
@@ -1979,6 +1996,41 @@ Object.assign(I18N,{"أهلاً يا بطل!":"Hi, champ!","جاهز لنتعل�
  "العب واجمع النجوم":"Play and collect stars","ارسم بإصبعك":"Draw with your finger","وتحدّي الموهوبين":"and the talent challenge","قصص مصوّرة ومسموعة":"Illustrated audio stories","نصائح تربوية، ومؤقّت لوقت الشاشة، وشهادات وصفحات تلوين جاهزة للطباعة.":"Parenting tips, a screen-time timer, and printable certificates and colouring pages.","اختر قصة واستمع إليها، وتتقلّب صفحاتها وحدها مع الصوت.":"Pick a story and listen; the pages turn by themselves.","استمع وردّد":"Listen and repeat","أدعية كل يوم":"Everyday duas","شاهد وتعلّم":"Watch and learn","شهادات وأوراق طباعة":"Certificates and printables","راسلنا":"Message us",
  "→ الرئيسية":"→ Home","القصص":"Stories","القرآن":"Quran","كل الأقسام":"All sections","الرئيسية":"Home","الألعاب":"Games"});
 /* ---------- routing ---------- */
+/* ---------- progress report ---------- */
+const LOG={get(){try{return JSON.parse(localStorage.getItem('st-log')||'{}')}catch(e){return{}}},put(o){try{const k=Object.keys(o).sort();k.slice(0,Math.max(0,k.length-40)).forEach(x=>delete o[x]);localStorage.setItem('st-log',JSON.stringify(o))}catch(e){}},
+  day(){return new Date().toLocaleDateString('en-CA')},add(f){const o=LOG.get(),d=LOG.day();o[d]=o[d]||{s:0,t:{}};f(o[d]);LOG.put(o)}};
+(()=>{const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+setInterval(()=>{if(document.visibilityState!=='visible')return;const tl=$('#tmLock');if(tl&&!tl.hidden)return;const pg=(location.hash||'#home').slice(1)||'home';if(pg==='parents')return;LOG.add(d=>{d.t[pg]=(d.t[pg]||0)+5})},5000);
+const nm=p=>{const a=document.querySelector(`nav .row a[href="#${p}"]`)||document.querySelector(`a[href="#${p}"]`);return a?a.textContent.trim():p};
+const mins=sec=>Math.round(sec/60);
+function draw(){const o=LOG.get(),days=[...Array(7)].map((_,i)=>{const t=new Date(Date.now()-(6-i)*864e5);return{k:t.toLocaleDateString('en-CA'),n:DN[t.getDay()]}});
+  const td=o[LOG.day()]||{s:0,t:{}},sum=d=>Object.values(d.t||{}).reduce((a,b)=>a+b,0);let ws=0,wt=0;const per={};
+  days.forEach(x=>{const d=o[x.k];if(!d)return;ws+=d.s||0;wt+=sum(d);for(const[p,v]of Object.entries(d.t||{}))per[p]=(per[p]||0)+v});
+  $('#rpK').innerHTML=`<div><b>${ar(td.s||0)}</b><span>نجوم اليوم</span></div><div><b>${ar(mins(sum(td)))}</b><span>دقائق اليوم</span></div><div><b>${ar(ws)}</b><span>نجوم الأسبوع</span></div><div><b>${ar(mins(wt))}</b><span>دقائق الأسبوع</span></div>`;
+  const mx=Math.max(1,...days.map(x=>(o[x.k]||{}).s||0));
+  $('#rpB').innerHTML=days.map(x=>{const v=(o[x.k]||{}).s||0;return`<div><em>${v?ar(v):''}</em><i style="height:${Math.max(3,v/mx*100)}%"></i>${x.n}</div>`}).join('');
+  const top=Object.entries(per).filter(([p])=>p!=='home').sort((a,b)=>b[1]-a[1]).slice(0,6),tm=Math.max(1,...top.map(x=>x[1]));
+  $('#rpT').innerHTML=top.length?top.map(([p,v])=>`<div><span>${esc(nm(p))}</span><i style="width:${Math.max(4,v/tm*100)}%"></i><small>${ar(Math.max(1,mins(v)))} د</small></div>`).join(''):'<small style="color:var(--mute)">لا يوجد نشاط مسجّل بعد. سيظهر هنا ما يتعلّمه طفلك.</small>'}
+$('#rpClr').onclick=()=>{if(!confirm('هل تريد مسح سجل التقدّم؟'))return;try{localStorage.removeItem('st-log')}catch(e){}draw()};
+addEventListener('hashchange',()=>{if(location.hash==='#parents')draw()});draw();window.repDraw=draw})();
+/* ---------- mother's voice ---------- */
+(()=>{const PH=['أحسنتَ يا حبيبي!','ما شاء الله عليك!','أنا فخورة بك!','بارك الله فيك!','رائع يا بطل!','أحبك يا صغيري!'];
+let db=null,urls={},rec=null,recI=-1,chunks=[],stopT;
+const open=()=>new Promise((res,rej)=>{if(db)return res(db);const r=indexedDB.open('st-mom',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error)});
+const tx=(m,f)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('v',m),st=t.objectStore('v'),q=f(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+async function load(){try{for(let i=0;i<PH.length;i++){const b=await tx('readonly',st=>st.get(i));if(urls[i]){URL.revokeObjectURL(urls[i]);delete urls[i]}if(b)urls[i]=URL.createObjectURL(b)}}catch(e){}apply();ui()}
+function apply(){PR.mom=[];for(const i in urls){const k='mom-'+i;AUD[k]=urls[i];REC.add(k);PR.mom.push([k,PH[i]])}window.MOM_ON=localStorage.getItem('st-mom')==='1'&&PR.mom.length>0}
+function ui(){$('#momL').innerHTML=PH.map((t,i)=>`<div class="momR"><span>${t}</span>${urls[i]?`<button data-p="${i}" aria-label="استمع">▶</button><button data-d="${i}" aria-label="احذف">🗑</button>`:''}<button class="rec${recI===i?' on':''}" data-r="${i}">${recI===i?'⏹ إيقاف':(urls[i]?'🎙️ أعيدي':'🎙️ سجّلي')}</button></div>`).join('');$('#momOn').checked=localStorage.getItem('st-mom')==='1'}
+async function start(i){const E=$('#momE');E.hidden=true;if(!navigator.mediaDevices||!window.MediaRecorder){E.textContent='المتصفح لا يدعم التسجيل. جرّبي Chrome أو Safari الحديث.';E.hidden=false;return}
+  try{const sm=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(sm);recI=i;rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    rec.onstop=async()=>{sm.getTracks().forEach(t=>t.stop());const b=new Blob(chunks,{type:rec.mimeType||'audio/webm'});const k=recI;recI=-1;rec=null;if(b.size>500){try{await tx('readwrite',st=>st.put(b,k))}catch(e){}if(!localStorage.getItem('st-mom'))try{localStorage.setItem('st-mom','1')}catch(e){};toast('تم حفظ التسجيل')}load()};
+    rec.start();ui();clearTimeout(stopT);stopT=setTimeout(()=>{if(rec&&rec.state==='recording')rec.stop()},6000)}catch(e){E.textContent='لم نتمكن من استخدام الميكروفون. اسمحي للموقع باستخدامه ثم حاولي مرة أخرى.';E.hidden=false;recI=-1;ui()}}
+$('#momL').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r!=null){if(rec&&rec.state==='recording'){rec.stop();return}start(+b.dataset.r)}
+  else if(b.dataset.p!=null)play('mom-'+b.dataset.p,'');
+  else if(b.dataset.d!=null){try{await tx('readwrite',st=>st.delete(+b.dataset.d))}catch(e){}const k='mom-'+b.dataset.d;delete AUD[k];REC.delete(k);load()}};
+$('#momOn').onchange=e=>{try{localStorage.setItem('st-mom',e.target.checked?'1':'0')}catch(x){}apply();if(e.target.checked&&!PR.mom.length)toast('سجّلي عبارة واحدة على الأقل')};
+ui();if(window.indexedDB)load()})();
 /* ---------- parenting tips ---------- */
 (()=>{const T=[["1f917", "الحضن والكلمة الطيبة", "احضن طفلك كل يوم وقل له إنك تحبه. الطفل الذي يشعر بالأمان يتعلّم أسرع ويثق بنفسه أكثر."], ["1f44d", "امدح الجهد لا النتيجة", "قل «أعجبني أنك حاولت وصبرت» بدل «أنت ذكي». مدح الجهد يعلّم الطفل ألّا يستسلم."], ["231a", "جلسات قصيرة", "انتباه طفل الروضة قصير؛ ١٠ إلى ١٥ دقيقة من التعلّم ثم استراحة أفضل من ساعة متواصلة."], ["1f4d6", "اقرأ معه كل ليلة", "قصة قصيرة قبل النوم تقوّي اللغة والخيال، وتصنع ذكرى جميلة بينكما."], ["1f4f2", "الشاشة مع رفيق", "اجلس مع طفلك وهو يستخدم الجهاز، واسأله عمّا يتعلّمه. المشاركة تجعل الشاشة وسيلة تعلّم لا عزلة."], ["1f6cc", "نوم كافٍ ومنتظم", "يحتاج طفل الروضة إلى نوم طويل كل ليلة. موعد ثابت للنوم يحسّن التركيز والمزاج في الصباح."], ["1f932", "القدوة قبل الكلام", "الطفل يقلّد ما يراه: صلاتك ودعاؤك وأسلوب كلامك أبلغ من أي نصيحة."], ["1f3a8", "دعه يرسم ويلعب", "اللعب والرسم ليسا مضيعة وقت؛ بهما يتعلّم الطفل الألوان والأشكال ويقوّي أصابعه للكتابة."], ["1f9e9", "اسأل ولا تُجِب فوراً", "إذا سأل طفلك سؤالاً، اسأله: «ما رأيك أنت؟». هذا ينمّي تفكيره وثقته بنفسه."], ["1f46a", "وقت للعائلة بلا أجهزة", "خصّصوا وقتاً يومياً بلا هواتف: طعام معاً أو لعبة أو حديث. هذا الوقت يقوّي الروابط."], ["2b50", "لوحة النجوم", "كافئ السلوك الجميل بنجمة على لوحة، ومع اكتمال النجوم يحصل على مكافأة بسيطة يحبها."], ["1f642", "الهدوء عند الخطأ", "حين يخطئ طفلك، صحّح بهدوء وبصوت منخفض. الصراخ يخيفه ولا يعلّمه."], ["1f37d", "آداب الطعام بالتدريج", "علّمه «بسم الله» والأكل باليمين و«الحمد لله» بعد الطعام، وكرّرها معه بلطف كل مرة."], ["1f496", "اختيارات صغيرة", "أعطِ طفلك خيارين: «القميص الأحمر أم الأزرق؟». الاختيار يعلّمه المسؤولية ويقلّل العناد."], ["1f4aa", "الاستقلال خطوة خطوة", "دعه يلبس حذاءه ويرتّب ألعابه بنفسه ولو أخذ وقتاً. الإنجاز الصغير يبني الثقة الكبيرة."], ["1f54c", "حب القرآن بالترغيب", "اجعل الحفظ وقتاً ممتعاً بالتشجيع والمكافأة، ولا تجعله عقاباً. السورة القصيرة تكفي في البداية."], ["1f3e1", "روتين يومي واضح", "الأطفال يرتاحون حين يعرفون ماذا سيحدث: وقت للعب، ووقت للتعلّم، ووقت للنوم."], ["1f9f8", "استمع لمشاعره", "إذا بكى أو غضب، قل له: «أفهم أنك حزين». تسمية المشاعر تعلّمه التعبير عنها بالكلام."], ["1f4da", "تعلّم من الحياة", "عدّ معه الدرجات، واسأله عن ألوان الفواكه في السوق. كل مكان فرصة للتعلّم."], ["1f60d", "وقت خاص له وحده", "عشر دقائق يومياً بانتباه كامل لطفلك وحده تملأ قلبه حباً وتقلّل السلوك المزعج."]];const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const today=Math.floor(Date.now()/864e5)%T.length;let i=today;
