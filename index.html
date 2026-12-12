@@ -691,7 +691,7 @@ function celebrate(w){const old=document.querySelector('.cele');if(old)old.remov
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);sfx('sparkle',.45);setTimeout(()=>c.remove(),3800)}
 /* praise phrases in the child voice: g = games, c = colouring/drawing, q = Quran/duas/stories (falls back to g) */
-const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['pr-g3','عمل ممتاز!'],['pr-g4','أنا فخور بك!'],['pr-g5','بارك الله فيك!']],next:[['pr-g6','هيّا للتالي!']],c:[['pr-c1','تلوينك جميل!'],['pr-c2','ما أجمل رسمتك!'],['pr-c3','ألوانك رائعة!'],['pr-c4','لوحة جميلة!'],['pr-c5','ما شاء الله!']],cx:[['pr-c6','مثل الصورة تماماً!']],q:[]};
+const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['pr-g3','عمل ممتاز!'],['pr-g4','أنا فخور بك!'],['pr-g5','بارك الله فيك!'],['pr-q4','اختيار رائع!']],next:[['pr-g6','هيّا للتالي!']],c:[['pr-c1','تلوينك جميل!'],['pr-c2','ما أجمل رسمتك!'],['pr-c3','ألوانك رائعة!'],['pr-c4','لوحة جميلة!'],['pr-c5','ما شاء الله!']],cx:[['pr-c6','مثل الصورة تماماً!']],q:[['pr-q1','تلاوة جميلة!'],['pr-q2','من أهل القرآن!'],['pr-q3','حفظك الله!']],good:[['pr-q5','تصرّف جميل!']],st:[['pr-q6','تصبحون على خير!']]};
 Object.values(PR).flat().forEach(x=>REC.add(x[0]));let prLast=null;
 function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);return x[1]}
 let player=null;const AV='21';
@@ -1525,7 +1525,7 @@ const STORIES=[{id:'cat',t:'سمسوم والقطة الجائعة',cover:'1f408
  p1:{bg:'day',n:1,txt:'في يومٍ مشمس، خرج سمسوم يلعب بالكرة في الحديقة.',a:[{i:'2600',x:5,y:64,h:24,an:'spin',s:'sfx:sparkle'},{i:'1f333',x:70,y:16,h:56,an:'wiggle',s:'sfx:pop'},{i:S,x:36,y:10,h:72,an:'jump',s:'sfx:pop',say:'هيّا نلعب!'},{i:'26bd',x:20,y:10,h:15,an:'bounce',s:'sfx:pop'},{i:'1f98b',x:58,y:62,h:12,an:'fly',s:'sfx:sparkle'}],next:'p2'},
  p2:{bg:'day',n:2,txt:'فجأة سمع صوتاً ضعيفاً يأتي من خلف الشجرة: مياو… مياو…',a:[{i:'1f333',x:62,y:16,h:58,an:'wiggle',s:'sfx:pop'},{i:'1f408',x:80,y:12,h:16,an:'wiggle',s:'as-cat',say:'مياو…'},{i:S,x:24,y:10,h:72,an:'look',s:'sfx:pop',say:'ما هذا الصوت؟'},{i:'26bd',x:10,y:10,h:13,an:'bounce',s:'sfx:pop'}],next:'p3'},
  p3:{bg:'day',n:3,txt:'وجد سمسوم قطةً صغيرة جائعة، تنظر إليه بعينين حزينتين.',a:[{i:S,x:18,y:10,h:72,an:'look',s:'sfx:pop',say:'مسكينة!'},{i:'1f63f',x:56,y:12,h:30,an:'wiggle',s:'as-cat',say:'أنا جائعة…'},{i:'1f43e',x:82,y:8,h:10,an:'wiggle',s:'sfx:pop'}],next:'p4'},
- p4:{bg:'day',n:4,txt:'ماذا يفعل سمسوم؟ اختر أنت!',a:[{i:S,x:20,y:10,h:72,an:'look',s:'sfx:pop',say:'ماذا أفعل؟'},{i:'1f63f',x:60,y:12,h:28,an:'wiggle',s:'as-cat'}],choice:[{t:'يُحضر لها طعاماً وماءً',i:['1f41f','1f95b'],go:'a1'},{t:'يكمل اللعب بالكرة',i:['26bd'],go:'b1'}]},
+ p4:{bg:'day',n:4,txt:'ماذا يفعل سمسوم؟ اختر أنت!',a:[{i:S,x:20,y:10,h:72,an:'look',s:'sfx:pop',say:'ماذا أفعل؟'},{i:'1f63f',x:60,y:12,h:28,an:'wiggle',s:'as-cat'}],choice:[{t:'يُحضر لها طعاماً وماءً',i:['1f41f','1f95b'],go:'a1',good:1},{t:'يكمل اللعب بالكرة',i:['26bd'],go:'b1'}]},
  b1:{bg:'day',n:5,txt:'لعب سمسوم بالكرة، لكنّه لم يكن سعيداً… فالقطة ما زالت تقول: مياو.',a:[{i:S,x:30,y:10,h:72,an:'look',s:'sfx:pop',say:'لستُ سعيداً…'},{i:'26bd',x:52,y:10,h:14,an:'bounce',s:'sfx:pop'},{i:'1f63f',x:80,y:12,h:20,an:'wiggle',s:'as-cat',say:'مياو…'}],next:'b2'},
  b2:{bg:'day',n:6,txt:'توقّف سمسوم وقال: «القطة جائعة! سأساعدها، فالله يحبّ الرحماء».',a:[{i:S,x:30,y:10,h:72,an:'jump',s:'sfx:sparkle',say:'سأساعدكِ!'},{i:'1f63f',x:66,y:12,h:26,an:'wiggle',s:'as-cat'}],next:'a1'},
  a1:{bg:'room',n:7,txt:'ركض سمسوم إلى البيت، وأحضر للقطة سمكةً وصحن حليب.',a:[{i:S,x:16,y:8,h:74,an:'jump',s:'sfx:pop',say:'هذا لكِ!'},{i:'1f41f',x:52,y:10,h:16,an:'wiggle',s:'sfx:pop'},{i:'1f95b',x:66,y:10,h:20,an:'wiggle',s:'sfx:ding'},{i:'1f963',x:44,y:6,h:12,an:'wiggle',s:'sfx:pop'}],next:'a2'},
@@ -1542,7 +1542,7 @@ const STORIES=[{id:'cat',t:'سمسوم والقطة الجائعة',cover:'1f408
  p4:{bg:'night',n:4,txt:'تعلّم سمسوم وتوتة أن حفظ السُّوَر القِصار يُنير القلب، ويجلب الحفظ والبركة من الله في كل وقت.',a:[{i:'1f319',x:78,y:66,h:22,an:'spin',s:'sfx:sparkle'},{i:S,x:18,y:8,h:68,an:'jump',s:'sfx:pop',say:'القرآن نور'},{i:TT,x:54,y:8,h:66,an:'jump',s:'sfx:pop',say:'ونحفظه كل يوم',flip:1},{i:'1f4d6',x:38,y:56,h:14,an:'float',s:'sfx:ding',idle:1},{i:'2728',x:10,y:60,h:11,an:'float',s:'sfx:sparkle',idle:1}],end:true}}}];
 ADD('story').forEach(x=>{try{if(x&&x.p&&x.start)STORIES.push(x)}catch(e){}});
 STORIES.forEach(x=>(x.rec||[]).forEach(k=>REC.add(`st-${x.id}-${k}`)));
-const src=i=>/\//.test(i)?i:`img/${i}.svg`;let ST=null,PG=null,hist=[];
+const src=i=>/\//.test(i)?i:`img/${i}.svg`;let ST=null,PG=null,hist=[],c0=null;
 $('#stList').innerHTML=STORIES.map((s,k)=>`<button class="stc" data-s="${k}"><img src="${src(s.cover)}" alt="">${esc(s.t)}<small>${esc(s.sub||'')}</small></button>`).join('')+
   `<div class="stc soon"><img src="img/1f6cc.svg" alt="">قصص جديدة قريباً<small>إن شاء الله</small></div>`;
 $('#stList').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sfx('click',.4);openStory(+b.dataset.s)};
@@ -1561,15 +1561,15 @@ function go(id,back){const p=ST.p[id];if(!p)return;if(!back&&PG)hist.push(PG);PG
   const N=Math.max(...Object.values(ST.p).map(q=>q.n||0));$('#stDots').innerHTML=Array.from({length:N},(_,k)=>`<i class="${k<(p.n||0)?'on':''}"></i>`).join('');
   const c=$('#stCtl');
   if(p.choice){c.innerHTML=`<div class="stch">${p.choice.map((o,k)=>`<button data-c="${k}"><span>${o.i.map(i=>`<img src="${src(i)}" alt="">`).join('')}</span>${esc(o.t)}</button>`).join('')}</div><div class="stnav">${hist.length?'<button class="btn" data-b>→ السابق</button>':''}</div>`}
-  else if(p.end){c.innerHTML=`<div class="stend"><button class="stdua" id="stDua"><b>🤲 دعاء النوم</b><span>بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</span></button><div class="stnav"><button class="btn main" data-again>🔁 اقرأها مرة أخرى</button>${Object.values(ST.p).some(q=>q.choice)?'<button class="btn" data-other>🔀 اختر نهاية أخرى</button>':''}<button class="btn" data-list>📚 كل القصص</button></div></div>`;if(!REC.has(key))setTimeout(()=>celebrate(praise('q')),500)}
+  else if(p.end){c.innerHTML=`<div class="stend"><button class="stdua" id="stDua"><b>🤲 دعاء النوم</b><span>بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</span></button><div class="stnav"><button class="btn main" data-again>🔁 اقرأها مرة أخرى</button>${Object.values(ST.p).some(q=>q.choice)?'<button class="btn" data-other>🔀 اختر نهاية أخرى</button>':''}<button class="btn" data-list>📚 كل القصص</button></div></div>`;if(!REC.has(key))setTimeout(()=>celebrate(praise('st')),500)}
   else c.innerHTML=`<div class="stnav">${hist.length?'<button class="btn" data-b>→ السابق</button>':''}<button class="btn main" data-n>التالي ←</button></div>`;
-  if(REC.has(key))setTimeout(()=>{if(PG!==id)return;play(key,'');const pl=player;if(p.end&&pl)pl.addEventListener('ended',()=>{if(PG===id&&player===pl)celebrate(praise('q'))})},400)}
+  if(REC.has(key))setTimeout(()=>{if(PG!==id)return;play(key,'');const pl=player;if(p.end&&pl)pl.addEventListener('ended',()=>{if(PG===id&&player===pl)celebrate(praise('st'))})},400)}
 $('#stStage').onclick=e=>{const b=e.target.closest('.act');if(!b)return;const a=ST.p[PG].a[+b.dataset.k];b.classList.remove('hint');
   if(!a.idle){b.classList.remove(a.an);void b.offsetWidth;b.classList.add(a.an);setTimeout(()=>b.classList.remove(a.an),1500)}if(a.say){const who=a.i===TT;setTimeout(()=>kid(a.say,who),a.s&&!a.s.startsWith('sfx:')?900:250)}snd(a.s);
   if(a.say){const st=$('#stStage');st.querySelectorAll('.bub').forEach(x=>x.remove());const r=b.getBoundingClientRect(),o=st.getBoundingClientRect(),d=document.createElement('div');d.className='bub';d.textContent=a.say;
     d.style.left=Math.min(88,Math.max(12,(r.left+r.width/2-o.left)/o.width*100))+'%';d.style.top=Math.max(14,(r.top-o.top)/o.height*100)+'%';st.appendChild(d);setTimeout(()=>d.remove(),1800)}};
 $('#stCtl').onclick=e=>{const p=ST.p[PG];const t=e.target.closest('button');if(!t)return;sfx('click',.4);
-  if(t.dataset.c!=null){go(p.choice[+t.dataset.c].go);return}
+  if(t.dataset.c!=null){const o=p.choice[+t.dataset.c];if(o.good){stStop();celebrate(praise('good'));c0=PG;setTimeout(()=>{if(PG===c0)go(o.go)},2600)}else go(o.go);return}
   if(t.hasAttribute('data-n'))go(p.next);else if(t.hasAttribute('data-b')){const prev=hist.pop();if(prev)go(prev,true)}
   else if(t.hasAttribute('data-again')){hist=[];PG=null;go(ST.start)}else if(t.hasAttribute('data-other')){const ch=Object.keys(ST.p).find(k=>ST.p[k].choice);hist=[];PG=null;go(ch)}
   else if(t.hasAttribute('data-list'))closeStory();else if(t.id==='stDua'||t.closest('#stDua')){if(REC.has('d-3'))play('d-3','');else toast('الدعاء بصوت المعلّم سيُضاف قريباً')}};
