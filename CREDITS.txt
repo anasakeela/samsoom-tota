@@ -1,0 +1,6 @@
+Third-party assets used in this site
+
+- 3D icons in img/*.svg: Microsoft Fluent Emoji — MIT License
+  Copyright (c) Microsoft Corporation. https://github.com/microsoft/fluentui-emoji
+- Font: Rubik — SIL Open Font License 1.1
+- jsPDF — MIT License
