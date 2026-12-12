@@ -301,7 +301,9 @@ section[hidden]{display:none}
 .thumbs button[aria-pressed=true]{border-color:var(--acc)}
 .thumbs svg{width:100%;height:auto;display:block}
 .cbook{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start}
-.cbook .paper svg{width:100%;height:auto;display:block}
+.cbook .paper svg,.cbook .paper canvas{width:100%;height:auto;display:block}
+.cbook .paper canvas{cursor:pointer;touch-action:manipulation}
+#thumbs img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 .cbook .r{cursor:pointer}
 .side{display:flex;flex-direction:column;gap:10px}
 .side .pal{display:flex;flex-wrap:wrap;gap:8px}
@@ -934,15 +936,29 @@ const TPL=[
 ];
 const tplSvg=(i,w='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" ${w}><rect width="300" height="300" fill="#fff"/><g stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${TPL[i][1]}</g></svg>`;
 let cur=0,fill='#e53935',pu=[];
-$('#thumbs').innerHTML=TPL.map((t,i)=>`<button data-t="${i}" aria-pressed="${i===0}" aria-label="${t[0]}">${tplSvg(i)}</button>`).join('');
-$('#thumbs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;cur=+b.dataset.t;$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadTpl()};
-function loadTpl(){$('#pBox').innerHTML=tplSvg(cur);pu=[]}loadTpl();
+/* pages added from the admin panel: tap to fill on a canvas */
+const PIMG=ADD('clr').filter(c=>c&&c.img);let curI=-1,pcv=null;
+$('#thumbs').innerHTML=TPL.map((t,i)=>`<button data-t="${i}" aria-pressed="${i===0}" aria-label="${t[0]}">${tplSvg(i)}</button>`).join('')+PIMG.map((c,k)=>`<button data-m="${k}" aria-pressed="false" aria-label="${esc(c.name||'صفحة تلوين')}"><img src="${esc(c.img)}" alt="" loading="lazy"></button>`).join('');
+$('#thumbs').onclick=e=>{const b=e.target.closest('[data-t],[data-m]');if(!b)return;if(b.dataset.m!=null)curI=+b.dataset.m;else{curI=-1;cur=+b.dataset.t}$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadTpl()};
+function loadTpl(){pu=[];if(curI<0){pcv=null;$('#pBox').innerHTML=tplSvg(cur);return}
+  const box=$('#pBox'),im=new Image(),want=curI;box.innerHTML='<p class="lead" style="text-align:center;padding:40px 0">⏳</p>';
+  im.onload=()=>{if(want!==curI)return;const k=Math.min(1,1100/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
+    const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data;
+    for(let i=0;i<p.length;i+=4){const v=(.3*p[i]+.59*p[i+1]+.11*p[i+2])<170?0:255;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255}x.putImageData(d,0,0);pcv=c;box.innerHTML='';box.appendChild(c)};
+  im.onerror=()=>{box.innerHTML='<p class="lead" style="text-align:center;padding:40px 0">تعذّر تحميل الصورة</p>'};im.src=PIMG[curI].img}
+function pFill(c,X,Y,hex){const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height,d=x.getImageData(0,0,W,H),u=new Uint32Array(d.data.buffer);
+  const n=parseInt(hex.slice(1),16),col=(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0,i0=Y*W+X,t=u[i0];if(t===col||t===0xff000000)return false;
+  const before=x.getImageData(0,0,W,H),st=[i0];while(st.length){let i=st.pop();if(u[i]!==t)continue;let a=i%W,y=(i-a)/W,l=a,r=a;
+    while(l>0&&u[y*W+l-1]===t)l--;while(r<W-1&&u[y*W+r+1]===t)r++;
+    for(let q=l;q<=r;q++){u[y*W+q]=col;if(y>0&&u[(y-1)*W+q]===t)st.push((y-1)*W+q);if(y<H-1&&u[(y+1)*W+q]===t)st.push((y+1)*W+q)}}
+  x.putImageData(d,0,0);pu.push(before);if(pu.length>25)pu.shift();return true}
+loadTpl();
 $('#pPal').innerHTML=PAL.map(c=>`<button class="sw" style="background:${c}" data-c="${c}" aria-pressed="${c===fill}" aria-label="لون"></button>`).join('');
 $('#pPal').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;fill=b.dataset.c;$$('#pPal .sw').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('#pBox').onclick=e=>{const r=e.target.closest('.r');if(!r)return;pu.push([r,r.getAttribute('fill')]);r.setAttribute('fill',fill)};
-$('#pUndo').onclick=()=>{const u=pu.pop();if(u)u[0].setAttribute('fill',u[1])};
+$('#pBox').onclick=e=>{if(pcv&&e.target===pcv){const b=pcv.getBoundingClientRect(),X=Math.floor((e.clientX-b.left)*pcv.width/b.width),Y=Math.floor((e.clientY-b.top)*pcv.height/b.height);if(X>=0&&Y>=0&&X<pcv.width&&Y<pcv.height&&pFill(pcv,X,Y,fill))sfx('pop',.3);return}const r=e.target.closest('.r');if(!r)return;pu.push([r,r.getAttribute('fill')]);r.setAttribute('fill',fill)};
+$('#pUndo').onclick=()=>{const u=pu.pop();if(!u)return;if(u instanceof ImageData){if(pcv)pcv.getContext('2d').putImageData(u,0,0)}else u[0].setAttribute('fill',u[1])};
 $('#pClear').onclick=loadTpl;
-$('#pSave').onclick=async()=>{const s=$('#pBox svg').outerHTML;celebrate(praise());savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
+$('#pSave').onclick=async()=>{if(pcv){celebrate(praise());savePng(pcv,`تلوين ${PIMG[curI].name||'صفحتي'}.png`);return}const s=$('#pBox svg').outerHTML;celebrate(praise());savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
 
 /* ---------- parents ---------- */
 const CLR=ADD('clr').filter(c=>c&&c.img),PGL=[...TPL.map((t,i)=>({n:t[0],i})).filter(o=>!RM('clr',o.i)),...CLR.map(c=>({n:c.name||'صفحة تلوين',src:c.img}))];
