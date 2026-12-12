@@ -640,6 +640,7 @@ footer a{color:inherit}
 #printCert{display:none}
 .cele{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cele .msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.2);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffffff0;border:5px solid #ffd23f;border-radius:44px;padding:18px 40px 22px;box-shadow:0 12px 0 #0002,0 0 0 12px #ffffff80;animation:celePop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
+.cele .msg b.long{font-size:clamp(46px,10vw,84px);white-space:nowrap}
 .cele .msg b{font-size:clamp(70px,16vw,130px);line-height:1;font-weight:800;color:#ff6b35;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 6px 0 #0002,0 0 30px #fff}
 .cele .msg .ic{display:flex;gap:10px}.cele .msg .ic img{width:clamp(70px,14vw,110px);height:auto;animation:celeBob .6s ease-in-out infinite alternate}
 .cele .msg .ic img:nth-child(2){animation-delay:.3s}
@@ -683,13 +684,16 @@ function oops(card,en){const o=document.querySelector('.oops');if(o)o.remove();c
   const d=document.createElement('div');d.className='oops';d.innerHTML=`<div class="ic"><img src="img/1f494.svg" alt=""><img src="img/1f620.svg" alt=""></div><b>${en?'Try again':'حاول مرة أخرى'}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
 function celebrate(w){const old=document.querySelector('.cele');if(old)old.remove();const c=document.createElement('div');c.className='cele';const R=(a,b)=>a+Math.random()*(b-a);
   const rai=w.startsWith('رائع'),ic=rai?['1f339','2764']:['1f44d','2b50'],fl=rai?['2764','1f339','1f496','1f337']:['1f44d','2b50','1f31f','1f3c6'];
-  let h=`<div class="msg"><b>${w}</b><div class="ic">${ic.map(x=>`<img src="img/${x}.svg" alt="">`).join('')}</div></div>`;
+  let h=`<div class="msg"><b class="${w.length>8?'long':''}">${w}</b><div class="ic">${ic.map(x=>`<img src="img/${x}.svg" alt="">`).join('')}</div></div>`;
   for(let i=0;i<9;i++)h+=`<div class="bal" style="left:${R(2,90)}%;--w:${R(60,95)}px;--d:${R(2.4,3.4)}s;--dl:${R(0,.5)}s;--h:${[0,35,95,160,210,280,320][i%7]}deg"><img src="img/1f388.svg" alt=""></div>`;
   for(let i=0;i<8;i++)h+=`<img class="fly" src="img/${fl[i%fl.length]}.svg" alt="" style="left:${R(5,90)}%;--w:${R(34,56)}px;--d:${R(2,3)}s;--dl:${R(.1,.8)}s">`;
   const cols=['#ff6b35','#fdd835','#43a047','#1e88e5','#e53935','#f06292','#8e24aa','#1fb5a6'];
   for(let i=0;i<46;i++){const a=R(0,Math.PI*2),d=R(140,420);h+=`<i class="cf" style="--c:${cols[i%8]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+R(60,200)}px;--r:${Math.floor(R(-540,540))}deg;--d:${R(1.1,1.9)}s"></i>`}
   c.innerHTML=h;document.body.appendChild(c);sfx('sparkle',.45);setTimeout(()=>c.remove(),3800)}
-let prN=0;function praise(){const m=prN++%2===0;play(m?'w-mumtaz':'w-rai3',m?'ممتاز':'رائع');return m?'ممتاز!':'رائع!'}
+/* praise phrases in the child voice: g = games, c = colouring/drawing, q = Quran/duas/stories (falls back to g) */
+const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['pr-g3','عمل ممتاز!'],['pr-g4','أنا فخور بك!'],['pr-g5','بارك الله فيك!']],next:[['pr-g6','هيّا للتالي!']],c:[],q:[]};
+Object.values(PR).flat().forEach(x=>REC.add(x[0]));let prLast=null;
+function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);return x[1]}
 let player=null;const AV='21';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
@@ -757,7 +761,7 @@ function newQ(speak){const all=MODES[mode][1],[f,t]=rget(),inR=all.slice(f,t+1);
   if(others.length<3)others.push(...shuf(all.filter(x=>!inR.includes(x))).slice(0,3-others.length));const pool=shuf([ans,...others]);locked=false;
   $('#opts').innerHTML=pool.map((p,i)=>`<button class="c" data-i="${i}">${p.h}</button>`).join('');$('#opts').pool=pool;if(speak)ask()}
 $('#opts').onclick=e=>{const c=e.target.closest('.c');if(!c||locked)return;const p=$('#opts').pool[c.dataset.i];
-  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise());setTimeout(()=>newQ(true),2600)}
+  if(p===ans){locked=true;c.classList.add('yes');stars++;$('#qStars').textContent='النجوم: '+stars;celebrate(praise('next'));setTimeout(()=>newQ(true),2600)}
   else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');oops(c,ans.l==='en');sfx('wrong',.5);say(ans.l==='en'?'Try again':'حاول مرة أخرى',ans.l)}};
 $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);rngUI();newQ(false);
 addEventListener('hashchange',()=>{if(location.hash==='#play'&&GAME==='listen')setTimeout(ask,450)});
@@ -816,7 +820,7 @@ function newHouse(){const idx=shuf(arPool()).slice(0,3);hAns=idx[Math.floor(Math
 $('#hNew').onclick=newHouse;
 /* ---------- more games: pattern, count, big/small, memory ---------- */
 const GF=['1f34e','1f34c','1f347','1f34a','1f353','1f352','1f34b','1f349'],GA=ANI.map((a,i)=>i).filter(i=>!RM('ani',i));
-const gStar={};const win=(k,fn)=>{gStar[k]=(gStar[k]||0)+1;$('#'+k+'Stars').textContent='النجوم: '+gStar[k];celebrate(praise());setTimeout(fn,2600)};
+const gStar={};const win=(k,fn)=>{gStar[k]=(gStar[k]||0)+1;$('#'+k+'Stars').textContent='النجوم: '+gStar[k];celebrate(praise('next'));setTimeout(fn,2600)};
 const bad=(b,en)=>{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');oops(b,en);sfx('wrong',.5)};
 function newPat(){const pool=shuf(Math.random()<.5?GF:ANI.map(a=>a[2])),U=shuf([[0,1],[0,1,2],[0,0,1],[0,1,1]])[0],it=pool.slice(0,3),len=U.length*2+ (U.length===2?2:1);
   const seq=[...Array(len)].map((_,i)=>it[U[i%U.length]]),ans=seq.pop();
@@ -976,7 +980,7 @@ $('#dUndo').onclick=()=>{const d=undo.pop();if(d)cx.putImageData(d,0,0)};
 $('#dClear').onclick=()=>{snap();blank()};
 function bgImage(src){snap();blank();const r=Math.min(cv.width/src.width,cv.height/src.height),w=src.width*r,h=src.height*r;cx.drawImage(src,(cv.width-w)/2,(cv.height-h)/2,w,h)}
 $('#dBg').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>bgImage(img);img.src=URL.createObjectURL(f);e.target.value=''};
-$('#dSave').onclick=()=>{celebrate(praise());savePng(cv,'رسمتي.png')};
+$('#dSave').onclick=()=>{celebrate(praise('c'));savePng(cv,'رسمتي.png')};
 
 /* ---------- colouring book ---------- */
 const R='class="r" fill="#fff"';
@@ -1038,7 +1042,7 @@ $('#pExImg').onclick=e=>{if(!picking){$('#pPick').click();return}const im=e.targ
 $('#pBox').onclick=e=>{if(picking){if(pcv&&e.target===pcv){pickAt(pcv,e,pcv.width,pcv.height)}else{const r=e.target.closest('.r');if(r){const v=r.getAttribute('fill');if(/^#/.test(v)){setFill(v);pickOff();toast('أخذت اللون ✔️')}}}return}if(pcv&&e.target===pcv){const b=pcv.getBoundingClientRect(),X=Math.floor((e.clientX-b.left)*pcv.width/b.width),Y=Math.floor((e.clientY-b.top)*pcv.height/b.height);if(X>=0&&Y>=0&&X<pcv.width&&Y<pcv.height&&pFill(pcv,X,Y,fill))sfx('pop',.3);return}const r=e.target.closest('.r');if(!r)return;pu.push([r,r.getAttribute('fill')]);r.setAttribute('fill',fill)};
 $('#pUndo').onclick=()=>{const u=pu.pop();if(!u)return;if(u instanceof ImageData){if(pcv)pcv.getContext('2d').putImageData(u,0,0)}else u[0].setAttribute('fill',u[1])};
 $('#pClear').onclick=loadTpl;
-$('#pSave').onclick=async()=>{if(pcv){celebrate(praise());savePng(pcv,`تلوين ${PIMG[curI].name||'صفحتي'}.png`);return}const s=$('#pBox svg').outerHTML;celebrate(praise());savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
+$('#pSave').onclick=async()=>{if(pcv){celebrate(praise('c'));savePng(pcv,`تلوين ${PIMG[curI].name||'صفحتي'}.png`);return}const s=$('#pBox svg').outerHTML;celebrate(praise('c'));savePng(await svgToCanvas(s),`تلوين ${TPL[cur][0]}.png`)};
 
 /* ---------- parents ---------- */
 const CLR=ADD('clr').filter(c=>c&&c.img),PGL=[...TPL.map((t,i)=>({n:t[0],i})).filter(o=>!RM('clr',o.i)),...CLR.map(c=>({n:c.name||'صفحة تلوين',src:c.img,ex:c.ex}))];
@@ -1112,7 +1116,7 @@ async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qT
       const d=await qPlayKey(`q-${id}-${n}`,run);if(run!==qRun)return;
       if(talk&&d){if(el){el.classList.remove('on');el.classList.add('you')}qSay('🗣️ دورك! ردِّد الآية',true);await qWait(d*1000+600,run,true)}
       else await qWait(600,run)}}
-  if(run===qRun){qStopAll();celebrate(praise())}}
+  if(run===qRun){qStopAll();celebrate(praise('q'))}}
 $('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;const k=`q-${SUR[qs][0]}-${a.dataset.n}`;if(!REC.has(k)){toast('التلاوة بصوت المعلّم ستُضاف قريباً');return}qAyat([+a.dataset.n])};
 $('#qFrom').onchange=$('#qTo').onchange=()=>{qStopAll();qRngUI()};
 $('#qAll').onclick=()=>{const id=SUR[qs][0],[qf,qt]=qRng(),qFull=qf===1&&qt===SUR[qs][2].length;
@@ -1557,9 +1561,9 @@ function go(id,back){const p=ST.p[id];if(!p)return;if(!back&&PG)hist.push(PG);PG
   const N=Math.max(...Object.values(ST.p).map(q=>q.n||0));$('#stDots').innerHTML=Array.from({length:N},(_,k)=>`<i class="${k<(p.n||0)?'on':''}"></i>`).join('');
   const c=$('#stCtl');
   if(p.choice){c.innerHTML=`<div class="stch">${p.choice.map((o,k)=>`<button data-c="${k}"><span>${o.i.map(i=>`<img src="${src(i)}" alt="">`).join('')}</span>${esc(o.t)}</button>`).join('')}</div><div class="stnav">${hist.length?'<button class="btn" data-b>→ السابق</button>':''}</div>`}
-  else if(p.end){c.innerHTML=`<div class="stend"><button class="stdua" id="stDua"><b>🤲 دعاء النوم</b><span>بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</span></button><div class="stnav"><button class="btn main" data-again>🔁 اقرأها مرة أخرى</button>${Object.values(ST.p).some(q=>q.choice)?'<button class="btn" data-other>🔀 اختر نهاية أخرى</button>':''}<button class="btn" data-list>📚 كل القصص</button></div></div>`;if(!REC.has(key))setTimeout(()=>celebrate(praise()),500)}
+  else if(p.end){c.innerHTML=`<div class="stend"><button class="stdua" id="stDua"><b>🤲 دعاء النوم</b><span>بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</span></button><div class="stnav"><button class="btn main" data-again>🔁 اقرأها مرة أخرى</button>${Object.values(ST.p).some(q=>q.choice)?'<button class="btn" data-other>🔀 اختر نهاية أخرى</button>':''}<button class="btn" data-list>📚 كل القصص</button></div></div>`;if(!REC.has(key))setTimeout(()=>celebrate(praise('q')),500)}
   else c.innerHTML=`<div class="stnav">${hist.length?'<button class="btn" data-b>→ السابق</button>':''}<button class="btn main" data-n>التالي ←</button></div>`;
-  if(REC.has(key))setTimeout(()=>{if(PG!==id)return;play(key,'');const pl=player;if(p.end&&pl)pl.addEventListener('ended',()=>{if(PG===id&&player===pl)celebrate(praise())})},400)}
+  if(REC.has(key))setTimeout(()=>{if(PG!==id)return;play(key,'');const pl=player;if(p.end&&pl)pl.addEventListener('ended',()=>{if(PG===id&&player===pl)celebrate(praise('q'))})},400)}
 $('#stStage').onclick=e=>{const b=e.target.closest('.act');if(!b)return;const a=ST.p[PG].a[+b.dataset.k];b.classList.remove('hint');
   if(!a.idle){b.classList.remove(a.an);void b.offsetWidth;b.classList.add(a.an);setTimeout(()=>b.classList.remove(a.an),1500)}if(a.say){const who=a.i===TT;setTimeout(()=>kid(a.say,who),a.s&&!a.s.startsWith('sfx:')?900:250)}snd(a.s);
   if(a.say){const st=$('#stStage');st.querySelectorAll('.bub').forEach(x=>x.remove());const r=b.getBoundingClientRect(),o=st.getBoundingClientRect(),d=document.createElement('div');d.className='bub';d.textContent=a.say;
