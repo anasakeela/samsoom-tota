@@ -157,7 +157,7 @@ section[hidden]{display:none}
 <div class="hhero">
 <div class="htxt"><span class="hi">أهلاً يا بطل!</span><h2>جاهز لنتعلّم شيئاً رائعاً اليوم؟</h2>
 <div class="hbtns"><a class="btn main big" href="#ar">ابدأ التعلّم</a><a class="btn big" href="#stories">قصة قبل النوم</a></div></div>
-<div class="hpair"><div class="hin"><img src="img/pair-stand.webp" alt="سمسوم وتوتة" width="874" height="900"><span class="hb s">أنا سمسوم</span><span class="hb t">وأنا توتة</span></div></div>
+<div class="hpair"><div class="hin"><img src="img/pair-stand.webp" alt="سمسوم وتوتة" width="887" height="900"><span class="hb s">أنا سمسوم</span><span class="hb t">وأنا توتة</span></div></div>
 </div>
 <div class="quick">
 <a href="#ar" style="--c:#FF7A45"><span class="qi"><b>أ</b></span>الحروف</a>
@@ -920,6 +920,9 @@ h1,h2,h3,.sub,.grp,.goal b,.cont b,.w .wt b,.top h1,#splash b,.wban h2,.htxt h2{
 .lead,.w .wt small,p{font-family:Rubik,sans-serif;font-weight:400}
 .btn,.gt,.tbar a,.tbar button,nav a{font-family:Rubik,sans-serif;font-weight:500}
 .btn.main,.btn.big{font-weight:700}
+/* 3D icons sit on a soft dark shadow */
+img[src^="img/"][src$=".svg"]{filter:drop-shadow(0 6px 5px rgb(40 25 90/.30))}
+.cele .bal img{filter:hue-rotate(var(--h)) saturate(1.4) brightness(1.15) drop-shadow(0 4px 4px #0002)}
 /* lists inside pages */
 .pc,.vthumb,.duac,#duaG>*,.month{box-shadow:var(--sh2);border:0}
 .bento .w.wide{grid-column:span 2}.bento.three .w:not(.big){grid-column:span 2}
