@@ -82,6 +82,7 @@ nav a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var
 <a href="#play"><i style="background:#43a047"></i>الألعاب</a>
 <a href="#draw"><i style="background:#1e88e5"></i>ارسم</a>
 <a href="#paint"><i style="background:#f06292"></i>لوّن</a>
+<a href="#stories"><i style="background:#3949ab"></i>قصص قبل النوم</a>
 <a href="#quran"><i style="background:#2e7d32"></i>قصار السور</a>
 <a href="#duas"><i style="background:#00897b"></i>الأدعية</a>
 <a href="#videos"><i style="background:#c62828"></i>فيديوهات</a>
@@ -165,6 +166,7 @@ section[hidden]{display:none}
 <a href="#play" style="--c:#43a047"><img src="img/1f3ae.svg" alt="">الألعاب</a>
 <a href="#draw" style="--c:#0097a7"><img src="img/1f58d.svg" alt="">ارسم</a>
 <a href="#paint" style="--c:#d81b60"><img src="img/1f3a8.svg" alt="">لوّن</a>
+<a href="#stories" style="--c:#3949ab"><img src="img/1f319.svg" alt="">قصص قبل النوم</a>
 <a href="#quran" style="--c:#2e7d32"><img src="img/1f4d6.svg" alt="">قصار السور</a>
 <a href="#duas" style="--c:#00897b"><img src="img/1f932.svg" alt="">الأدعية</a>
 <a href="#videos" style="--c:#c62828"><img src="img/1f4fa.svg" alt="">فيديوهات</a>
@@ -382,6 +384,59 @@ section[hidden]{display:none}
 .qtools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .note{color:var(--mute);font-size:15px;margin-top:10px}
 </style>
+<style>
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.stc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:24px;border:0;background:linear-gradient(160deg,#283593,#5c6bc0);color:#fff;font:inherit;font-weight:800;font-size:20px;cursor:pointer;box-shadow:0 6px 0 #1a237e33}
+.stc img{width:96px;height:96px}.stc small{font-weight:600;font-size:14px;opacity:.85}
+.stc.soon{background:linear-gradient(160deg,#9e9e9e,#bdbdbd);cursor:default;opacity:.8}
+.strd[hidden],.stl[hidden]{display:none!important}
+.sthd{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;justify-content:space-between}.sthd h3{margin:0;font-size:clamp(20px,4.5vw,26px);flex:1 1 100%;order:-1;text-align:center}
+.sstage{position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;border:4px solid var(--line);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sstage.day{background:linear-gradient(#8fd3ff,#e3f6ff 70%)}.sstage.night{background:linear-gradient(#141c47,#3b4a8a)}.sstage.room{background:linear-gradient(#ffe7c4,#fff3e0 70%)}
+.sstage .gr{position:absolute;left:-5%;right:-5%;bottom:0;height:24%;border-radius:50% 50% 0 0/40% 40% 0 0}
+.sstage.day .gr{background:#8bc34a}.sstage.night .gr{background:#2e5d32}.sstage.room .gr{background:#c98b55;border-radius:0;left:0;right:0;height:22%}
+.sstage .win{position:absolute;right:8%;top:12%;width:20%;aspect-ratio:1;background:#8fd3ff;border:8px solid #fff;border-radius:12px;box-shadow:0 0 0 3px #c98b55}
+.sstage .st{position:absolute;color:#fff8c4;font-size:clamp(10px,2vw,18px);animation:twk 2s infinite alternate}
+@keyframes twk{to{opacity:.3}}
+.act{position:absolute;transform-origin:50% 100%;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.act img{height:100%;width:auto;display:block;pointer-events:none;filter:drop-shadow(0 4px 4px #0003)}
+.act.flip img{transform:scaleX(-1)}
+.act.hint::after{content:'';position:absolute;inset:-6%;border-radius:50%;border:4px solid #fff;opacity:0;animation:hint 1.6s 1.2s 3}
+@keyframes hint{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.25)}}
+.act.jump{animation:aJump .7s}@keyframes aJump{0%,100%{transform:translateY(0)}35%{transform:translateY(-22%) scaleY(1.04)}70%{transform:translateY(0) scaleY(.94)}}
+.act.wiggle{animation:aWig .7s}@keyframes aWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.act.spin{animation:aSpin 1s}@keyframes aSpin{to{transform:rotate(360deg)}}
+.act.bounce{animation:aBnc .8s}@keyframes aBnc{0%,100%{transform:translateY(0)}30%{transform:translateY(-60%)}55%{transform:translateY(0) scale(1.1,.85)}75%{transform:translateY(-20%)}}
+.act.fly{animation:aFly 1.4s}@keyframes aFly{0%,100%{transform:translate(0,0)}30%{transform:translate(-40%,-30%) rotate(-10deg)}65%{transform:translate(30%,-50%) rotate(10deg)}}
+.act.look{animation:aLook .9s}@keyframes aLook{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(-7deg) translateX(-4%)}}
+.act.float{animation:aFloat 2.4s infinite ease-in-out}@keyframes aFloat{50%{transform:translateY(-12%)}}
+.bub{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#1d2440;font-weight:800;font-size:clamp(13px,2.6vw,20px);padding:6px 14px;border-radius:18px;white-space:nowrap;box-shadow:0 4px 10px #0003;pointer-events:none;animation:bubIn .25s;z-index:3}
+.bub::after{content:'';position:absolute;bottom:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes bubIn{from{transform:translate(-50%,-80%) scale(.6);opacity:0}}
+.sttx{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 18px;margin-top:12px;font-size:clamp(20px,4.6vw,28px);font-weight:700;line-height:1.7;text-align:center;min-height:3.6em;display:flex;align-items:center;justify-content:center}
+.stnav{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.stnav .btn{font-size:20px;min-width:120px}
+.stch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.stch button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border-radius:22px;border:4px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:800;font-size:clamp(17px,3.8vw,22px);cursor:pointer}
+.stch button span{display:flex;gap:6px}.stch button img{width:clamp(48px,12vw,74px);height:auto}
+.stch button:hover{border-color:#5c6bc0}
+.stdots{display:flex;gap:6px;justify-content:center;margin-top:10px}.stdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.stdots i.on{background:#5c6bc0}
+.stend{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
+.stdua{background:linear-gradient(160deg,#283593,#3949ab);color:#fff;border-radius:22px;padding:14px 20px;text-align:center;border:0;font:inherit;cursor:pointer;width:100%}
+.stdua b{display:block;font-size:16px;opacity:.85}.stdua span{font-size:clamp(22px,5vw,30px);font-weight:800}
+</style>
+<section id="stories" class="band" hidden><div class="wrap">
+<h2>🌙 قصص قبل النوم</h2><p class="lead">اختر قصة، والمس الشخصيات لتتحرك وتتكلم، واختر أنت ماذا يحدث!</p>
+<div class="stl" id="stList"></div>
+<div class="strd" id="stRead" hidden>
+<div class="sthd"><button class="btn" id="stBack">→ كل القصص</button><h3 id="stTitle"></h3><button class="btn" id="stVoice" hidden>🔊 اسمع</button></div>
+<div class="sstage" id="stStage"></div>
+<div class="sttx" id="stText"></div>
+<div id="stCtl"></div>
+<div class="stdots" id="stDots"></div>
+</div>
+</div></section>
+
 <section id="quran" class="band" hidden><div class="wrap">
 <h2>قصار السور</h2><p class="lead">اختر السورة، واضغط على أي آية لتسمعها. اختر عدد التكرار، أو فعّل «ردِّد ورائي» للحفظ.</p>
 <div class="surs" id="surs"></div>
@@ -1458,8 +1513,57 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
   $('#wsPrint').onclick=()=>{let w=$('#printCert');if(!w){w=document.createElement('div');w.id='printCert';document.body.appendChild(w)}w.innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="">`;
     document.body.classList.add('printing','portrait');setTimeout(()=>{print();document.body.classList.remove('printing','portrait')},300)};
   addEventListener('hashchange',()=>{if(location.hash==='#parents')draw()});if(location.hash==='#parents')draw()})();
+/* ---------- bedtime stories ---------- */
+(()=>{const S='img/samsoom-full.webp',TT='img/tota-full.webp';
+const STORIES=[{id:'cat',t:'سمسوم والقطة الجائعة',cover:'1f408',sub:'عن الرحمة بالحيوان',start:'p1',p:{
+ p1:{bg:'day',n:1,txt:'في يومٍ مشمس، خرج سمسوم يلعب بالكرة في الحديقة.',a:[{i:'2600',x:5,y:64,h:24,an:'spin',s:'sfx:sparkle'},{i:'1f333',x:70,y:16,h:56,an:'wiggle',s:'sfx:pop'},{i:S,x:36,y:10,h:72,an:'jump',s:'sfx:pop',say:'هيّا نلعب!'},{i:'26bd',x:20,y:10,h:15,an:'bounce',s:'sfx:pop'},{i:'1f98b',x:58,y:62,h:12,an:'fly',s:'sfx:sparkle'}],next:'p2'},
+ p2:{bg:'day',n:2,txt:'فجأة سمع صوتاً ضعيفاً يأتي من خلف الشجرة: مياو… مياو…',a:[{i:'1f333',x:62,y:16,h:58,an:'wiggle',s:'sfx:pop'},{i:'1f408',x:80,y:12,h:16,an:'wiggle',s:'as-cat',say:'مياو…'},{i:S,x:24,y:10,h:72,an:'look',s:'sfx:pop',say:'ما هذا الصوت؟'},{i:'26bd',x:10,y:10,h:13,an:'bounce',s:'sfx:pop'}],next:'p3'},
+ p3:{bg:'day',n:3,txt:'وجد سمسوم قطةً صغيرة جائعة، تنظر إليه بعينين حزينتين.',a:[{i:S,x:18,y:10,h:72,an:'look',s:'sfx:pop',say:'مسكينة!'},{i:'1f63f',x:56,y:12,h:30,an:'wiggle',s:'as-cat',say:'أنا جائعة…'},{i:'1f43e',x:82,y:8,h:10,an:'wiggle',s:'sfx:pop'}],next:'p4'},
+ p4:{bg:'day',n:4,txt:'ماذا يفعل سمسوم؟ اختر أنت!',a:[{i:S,x:20,y:10,h:72,an:'look',s:'sfx:pop',say:'ماذا أفعل؟'},{i:'1f63f',x:60,y:12,h:28,an:'wiggle',s:'as-cat'}],choice:[{t:'يُحضر لها طعاماً وماءً',i:['1f41f','1f95b'],go:'a1'},{t:'يكمل اللعب بالكرة',i:['26bd'],go:'b1'}]},
+ b1:{bg:'day',n:5,txt:'لعب سمسوم بالكرة، لكنّه لم يكن سعيداً… فالقطة ما زالت تقول: مياو.',a:[{i:S,x:30,y:10,h:72,an:'look',s:'sfx:pop',say:'لستُ سعيداً…'},{i:'26bd',x:52,y:10,h:14,an:'bounce',s:'sfx:pop'},{i:'1f63f',x:80,y:12,h:20,an:'wiggle',s:'as-cat',say:'مياو…'}],next:'b2'},
+ b2:{bg:'day',n:6,txt:'توقّف سمسوم وقال: «القطة جائعة! سأساعدها، فالله يحبّ الرحماء».',a:[{i:S,x:30,y:10,h:72,an:'jump',s:'sfx:sparkle',say:'سأساعدكِ!'},{i:'1f63f',x:66,y:12,h:26,an:'wiggle',s:'as-cat'}],next:'a1'},
+ a1:{bg:'room',n:7,txt:'ركض سمسوم إلى البيت، وأحضر للقطة سمكةً وصحن حليب.',a:[{i:S,x:16,y:8,h:74,an:'jump',s:'sfx:pop',say:'هذا لكِ!'},{i:'1f41f',x:52,y:10,h:16,an:'wiggle',s:'sfx:pop'},{i:'1f95b',x:66,y:10,h:20,an:'wiggle',s:'sfx:ding'},{i:'1f963',x:44,y:6,h:12,an:'wiggle',s:'sfx:pop'}],next:'a2'},
+ a2:{bg:'day',n:8,txt:'أكلت القطة حتى شبعت، ثم صارت تقفز وتلعب مع سمسوم بفرح!',a:[{i:'1f63a',x:56,y:12,h:30,an:'jump',s:'as-cat',say:'شكراً يا سمسوم!'},{i:S,x:22,y:10,h:72,an:'jump',s:'sfx:sparkle',say:'يا سلام!'},{i:'1f496',x:47,y:58,h:12,an:'float',s:'sfx:sparkle',idle:1},{i:'1f98b',x:80,y:60,h:12,an:'fly',s:'sfx:sparkle'}],next:'a3'},
+ a3:{bg:'day',n:9,txt:'جاءت توتة وقالت: «أحسنتَ يا سمسوم! قال النبي ﷺ: في كلِّ كبدٍ رطبةٍ أجر».',a:[{i:TT,x:64,y:10,h:72,an:'jump',s:'sfx:sparkle',say:'أحسنتَ!',flip:1},{i:S,x:22,y:10,h:72,an:'jump',s:'sfx:pop',say:'الحمد لله'},{i:'1f63a',x:44,y:10,h:20,an:'jump',s:'as-cat'}],next:'end'},
+ end:{bg:'night',n:10,txt:'وفي الليل نام سمسوم سعيداً، والقطة نائمة بجانبه. تُصبحون على خير!',a:[{i:'1f319',x:78,y:66,h:22,an:'spin',s:'sfx:sparkle'},{i:S,x:30,y:8,h:66,an:'look',s:'sfx:pop',say:'تصبحون على خير'},{i:'1f408',x:56,y:8,h:18,an:'wiggle',s:'as-cat'},{i:'1f4a4',x:46,y:66,h:12,an:'float',s:'sfx:pop',idle:1},{i:'1f4a4',x:66,y:30,h:9,an:'float',s:'sfx:pop',idle:1}],end:true}}}];
+ADD('story').forEach(x=>{try{if(x&&x.p&&x.start)STORIES.push(x)}catch(e){}});
+const src=i=>/\//.test(i)?i:`img/${i}.svg`;let ST=null,PG=null,hist=[];
+$('#stList').innerHTML=STORIES.map((s,k)=>`<button class="stc" data-s="${k}"><img src="${src(s.cover)}" alt="">${esc(s.t)}<small>${esc(s.sub||'')}</small></button>`).join('')+
+  `<div class="stc soon"><img src="img/1f6cc.svg" alt="">قصص جديدة قريباً<small>إن شاء الله</small></div>`;
+$('#stList').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sfx('click',.4);openStory(+b.dataset.s)};
+function openStory(k){ST=STORIES[k];hist=[];$('#stList').hidden=true;$('#stRead').hidden=false;$('#stTitle').textContent=ST.t;go(ST.start)}
+function stStop(){try{if(player)player.pause();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+function kid(text,hi){if(!('speechSynthesis' in window)||!text)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.pitch=hi?2:1.7;u.rate=.88;
+  const v=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ar'));const f=v.find(v=>/female|zeina|hoda|salma|laila|mariam|amira|إناث/i.test(v.name))||v[0];if(f)u.voice=f;speechSynthesis.speak(u)}catch(e){}}
+function snd(s){if(!s)return;if(s.startsWith('sfx:'))sfx(s.slice(4),.5);else play(s,'')}
+function go(id,back){const p=ST.p[id];if(!p)return;if(!back&&PG)hist.push(PG);PG=id;stStop();
+  const st=$('#stStage');st.className='sstage '+(p.bg||'day');
+  let h=(p.bg==='room'?'<div class="win"></div>':'')+'<div class="gr"></div>';
+  if(p.bg==='night')for(let k=0;k<14;k++)h+=`<span class="st" style="left:${(k*37)%95}%;top:${(k*23)%55}%;animation-delay:${k%5*.3}s">✦</span>`;
+  h+=p.a.map((a,k)=>`<button class="act${a.flip?' flip':''}${a.idle?' float':''}${a.idle?'':' hint'}" data-k="${k}" style="left:${a.x}%;bottom:${a.y}%;height:${a.h}%" aria-label="${esc(a.say||'')}"><img src="${src(a.i)}" alt=""></button>`).join('');
+  st.innerHTML=h;$('#stText').textContent=p.txt;
+  const key=`st-${ST.id}-${id}`;$('#stVoice').hidden=false;$('#stVoice').onclick=()=>{if(REC.has(key))play(key,'');else kid(p.txt.replace(/ﷺ/g,'صلى الله عليه وسلم'))};
+  const N=Math.max(...Object.values(ST.p).map(q=>q.n||0));$('#stDots').innerHTML=Array.from({length:N},(_,k)=>`<i class="${k<(p.n||0)?'on':''}"></i>`).join('');
+  const c=$('#stCtl');
+  if(p.choice){c.innerHTML=`<div class="stch">${p.choice.map((o,k)=>`<button data-c="${k}"><span>${o.i.map(i=>`<img src="${src(i)}" alt="">`).join('')}</span>${esc(o.t)}</button>`).join('')}</div><div class="stnav">${hist.length?'<button class="btn" data-b>→ السابق</button>':''}</div>`}
+  else if(p.end){c.innerHTML=`<div class="stend"><button class="stdua" id="stDua"><b>🤲 دعاء النوم</b><span>بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</span></button><div class="stnav"><button class="btn main" data-again>🔁 اقرأها مرة أخرى</button>${Object.values(ST.p).some(q=>q.choice)?'<button class="btn" data-other>🔀 اختر نهاية أخرى</button>':''}<button class="btn" data-list>📚 كل القصص</button></div></div>`;setTimeout(()=>celebrate(praise()),500)}
+  else c.innerHTML=`<div class="stnav">${hist.length?'<button class="btn" data-b>→ السابق</button>':''}<button class="btn main" data-n>التالي ←</button></div>`;
+  if(REC.has(key))setTimeout(()=>{if(PG===id)play(key,'')},400)}
+$('#stStage').onclick=e=>{const b=e.target.closest('.act');if(!b)return;const a=ST.p[PG].a[+b.dataset.k];b.classList.remove('hint');
+  if(!a.idle){b.classList.remove(a.an);void b.offsetWidth;b.classList.add(a.an);setTimeout(()=>b.classList.remove(a.an),1500)}if(a.say){const who=a.i===TT;setTimeout(()=>kid(a.say,who),a.s&&!a.s.startsWith('sfx:')?900:250)}snd(a.s);
+  if(a.say){const st=$('#stStage');st.querySelectorAll('.bub').forEach(x=>x.remove());const r=b.getBoundingClientRect(),o=st.getBoundingClientRect(),d=document.createElement('div');d.className='bub';d.textContent=a.say;
+    d.style.left=Math.min(88,Math.max(12,(r.left+r.width/2-o.left)/o.width*100))+'%';d.style.top=Math.max(14,(r.top-o.top)/o.height*100)+'%';st.appendChild(d);setTimeout(()=>d.remove(),1800)}};
+$('#stCtl').onclick=e=>{const p=ST.p[PG];const t=e.target.closest('button');if(!t)return;sfx('click',.4);
+  if(t.dataset.c!=null){go(p.choice[+t.dataset.c].go);return}
+  if(t.hasAttribute('data-n'))go(p.next);else if(t.hasAttribute('data-b')){const prev=hist.pop();if(prev)go(prev,true)}
+  else if(t.hasAttribute('data-again')){hist=[];PG=null;go(ST.start)}else if(t.hasAttribute('data-other')){const ch=Object.keys(ST.p).find(k=>ST.p[k].choice);hist=[];PG=null;go(ch)}
+  else if(t.hasAttribute('data-list'))closeStory();else if(t.id==='stDua'||t.closest('#stDua')){if(REC.has('d-3'))play('d-3','');else toast('الدعاء بصوت المعلّم سيُضاف قريباً')}};
+function closeStory(){stStop();ST=null;PG=null;$('#stRead').hidden=true;$('#stList').hidden=false}
+$('#stBack').onclick=closeStory;
+addEventListener('hashchange',()=>{if(location.hash!=='#stories'){stStop();if(ST)closeStory()}});
+})();
 /* ---------- routing ---------- */
-const PAGES=['home','nums','animals','opp','days','ar','en','colors','shapes','play','draw','paint','quran','duas','videos','parents','contact'];
+const PAGES=['home','nums','animals','opp','days','ar','en','colors','shapes','play','draw','paint','stories','quran','duas','videos','parents','contact'];
 CFG.hidden.forEach(h=>{const k=PAGES.indexOf(h);if(k>0)PAGES.splice(k,1);$$(`a[href="#${h}"]`).forEach(a=>a.style.display='none')});
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';PAGES.forEach(x=>$('#'+x).hidden=x!==p);$$('#tabs a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const a=$(`#tabs a[href="#${p}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
