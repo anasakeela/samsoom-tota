@@ -20,7 +20,7 @@ async function ranged(req,res){const h=req.headers.get('range');if(!h||!res)retu
 async function net(url,opt){let err;for(let t=0;t<2;t++){try{return await fetch(url,opt)}catch(x){err=x;await new Promise(r=>setTimeout(r,600))}}throw err}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   const font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(u.origin!==location.origin&&!font)return;
-  const media=/\/(img|audio|media)\//.test(u.pathname)||font;
+  const media=/\/(img|audio|media|fonts)\//.test(u.pathname)||font;
   e.respondWith((async()=>{const c=await caches.open(C);
     if(media){let hit=await c.match(r.url.split('?')[0],{ignoreSearch:true})||await c.match(r,{ignoreSearch:true});
       if(!hit){try{const n=await net(r.url.split('#')[0],{mode:font?'no-cors':'cors'});if(n.ok||n.type==='opaque'){c.put(font?r.url:r.url.split('?')[0],n.clone()).catch(()=>{})}hit=n}catch(x){return new Response('',{status:504})}}
