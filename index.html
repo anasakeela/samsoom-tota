@@ -418,6 +418,10 @@ section[hidden]{display:none}
 .stc.soon{background:linear-gradient(160deg,#9e9e9e,#bdbdbd);cursor:default;opacity:.8}
 .strd[hidden],.stl[hidden]{display:none!important}
 .sthd{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;justify-content:space-between}.sthd h3{margin:0;font-size:clamp(20px,4.5vw,26px);flex:1 1 100%;order:-1;text-align:center}
+.sstage .snav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255/.85);color:var(--pri);cursor:pointer;box-shadow:0 4px 14px rgb(40 25 90/.25);display:grid;place-items:center;padding:0}
+.sstage .snav:hover{background:#fff;transform:translateY(-50%) scale(1.08)}.sstage .snav.nx{left:12px}.sstage .snav.pv{right:12px}
+@media(min-width:760px){.sstage.pic{max-width:min(100%,calc(58vh*1.5));margin-inline:auto}.sstage.pic+#stText{max-width:min(100%,calc(58vh*1.5));margin-inline:auto}}
+@media(max-width:520px){.sstage .snav{width:40px;height:40px}.sstage .snav svg{width:22px;height:22px}}
 .sstage.pic{aspect-ratio:3/2;background:#fff}.sstage .spic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 9s ease-out both}@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
 .sstage{position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;border:4px solid var(--line);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .sstage.day{background:linear-gradient(#8fd3ff,#e3f6ff 70%)}.sstage.night{background:linear-gradient(#141c47,#3b4a8a)}.sstage.room{background:linear-gradient(#ffe7c4,#fff3e0 70%)}.sstage.nroom{background:linear-gradient(#4b3f7c,#7a6aa8 75%)}
@@ -1857,6 +1861,7 @@ function go(id,back){const p=ST.p[id];if(!p)return;if(!back&&PG)hist.push(PG);PG
   if(p.bg==='night')for(let k=0;k<14;k++)h+=`<span class="st" style="left:${(k*37)%95}%;top:${(k*23)%55}%;animation-delay:${k%5*.3}s">✦</span>`;
   h+=p.a.map((a,k)=>`<button class="act${a.flip?' flip':''}${a.idle?' float':''}${a.idle?'':' hint'}" data-k="${k}" style="left:${a.x}%;bottom:${a.y}%;height:${a.h}%" aria-label="${esc(a.say||'')}"><img src="${src(a.i)}" alt=""></button>`).join('');
   if(p.pic){st.className='sstage pic';h=`<img class="spic" src="${p.pic}" alt="">`}
+  if(p.next)h+=`<button class="snav nx" data-nav="n" aria-label="التالي"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;if(hist.length)h+=`<button class="snav pv" data-nav="b" aria-label="السابق"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
   st.innerHTML=h;$('#stText').textContent=p.txt;
   const key=`st-${ST.id}-${id}`;$('#stVoice').hidden=false;$('#stVoice').onclick=()=>{if(REC.has(key))play(key,'');else kid(p.txt.replace(/ﷺ/g,'صلى الله عليه وسلم'))};
   const N=Math.max(...Object.values(ST.p).map(q=>q.n||0));$('#stDots').innerHTML=Array.from({length:N},(_,k)=>`<i class="${k<(p.n||0)?'on':''}"></i>`).join('');
@@ -1865,7 +1870,9 @@ function go(id,back){const p=ST.p[id];if(!p)return;if(!back&&PG)hist.push(PG);PG
   else if(p.end){c.innerHTML=`<div class="stend"><button class="stdua" id="stDua"><b>🤲 دعاء النوم</b><span>بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</span></button><div class="stnav"><button class="btn main" data-again>🔁 اقرأها مرة أخرى</button>${Object.values(ST.p).some(q=>q.choice)?'<button class="btn" data-other>🔀 اختر نهاية أخرى</button>':''}<button class="btn" data-list>📚 كل القصص</button></div></div>`;if(!REC.has(key))setTimeout(()=>celebrate(praise('st')),500)}
   else c.innerHTML=`<div class="stnav">${hist.length?'<button class="btn" data-b>→ السابق</button>':''}<button class="btn main" data-n>التالي ←</button></div>`;
   if(REC.has(key))setTimeout(()=>{if(PG!==id)return;play(key,'');const pl=player;if(p.end&&pl)pl.addEventListener('ended',()=>{if(PG===id&&player===pl)celebrate(praise('st'))})},400)}
-$('#stStage').onclick=e=>{const b=e.target.closest('.act');if(!b)return;const a=ST.p[PG].a[+b.dataset.k];b.classList.remove('hint');
+function stNav(d){if(!ST||!PG)return;const p=ST.p[PG];sfx('click',.4);if(d==='n'&&p.next)go(p.next);else if(d==='b'&&hist.length){const prev=hist.pop();if(prev)go(prev,true)}}
+addEventListener('keydown',e=>{if(!ST||$('#stRead').hidden||e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'){e.preventDefault();stNav('n')}else if(e.key==='ArrowRight'){e.preventDefault();stNav('b')}});
+$('#stStage').onclick=e=>{const nv=e.target.closest('.snav');if(nv){stNav(nv.dataset.nav);return}const b=e.target.closest('.act');if(!b)return;const a=ST.p[PG].a[+b.dataset.k];b.classList.remove('hint');
   if(!a.idle){b.classList.remove(a.an);void b.offsetWidth;b.classList.add(a.an);setTimeout(()=>b.classList.remove(a.an),1500)}if(a.say){const who=a.i===TT;setTimeout(()=>kid(a.say,who),a.s&&!a.s.startsWith('sfx:')?900:250)}snd(a.s);
   if(a.say){const st=$('#stStage');st.querySelectorAll('.bub').forEach(x=>x.remove());const r=b.getBoundingClientRect(),o=st.getBoundingClientRect(),d=document.createElement('div');d.className='bub';d.textContent=a.say;
     d.style.left=Math.min(88,Math.max(12,(r.left+r.width/2-o.left)/o.width*100))+'%';d.style.top=Math.max(14,(r.top-o.top)/o.height*100)+'%';st.appendChild(d);setTimeout(()=>d.remove(),1800)}};
