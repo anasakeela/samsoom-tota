@@ -372,8 +372,11 @@ section[hidden]{display:none}
 .vhead{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:20px}
 .vframe{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vshield{position:absolute;left:0;right:0;z-index:2}.vshield.top{top:0;height:22%}.vshield.br{left:auto;right:0;bottom:0;width:28%;height:20%}.vshield.all{inset:0;display:none}.vframe.on .vshield.all{display:block}
-.vframe .vshield,.vframe .vshield.top{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none;margin:0;display:block}.vframe .vshield.all{display:none}.vframe.on .vshield.all{display:block}
+.vshield{position:absolute;left:0;right:0;z-index:2}.vshield.top{top:0;height:22%}.vshield.br{left:auto;right:0;bottom:0;width:28%;height:20%}.vshield.all{inset:0;display:none}.vframe .vshield.top{height:15%;min-height:40px;background:linear-gradient(90deg,#F4F0FF,#fff)!important;border-bottom:3px solid #E4DCFF}
+.vtip{height:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 14px;font-family:Rubik,sans-serif;font-weight:700;color:var(--pri);font-size:clamp(14px,2.2vw,22px);text-align:center;line-height:1.3}
+.vtip img{height:78%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top;background:linear-gradient(160deg,#B9A6FF,var(--pri));flex:none}
+.vframe.on .vshield.all{display:block}
+.vframe .vshield{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none;margin:0;display:block}.vframe .vshield.all{display:none}.vframe.on .vshield.all{display:block}
 .vend{position:absolute;inset:0;z-index:3;background:#1d2440f2;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .vctl{display:flex;gap:10px;justify-content:center}
 .vplayer[hidden],.vend[hidden]{display:none}
@@ -511,7 +514,7 @@ section[hidden]{display:none}
 <h3 class="sub">⭐ فيديوهات المعلّم</h3><p class="note vnote">فيديوهات مختارة من الموقع، تظهر لكل الأطفال.</p><div class="vids" id="vids"></div>
 <h3 class="sub">👨‍👩‍👧 فيديوهات ولي الأمر</h3><p class="note vnote">يضيفها ولي الأمر على جهازه لطفله، ولا تظهر لغيره.</p><div class="vids" id="vidsP"></div>
 <div class="vplayer" id="vPl" hidden><div class="vbox"><div class="vhead"><b id="vTitle"></b><button class="btn" id="vClose">✕ إغلاق</button></div>
-<div class="vframe"><iframe id="vIf" title="فيديو" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="vshield top"></div><div class="vshield br"></div><div class="vshield all" id="vShield"></div>
+<div class="vframe"><iframe id="vIf" title="فيديو" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="vshield top"><div class="vtip"><img src="img/st5-samsoom-h.webp" alt=""><span id="vTip"></span></div></div><div class="vshield br"></div><div class="vshield all" id="vShield"></div>
 <div class="vend" id="vEnd" hidden><button class="btn main" id="vAgain">↻ شاهد مرة أخرى</button><button class="btn" id="vBack">رجوع للفيديوهات</button></div></div>
 <div class="vctl"><button class="btn main" id="vPlay">⏸ إيقاف</button><button class="btn" id="vRe">⏮ من البداية</button><button class="btn" id="vFull">⛶ ملء الشاشة</button></div></div></div>
 <form class="add" id="vForm"><input id="vT" placeholder="اسم الفيديو" required><input id="vU" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." required><button class="btn main">إضافة فيديو</button></form>
@@ -1545,7 +1548,8 @@ function renderV(){const card=v=>`<div class="vid-wrap"><button class="vthumb" d
 /* in-site player: YouTube with its links covered, so the child stays inside */
 const vIf=$('#vIf'),vFr=$('.vframe');let vOn=false,vT0=0;
 const ycmd=(f,a=[])=>{try{vIf.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}};
-function vOpen(id,t){$('#vTitle').textContent=t;$('#vEnd').hidden=true;vFr.classList.remove('on');vOn=false;$('#vPlay').textContent='⏸ إيقاف';
+const VTIPS=['👀 اجلس بعيداً عن الشاشة لتحافظ على عينيك','👨‍👩‍👧 شاهد مع أهلك وأخبرهم بما تعلّمت','🗣️ ردّد مع الفيديو بصوت جميل','⏰ بعد الفيديو، خذ استراحة والعب قليلاً','💧 اشرب ماءً واجلس معتدلاً','🌟 تعلّم شيئاً جديداً واحكِه لأصدقائك'];let vTi=Math.random()*VTIPS.length|0;
+function vOpen(id,t){$('#vTitle').textContent=t;$('#vTip').textContent=VTIPS[vTi++%VTIPS.length];document.querySelector('.vtip img').src=Math.random()<.5?'img/st5-samsoom-h.webp':'img/st5-tota-h.webp';$('#vEnd').hidden=true;vFr.classList.remove('on');vOn=false;$('#vPlay').textContent='⏸ إيقاف';
   vIf.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&fs=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   $('#vPl').hidden=false;document.body.style.overflow='hidden';if(isPhone())vLand(true);clearTimeout(vT0);vT0=setTimeout(()=>vFr.classList.add('on'),6000)}
 function vClose(){vLand(false);vIf.src='about:blank';$('#vPl').hidden=true;document.body.style.overflow=''}
