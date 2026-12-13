@@ -1,18 +1,25 @@
 /* تعلّم مع سمسوم وتوتة – two modes:
    online  : nothing is downloaded up front; each picture/sound is saved the first time it is used
    offline : the parent chooses «بدون إنترنت» and the whole site is downloaded once (message 'offline-all') */
-const C='st-v32';
+const C='st-v33';      /* page files – renewed with each version */
+const M='st-media';    /* pictures, sounds and fonts – kept across versions (changed files get new names) */
+const isMedia=u=>/\/(img|audio|media|fonts)\//.test(new URL(u,location.href).pathname);
+const cacheFor=u=>caches.open(isMedia(u)?M:C);
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','content.js','manifest.json','icon2-192.png'])).catch(()=>{}))});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim()})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{const m=await caches.open(M);
+  for(const k of await caches.keys()){if(k===C||k===M)continue;
+    try{const old=await caches.open(k);for(const req of await old.keys()){if(isMedia(req.url)&&!(await m.match(req,{ignoreSearch:true}))){const r=await old.match(req);if(r)await m.put(req,r)}}}catch(x){}
+    await caches.delete(k)}
+  await self.clients.claim()})())});
 async function tell(m){for(const c of await self.clients.matchAll({includeUncontrolled:true}))c.postMessage(m)}
 let busy=false;
 async function downloadAll(extra){if(busy)return;busy=true;try{
   let list=[];try{list=await (await fetch('precache.json',{cache:'no-store'})).json()}catch(x){}
-  list=[...new Set([...list,...(extra||[])])];const c=await caches.open(C),total=list.length;let done=0;
+  list=[...new Set([...list,...(extra||[])])];const total=list.length;let done=0;
   for(let i=0;i<list.length;i+=6){await Promise.all(list.slice(i,i+6).map(async u=>{
-      if(!(await c.match(u,{ignoreSearch:true}))){for(let t=0;t<3;t++){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){await c.put(u,r);break}}catch(x){}}}done++}));
+      const c=await cacheFor(u);if(!(await c.match(u,{ignoreSearch:true}))){for(let t=0;t<3;t++){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){await c.put(u,r);break}}catch(x){}}}done++}));
     tell({type:'dl',done,total})}
-  let miss=0;for(const u of list)if(!(await c.match(u,{ignoreSearch:true})))miss++;tell({type:'dl-end',miss,total})}finally{busy=false}}
+  let miss=0;for(const u of list)if(!(await (await cacheFor(u)).match(u,{ignoreSearch:true})))miss++;tell({type:'dl-end',miss,total})}finally{busy=false}}
 self.addEventListener('message',e=>{const d=e.data||{};if(d.type==='offline-all')e.waitUntil(downloadAll(d.extra))});
 async function ranged(req,res){const h=req.headers.get('range');if(!h||!res)return res;const b=await res.clone().blob(),m=/bytes=(\d*)-(\d*)/.exec(h);if(!m)return res;
   const s=m[1]?+m[1]:0,end=m[2]?Math.min(+m[2],b.size-1):b.size-1;
@@ -22,7 +29,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   const font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(u.origin!==location.origin&&!font)return;
   const media=/\/(img|audio|media|fonts)\//.test(u.pathname)||font;
   e.respondWith((async()=>{const c=await caches.open(C);
-    if(media){let hit=await c.match(r.url.split('?')[0],{ignoreSearch:true})||await c.match(r,{ignoreSearch:true});
+    if(media){const c=await caches.open(M);let hit=await c.match(r.url.split('?')[0],{ignoreSearch:true})||await c.match(r,{ignoreSearch:true});
       if(!hit){try{const n=await net(r.url.split('#')[0],{mode:font?'no-cors':'cors'});if(n.ok||n.type==='opaque'){c.put(font?r.url:r.url.split('?')[0],n.clone()).catch(()=>{})}hit=n}catch(x){return new Response('',{status:504})}}
       return ranged(r,hit)}
     try{const n=await net(r);if(n.ok)c.put(r.url.split('?')[0],n.clone()).catch(()=>{});return n}
