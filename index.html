@@ -373,6 +373,7 @@ section[hidden]{display:none}
 .vframe{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vshield{position:absolute;left:0;right:0;z-index:2}.vshield.top{top:0;height:22%}.vshield.br{left:auto;right:0;bottom:0;width:28%;height:20%}.vshield.all{inset:0;display:none}.vframe.on .vshield.all{display:block}
+.vframe .vshield,.vframe .vshield.top{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none;margin:0;display:block}.vframe .vshield.all{display:none}.vframe.on .vshield.all{display:block}
 .vend{position:absolute;inset:0;z-index:3;background:#1d2440f2;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 .vctl{display:flex;gap:10px;justify-content:center}
 .vplayer[hidden],.vend[hidden]{display:none}
