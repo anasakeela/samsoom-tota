@@ -571,7 +571,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 <div class="certf">
 <div class="cform">
 <div class="gtabs" id="wsT" style="flex-wrap:wrap;justify-content:flex-start">
-<button class="on" data-w="match">🍎 وصّل المتشابه</button><button data-w="count">🧺 عدّ واكتب</button><button data-w="big">🐘 الكبير والصغير</button><button data-w="shadow">🌑 وصّل بالظل</button><button data-w="maze">🐰 المتاهة</button><button data-w="pattern">⭐ أكمل النمط</button><button data-w="lines">🚗 تتبّع الخطوط</button><button data-w="shapes">✂️ قصّ والصق</button><button data-w="grid">🔳 شبكة الألغاز</button><button data-w="face">🙂 ارسم الوجه</button><button data-w="free">🖍️ الرسم الحرّ</button>
+<button class="on" data-w="match">🍎 وصّل المتشابه</button><button data-w="count">🧺 عدّ واكتب</button><button data-w="nums">✏️ تتبّع الأرقام</button><button data-w="big">🐘 الكبير والصغير</button><button data-w="shadow">🌑 وصّل بالظل</button><button data-w="maze">🐰 المتاهة</button><button data-w="pattern">⭐ أكمل النمط</button><button data-w="lines">🚗 تتبّع الخطوط</button><button data-w="shapes">✂️ قصّ والصق</button><button data-w="grid">🔳 شبكة الألغاز</button><button data-w="face">🙂 ارسم الوجه</button><button data-w="free">🖍️ الرسم الحرّ</button>
 </div>
 <div class="tools" style="margin:0"><button class="btn" id="wsNew">🔄 ورقة جديدة</button><button class="btn main" id="wsPrint">🖨️ طباعة</button><button class="btn" id="wsSave">⬇️ تنزيل صورة</button><button class="btn" id="wsAll">📚 ملف التدريبات كاملاً (PDF)</button></div>
 <p class="lead" style="margin:0">ورقة A4 جاهزة للطباعة، وكل ضغطة على «ورقة جديدة» تغيّر الصور.</p>
@@ -1902,8 +1902,25 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
     if(sun)x.drawImage(sun,X0-40,Y0-60,120,120);if(cr){x.drawImage(cr,X1-60,Y0-50,110,110)}
     if(lion)x.drawImage(lion,X1-150,Y1-110,180,180);if(ele)x.drawImage(ele,X0-30,Y1-110,180,180);if(gir&&Math.random()<.5)x.drawImage(gir,W/2-70,Y1-80,140,140);
     [[X0+40,Y0+300],[X1-40,Y0+500],[X0+30,Y0+700]].forEach(([a,b],i)=>star(a,b,18,PC[i+3]));foot()}
+  let NUMP=0;
+  async function numSheet(){const p=NUMP++%6,ar=p>=3,st=(p%3)*6+1;
+    frame(ar?'تتبّع الأرقام':'تتبّع الأرقام 123',ar?'عُدّ الدوائر، واكتب الرقم فوق النقاط':'Count the dots and trace the numbers');
+    const X0=110,X1=W-110,Y0=410,Y1=H-235,rh=(Y1-Y0)/6,cw=380;x.setLineDash([]);
+    rr(X0,Y0,X1-X0,Y1-Y0,18,'#fff','#3D2412',5);
+    const numX=ar?X1-cw:X0;x.strokeStyle='#3D2412';x.lineWidth=5;x.beginPath();x.moveTo(ar?X1-cw:X0+cw,Y0);x.lineTo(ar?X1-cw:X0+cw,Y1);x.stroke();
+    for(let r=0;r<6;r++){const n=st+r,Y=Y0+r*rh,lab=ar?AD(n):String(n);
+      if(r){x.setLineDash([]);x.lineWidth=4;x.beginPath();x.moveTo(X0,Y);x.lineTo(X1,Y);x.stroke()}
+      // number + dots
+      x.direction=ar?'rtl':'ltr';x.textAlign='center';x.textBaseline='middle';x.fillStyle=PC[r%7];x.font=F(800,n>9?88:116);
+      const nx=ar?X1-cw+cw*(n>9?.8:.72):X0+cw*(n>9?.2:.3);x.fillText(lab,nx,Y+rh/2+6);
+      const cols=n>10?5:3,rows=Math.ceil(n/cols),dr=Math.min(n>10?12:15,(rh-40)/(rows*2.6)),gx=dr*2.6,dxc=ar?X1-cw+cw*(n>9?.33:.28):X0+cw*(n>9?.67:.72);
+      x.fillStyle='#3D2412';for(let k=0;k<n;k++){const cx=dxc+((k%cols)-(cols-1)/2)*gx,cy=Y+rh/2+(Math.floor(k/cols)-(rows-1)/2)*gx;x.beginPath();x.arc(cx,cy,dr,0,7);x.fill()}
+      // dashed tracing
+      const a=ar?X0:X0+cw,b=ar?X1-cw:X1,step=(b-a)/4;x.font=F(500,n>9?112:128);x.lineWidth=3.5;x.strokeStyle='#8a7a6a';x.setLineDash([9,8]);
+      for(let i=0;i<4;i++)x.strokeText(lab,a+step*(i+.5),Y+rh/2+8);x.setLineDash([])}
+    x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';foot()}
   async function draw(){try{await document.fonts.load('800 80px Alexandria')}catch(e){}
-    if(T==='pattern')return patternSheet();if(T==='lines')return linesSheet();if(T==='shapes')return shapesSheet();if(T==='grid')return gridSheet();if(T==='face')return faceSheet();if(T==='free')return freeSheet();
+    if(T==='nums')return numSheet();if(T==='pattern')return patternSheet();if(T==='lines')return linesSheet();if(T==='shapes')return shapesSheet();if(T==='grid')return gridSheet();if(T==='face')return faceSheet();if(T==='free')return freeSheet();
     if(T==='match')await matchSheet(FR,'وصّل المتشابه','وصّل كل فاكهة بالفاكهة المشابهة لها');
     else if(T==='shadow')await matchSheet(AN,'وصّل بالظل','وصّل كل حيوان بظلّه الصحيح',1);
     else if(T==='count')await countSheet();else if(T==='big')await bigSheet();else await mazeSheet()}
