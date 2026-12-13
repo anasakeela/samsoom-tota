@@ -1566,7 +1566,7 @@ $('#vForm').onsubmit=e=>{e.preventDefault();const t=$('#vT').value.trim(),u=$('#
 $('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);toast('تم نسخ الرابط')}catch(e){const r=document.createRange();r.selectNodeContents($('#siteLink'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('الرابط محدّد، انسخه يدوياً')}};
 
 
-$('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encodeURIComponent('تعلّم مع سمسوم وتوتة – '+SITE);
+$('#siteLink').textContent=SITE;$('#waShare').href='https://wa.me/?text='+encodeURIComponent('تعلّم مع سمسوم وتوتة 🌟\nموقع تعليمي لأطفال الروضة:\n\n'+SITE+'\n');
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').hidden=false});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').hidden=true};
 /* ---------- animals ---------- */
