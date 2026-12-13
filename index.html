@@ -621,9 +621,9 @@ footer a{color:inherit}
 <p class="msub">تستطيع تغيير اختيارك لاحقاً من أسفل الصفحة.</p>
 <div class="mopts">
 <button class="mopt" id="mOnline"><img src="img/1f310.svg" alt=""><b>مع الإنترنت</b><span>يفتح بسرعة، وتُحمَّل الأصوات والصور عند استعمالها فقط.</span></button>
-<button class="mopt" id="mOffline"><img src="img/1f4e5.svg" alt=""><b>بدون إنترنت</b><span>نحمّل الموقع كاملاً مرة واحدة (حوالي ٢٠ ميغابايت)، ثم يعمل في أي وقت بلا إنترنت.</span></button>
+<button class="mopt" id="mOffline"><img src="img/1f4e5.svg" alt=""><b>بدون إنترنت</b><span>نحمّل الموقع كاملاً مرة واحدة (حوالي ٢٠ ميغابايت)، ثم يعمل في أي وقت بلا إنترنت.</span><small class="mnote">⏳ التحميل يأخذ من دقيقة إلى عدة دقائق حسب سرعة الإنترنت. أبقِ الصفحة مفتوحة حتى تظهر «تمّ»، ويمكن استخدام الموقع أثناء التحميل.</small></button>
 </div></div></div>
-<div class="dlbar" id="dlBar" hidden><span id="dlTxt"></span><i><em id="dlFill"></em></i></div>
+<div class="dlbar" id="dlBar" hidden><span id="dlTxt"></span><i><em id="dlFill"></em></i><small id="dlHint">قد يستغرق دقائق حسب سرعة الإنترنت. أبقِ الصفحة مفتوحة، ويمكنك الاستخدام أثناء التحميل.</small></div>
 <footer><button class="modebtn" id="modeBtn" type="button">🌐 يعمل مع الإنترنت · تغيير</button><br>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a></footer>
 <div class="toast" id="toast"></div>
 <style>.rev{background:#fff3cd;border:2px solid #f4b400;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
@@ -637,7 +637,7 @@ footer a{color:inherit}
 .mopt:hover,.mopt:focus-visible{border-color:#1e88e5}
 #mOffline{border-color:#2fb88a}
 .dlbar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:55;background:#2b2350;color:#fff;border-radius:18px;padding:10px 16px;width:min(92vw,460px);box-shadow:0 6px 20px #0004;font-weight:700;font-size:15px;cursor:pointer}
-.dlbar[hidden]{display:none}.dlbar i{display:block;height:10px;border-radius:9px;background:#ffffff33;margin-top:8px;overflow:hidden}.dlbar em{display:block;height:100%;width:0;background:#ffc93c;transition:width .3s}
+.dlbar[hidden]{display:none}.dlbar small{display:block;margin-top:6px;font-size:12.5px;font-weight:500;opacity:.85;line-height:1.5}.mopt .mnote{display:block;margin-top:8px;font-size:13px;line-height:1.6;color:#8a5a00;background:#FFF6DB;border-radius:12px;padding:6px 10px;font-weight:600}.dlbar i{display:block;height:10px;border-radius:9px;background:#ffffff33;margin-top:8px;overflow:hidden}.dlbar em{display:block;height:100%;width:0;background:#ffc93c;transition:width .3s}
 .modebtn{background:none;border:2px solid currentColor;border-radius:999px;padding:4px 14px;font:inherit;font-size:14px;color:inherit;cursor:pointer;margin-bottom:6px;opacity:.85}
 .cheer{position:fixed;bottom:24px;right:24px;display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid #43a047;border-radius:999px;padding:8px 22px 8px 8px;font-weight:800;font-size:24px;z-index:25;transform:translateY(160%);transition:transform .3s}.cheer.on{transform:none}.cheer img{width:76px;height:76px;object-fit:contain;margin-top:-20px}</style>
 <style>
@@ -1033,14 +1033,14 @@ function modeUI(){const m=getMode();const b=document.getElementById('modeBtn');i
 function openMode(){const d=document.getElementById('modeDlg');if(d){d.hidden=false;document.body.style.overflow='hidden'}}
 function closeMode(){const d=document.getElementById('modeDlg');if(d){d.hidden=true;document.body.style.overflow=''}}
 function startOffline(){if(!('serviceWorker' in navigator)||!STANDALONE){toast('هذا المتصفح لا يدعم العمل بدون إنترنت');return}
-  const bar=document.getElementById('dlBar'),txt=document.getElementById('dlTxt'),fill=document.getElementById('dlFill');bar.hidden=false;txt.textContent='جارٍ تجهيز التحميل…';fill.style.width='0%';
+  const bar=document.getElementById('dlBar'),txt=document.getElementById('dlTxt'),fill=document.getElementById('dlFill');bar.hidden=false;document.getElementById('dlHint').hidden=false;txt.textContent='جارٍ تجهيز التحميل…';fill.style.width='0%';
   const extra=[];try{(window.SITE_CFG&&SITE_CFG.added&&SITE_CFG.added.clr||[]).forEach(c=>{if(c.img)extra.push(c.img);if(c.ex)extra.push(c.ex)})}catch(e){}
   navigator.serviceWorker.ready.then(r=>{(r.active||navigator.serviceWorker.controller).postMessage({type:'offline-all',extra})}).catch(()=>{bar.hidden=true;toast('تعذّر بدء التحميل')})}
 if(STANDALONE&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{},bar=document.getElementById('dlBar');if(!bar)return;
   if(window.__dlQuiet){if(d.type==='dl-end')window.__dlQuiet=false;return}
   if(d.type==='dl'){bar.hidden=false;const p=Math.round(d.done/d.total*100);document.getElementById('dlFill').style.width=p+'%';document.getElementById('dlTxt').textContent=`جارٍ تحميل الموقع ليعمل بدون إنترنت… ${String(p).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x])}٪`}
   if(d.type==='dl-end'){if(d.miss){document.getElementById('dlTxt').textContent=`بقي ${String(d.miss).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x])} ملفاً لم يُحمَّل، اضغط للمحاولة مرة أخرى`;bar.onclick=()=>{bar.onclick=null;startOffline()}}
-    else{document.getElementById('dlTxt').textContent='✔️ تمّ! صار الموقع يعمل بدون إنترنت';setTimeout(()=>{bar.hidden=true},3500)}}});
+    else{document.getElementById('dlHint').hidden=true;document.getElementById('dlTxt').textContent='✔️ تمّ! صار الموقع يعمل بدون إنترنت';setTimeout(()=>{bar.hidden=true},3500)}}});
 if(window.claude&&claude.use){claude.use('tts').then(t=>T=t).catch(()=>{});claude.use('downloads').then(d=>D=d).catch(()=>{})}
 function web(text,lang){
   if(!('speechSynthesis' in window)){toast('النطق غير متاح على هذا الجهاز');return}
