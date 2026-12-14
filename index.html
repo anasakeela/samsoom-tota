@@ -293,7 +293,7 @@ section[hidden]{display:none}
 </style>
 <section id="play" class="band" hidden><div class="wrap">
 <h2>الألعاب</h2><p class="lead">اختر لعبة، والعب وتعلّم!</p>
-<div class="lvl" id="lvl" role="radiogroup" aria-label="مستوى الصعوبة"><span>المستوى:</span><button data-l="0"><i>🌱</i> سهل</button><button data-l="1"><i>🌿</i> متوسط</button><button data-l="2"><i>🌳</i> صعب</button><button data-l="3"><i>🔥</i> صعب جداً</button></div>
+<div class="lvl" id="lvl" role="radiogroup" aria-label="مستوى الصعوبة"><span>المستوى:</span><button data-l="0"><i>🌱</i> سهل</button><button data-l="1"><i>🌿</i> متوسط</button><button data-l="2"><i>🌳</i> صعب</button></div>
 <div class="gtabs" id="gtabs"><button class="gt" data-g="listen" aria-pressed="false"><img src="img/1f3af.svg" alt="">اسمع واختر</button><button class="gt" data-g="match" aria-pressed="false"><img src="img/1f524.svg" alt="">وصّل الحرف بالصورة</button><button class="gt" data-g="shadow" aria-pressed="false"><img src="img/1f43b.svg" alt="">وصّل بالظل</button><button class="gt" data-g="house" aria-pressed="false"><img src="img/1f3e0.svg" alt="">أدخل الحرف بيته</button><button class="gt" data-g="pat" aria-pressed="false"><img src="img/2b50.svg" alt="">أكمل النمط</button><button class="gt" data-g="cnt" aria-pressed="false"><img src="img/1f34e.svg" alt="">عُدّ واختر</button><button class="gt" data-g="big" aria-pressed="false"><img src="img/1f418.svg" alt="">الكبير والصغير</button><button class="gt" data-g="mem" aria-pressed="false"><img src="img/1f0cf.svg" alt="">لعبة الذاكرة</button><button class="gt" data-g="trace" aria-pressed="false"><img src="img/1f697.svg" alt="">تتبّع الطريق</button><button class="gt" data-g="maze" aria-pressed="false"><img src="img/1f955.svg" alt="">المتاهة</button><button class="gt" data-g="face" aria-pressed="false"><img src="img/1f642.svg" alt="">ركّب الوجه</button><button class="gt" data-g="shp" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 100 100" fill="#43a047" aria-hidden="true"><polygon points="50,8 94,90 6,90"/></svg>ضع الشكل مكانه</button></div>
 <p class="gpick" id="gPick">👆 اختر لعبة من الأعلى لتبدأ اللعب</p>
 <div id="gListen">
@@ -325,13 +325,15 @@ section[hidden]{display:none}
 .size span{background:var(--ink);border-radius:50%;display:block}
 .paper{background:#fff;border:3px solid var(--line);border-radius:20px;overflow:hidden;touch-action:none}
 #cv{display:block;width:100%;aspect-ratio:10/7;cursor:crosshair}
+[id^="g"]:not(#gtabs):not(#gPick){scroll-margin-top:12px}
+@media(min-width:900px){.dlay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}.dside{position:sticky;top:16px}.dside .tools{margin-bottom:10px}.dside .tools .btn{flex:1 1 100%;justify-content:center}.dlay .paper{width:min(100%,calc((100vh - 120px)*10/7));justify-self:center}}
 .file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 </style>
 <section id="draw" class="band" hidden><div class="wrap">
 <h2>ارسم بحرية</h2><p class="lead">اختر لوناً وارسم بإصبعك أو بالفأرة. يمكنك وضع صورة في الخلفية والرسم فوقها.</p>
-<div class="tools" id="dTools"></div>
+<div class="dlay"><div class="dside"><div class="tools" id="dTools"></div>
 <div class="tools"><button class="btn" id="dUndo">تراجع</button><button class="btn" id="dClear">ورقة جديدة</button><label class="btn file">صورة في الخلفية<input type="file" accept="image/*" id="dBg"></label><button class="btn main" id="dSave">حفظ الرسمة</button></div>
-<div class="paper"><canvas id="cv" width="1000" height="700"></canvas></div>
+</div><div class="paper"><canvas id="cv" width="1000" height="700"></canvas></div></div>
 </div></section>
 
 <style>
@@ -680,7 +682,7 @@ footer a{color:inherit}
 .sfxb{margin-inline-start:auto;align-self:center;font-size:26px;width:52px;height:52px;border-radius:50%;border:3px solid #0002;background:#fff8;cursor:pointer;flex:none}
 .gpick{text-align:center;font-weight:800;font-size:20px;color:var(--pri);background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--sh2);margin:4px 0 16px}.gpick[hidden]{display:none}
 .lvl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 8px;box-shadow:var(--sh2);width:fit-content;max-width:100%;margin:0 auto 14px}.lvl span{font-weight:800;padding:0 6px;color:var(--mute)}
-.lvl button{border:0;background:transparent;font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}@media(max-width:600px){.lvl{width:100%;box-sizing:border-box;border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.lvl span,.lvl i{display:none}.lvl button{padding:9px 2px;font-size:14px;white-space:nowrap}}.lvl i{font-style:normal}
+.lvl button{border:0;background:transparent;font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}@media(max-width:600px){.lvl{width:100%;box-sizing:border-box;border-radius:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.lvl span,.lvl i{display:none}.lvl button{padding:9px 2px;font-size:14px;white-space:nowrap}}.lvl i{font-style:normal}
 .lvl button[aria-checked="true"]{background:var(--pri);color:#fff;box-shadow:0 6px 14px rgb(124 92 255/.35)}
 .gtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 16px}
 .gt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;border-radius:20px;background:var(--card);border:3px solid var(--line);font-weight:800;font-size:17px;color:var(--ink);padding:6px 10px;box-shadow:0 4px 0 var(--line)}
@@ -1101,7 +1103,7 @@ function play(key,text,lang='ar'){
 function say(text,lang='ar'){
   if(T){T.speak(text,{language:lang,rate:.85}).catch(e=>{if(e&&e.code!=='viewer_stopped')web(text,lang)})}else web(text,lang)}
 
-var LV=(()=>{try{const r=localStorage.getItem('st-lvl'),v=+r;return r!==null&&v>=0&&v<=3?v:1}catch(e){return 1}})();const LVP=a=>a[LV];
+var LV=(()=>{try{const r=localStorage.getItem('st-lvl'),v=+r;return r!==null&&v>=0&&v<=3?Math.min(v,2):1}catch(e){return 1}})();const LVP=a=>a[LV];
 /* ---------- data ---------- */
 const AR=[['ا','ألف','أرنب','1f407'],['ب','باء','بطّة','1f986'],['ت','تاء','تفّاحة','1f34e'],['ث','ثاء','ثعلب','1f98a'],['ج','جيم','جمل','1f42a'],['ح','حاء','حصان','1f40e'],['خ','خاء','خروف','1f411'],['د','دال','دبّ','1f43b'],['ذ','ذال','ذُرة','1f33d'],['ر','راء','رمّان','rumman'],['ز','زاي','زرافة','1f992'],['س','سين','سمكة','1f41f'],['ش','شين','شمس','2600'],['ص','صاد','صقر','1f985'],['ض','ضاد','ضفدع','1f438'],['ط','طاء','طائرة','2708'],['ظ','ظاء','ظرف','2709'],['ع','عين','عنب','1f347'],['غ','غين','غزال','1f98c'],['ف','فاء','فيل','1f418'],['ق','قاف','قمر','1f319'],['ك','كاف','كتاب','1f4d6'],['ل','لام','ليمون','1f34b'],['م','ميم','موز','1f34c'],['ن','نون','نحلة','1f41d'],['هـ','هاء','هديّة','1f381'],['و','واو','وردة','1f339'],['ي','ياء','يد','270b']];
 const ARN=[['١','واحد'],['٢','اثنان'],['٣','ثلاثة'],['٤','أربعة'],['٥','خمسة'],['٦','ستّة'],['٧','سبعة'],['٨','ثمانية'],['٩','تسعة'],['١٠','عشرة']];
@@ -1173,7 +1175,7 @@ function lvlUI(){$$('#lvl [data-l]').forEach(b=>b.setAttribute('aria-checked',St
 $('#lvl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;LV=+b.dataset.l;try{localStorage.setItem('st-lvl',LV)}catch(x){}lvlUI();sfx('click',.4);if(GAME)showGame(GAME)};lvlUI();
 function gamesReset(){GAME=null;$$('#gtabs .gt').forEach(b=>b.setAttribute('aria-pressed','false'));['Listen','Match','Shadow','House','Pat','Cnt','Big','Mem','Trace','Maze','Face','Shp'].forEach(k=>{const el=$('#g'+k);if(el)el.hidden=true});const h=$('#gPick');if(h)h.hidden=false}
 addEventListener('hashchange',()=>{if(location.hash==='#play')gamesReset()});
-function showGame(g){GAME=g;{const h=$('#gPick');if(h)h.hidden=true}$$('#gtabs .gt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+function showGame(g){GAME=g;{const h=$('#gPick');if(h)h.hidden=true}setTimeout(()=>{const p=['Listen','Match','Shadow','House','Pat','Cnt','Big','Mem','Trace','Maze','Face','Shp'].map(k=>$('#g'+k)).find(e=>e&&!e.hidden);if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},60);$$('#gtabs .gt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
   $('#gListen').hidden=g!=='listen';$('#gMatch').hidden=g!=='match';$('#gShadow').hidden=g!=='shadow';$('#gHouse').hidden=g!=='house';
   [['pat',newPat],['cnt',newCnt],['big',newBig],['mem',newMem],['trace',newTrace],['maze',newMaze],['face',newFace],['shp',newShp]].forEach(([k,f])=>{$('#g'+k[0].toUpperCase()+k.slice(1)).hidden=g!==k;if(g===k)f()});
   if(g==='match')newMatch();if(g==='shadow')newShadow();if(g==='house')newHouse();if(g==='listen')setTimeout(()=>newQ(true),300)}
