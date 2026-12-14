@@ -4,3 +4,5 @@ Third-party assets used in this site
   Copyright (c) Microsoft Corporation. https://github.com/microsoft/fluentui-emoji
 - Font: Rubik — SIL Open Font License 1.1
 - jsPDF — MIT License
+
+Fonts Amiri, Amiri Quran, Alexandria, Baloo Bhaijaan 2, Readex Pro: SIL Open Font License 1.1 (self-hosted via Fontsource).
