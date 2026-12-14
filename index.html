@@ -1605,7 +1605,7 @@ function qWait(ms,run,bar){return new Promise(res=>{let el=0,last=Date.now();con
 function qSay(t,you){const st=$('#qStat');st.hidden=false;st.classList.toggle('you',!!you);$('#qStatT').textContent=t;$('#qBar').style.width='0'}
 let qIntroSeen=false;
 function qIntro(){return new Promise(res=>{if(qIntroSeen)return res(true);qIntroSeen=true;const d=document.createElement('div');d.className='qintro';
-  d.innerHTML=`<div class="bx"><div style="font-size:48px">🗣️</div><h3 style="margin:4px 0;font-size:26px">ردِّد ورائي</h3><ol><li>👂 اسمع الآية من المعلّم</li><li>🎤 عندما يظهر «دورك!» ردِّد الآية بصوتك</li><li>✅ اضغط «ردّدتُها» أو انتظر قليلاً</li></ol><button class="btn main" data-go style="font-size:20px">هيّا نبدأ ←</button></div>`;
+  d.innerHTML=`<div class="bx"><div style="font-size:48px">🗣️</div><h3 style="margin:4px 0;font-size:26px">ردِّد ورائي</h3><ol><li>👂 اسمع الآية من المعلّم</li><li>🎤 عندما يظهر «دورك!» ردِّد الآية بصوتك</li><li>⏳ الموقع ينتظرك حتى تُعيدها</li></ol><button class="btn main" data-go style="font-size:20px">هيّا نبدأ ←</button></div>`;
   d.onclick=e=>{if(e.target.closest('[data-go]')||e.target===d){sfx('click',.4);d.remove();res(e.target!==d)}};document.body.appendChild(d)})}
 function qTurn(ms,run,txt){return new Promise(res=>{document.querySelectorAll('.qturn').forEach(x=>x.remove());const d=document.createElement('div');d.className='qturn';
   d.innerHTML=`<span class="mic">🎤</span><h4>دورك! ردِّد الآية</h4><div class="ay">${txt||''}</div><i><b></b></i><div class="row"><button class="btn" data-ag>🔁 أعد سماعها</button><button class="btn main" data-ok>✅ ردّدتُها</button></div>`;
@@ -1618,7 +1618,7 @@ async function qAyat(list){qStopAll();const run=++qRun,id=SUR[qs][0],talk=$('#qT
       $$('.aya.on,.aya.you').forEach(x=>x.classList.remove('on','you'));if(el){el.classList.add('on');el.scrollIntoView({block:'nearest',behavior:'smooth'})}
       qSay(`🔊 الآية ${QTXT(n)}`+(qRepN>1?` — المرة ${QTXT(r)} من ${QTXT(qRepN)}`:''));
       const d=await qPlayKey(`q-${id}-${n}`,run);if(run!==qRun)return;
-      if(talk&&d){if(el){el.classList.remove('on');el.classList.add('you')}qSay('🗣️ دورك! ردِّد الآية',true);const v=await qTurn(d*1500+2500,run,el?el.innerHTML:'');if(v==='stop'||run!==qRun)return;if(v==='again'){r--;continue}}
+      if(talk&&d){if(el){el.classList.remove('on');el.classList.add('you')}qSay('🗣️ دورك! ردِّد الآية',true);await qWait(d*1500+2500,run,true)}
       else await qWait(600,run)}}
   if(run===qRun){qStopAll();if(list.length>1)celebrate(praise('q'))}}
 $('#qAyat').onclick=e=>{const a=e.target.closest('.aya');if(!a)return;const k=`q-${SUR[qs][0]}-${a.dataset.n}`;if(!REC.has(k)){toast('التلاوة بصوت المعلّم ستُضاف قريباً');return}qAyat([+a.dataset.n])};
