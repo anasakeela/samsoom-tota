@@ -311,7 +311,7 @@ section[hidden]{display:none}
 <div id="gBig" hidden><p class="lead" id="bAsk">اضغط على الصورة الكبيرة.</p><div class="gq bigq" id="bOpt"></div><div class="gbar"><button class="btn main" id="bAgain">اسمع مرة أخرى</button><button class="btn" id="bNew">سؤال آخر</button><span class="stars" id="bStars">النجوم: 0</span></div></div>
 <div id="gTrace" hidden><p class="lead">حرّك إصبعك على الخط المنقّط، وأوصل الصورة إلى مكانها.</p><canvas class="gcv" id="trG" width="640" height="420"></canvas><div class="gbar"><button class="btn" id="trNew">طريق آخر</button><span class="stars" id="trStars">النجوم: 0</span></div></div>
 <div id="gMaze" hidden><p class="lead">اسحب الأرنب بإصبعك في الممرات حتى يصل إلى الجزرة.</p><canvas class="gcv" id="mzG" width="600" height="660"></canvas><div class="gbar"><button class="btn" id="mzNew">متاهة أخرى</button><span class="stars" id="mzStars">النجوم: 0</span></div></div>
-<div id="gFace" hidden><p class="lead">اسحب العينين والرموش والحواجب والأنف والفم، وضع كل قطعة في مكانها على الوجه.</p><canvas class="gcv" id="fcG" width="600" height="880"></canvas><div class="gbar"><button class="btn main" id="fNew">وجه آخر</button></div></div>
+<div id="gFace" hidden><p class="lead">صمّم وجهاً كما تحب: اسحب العيون والحواجب والأنف والفم، وضعها أينما تريد، وكرّرها كما تشاء.</p><canvas class="gcv" id="fcG" width="600" height="840"></canvas><div class="gbar"><button class="btn main" id="fDone">⭐ انتهيت</button><button class="btn" id="fClear">امسح القطع</button><button class="btn" id="fSave">حفظ الصورة</button><button class="btn" id="fNew">وجه آخر</button></div></div>
 <div id="gShp" hidden><p class="lead">اسحب كل شكل وضعه في المربّع المكتوب عليه اسمه.</p><div class="sboxes" id="shBox"></div><div class="stray" id="shTray"></div><div class="gbar"><button class="btn" id="shNew">جولة جديدة</button><span class="stars" id="shStars">النجوم: 0</span></div></div>
 <div id="gMem" hidden><p class="lead">اقلب بطاقتين، وابحث عن كل صورتين متشابهتين.</p><div class="mem" id="memB"></div><div class="gbar"><button class="btn main" id="memNew">لعبة جديدة</button><span class="stars" id="memInfo"></span></div></div>
 </div></section>
@@ -348,6 +348,7 @@ section[hidden]{display:none}
 @media(max-width:700px){.cbook.ch{grid-template-columns:1fr;gap:8px}.cbook.ch .side{position:sticky;top:auto;bottom:0;z-index:6;background:var(--bg);border-top:3px solid var(--line);padding:8px 2px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:104px minmax(0,1fr) minmax(0,1fr);gap:6px;box-shadow:0 -6px 16px #0001}.cbook.ch .pex{grid-column:1;grid-row:1/4;padding:4px;gap:2px;border-width:2px;justify-content:center}.cbook.ch .pex b{font-size:12px}.cbook.ch .pex small{display:none}.cbook.ch .pex img{max-height:118px;object-fit:contain}.cbook.ch #pPal{grid-column:2/4;grid-row:1}.cbook.ch #pPal2{grid-column:2/4;grid-row:2}.cbook.ch .palh{display:none}.cbook.ch .side .pal{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px;scrollbar-width:none}.cbook.ch .sw{width:36px;height:36px;flex:none;border-width:2px}.cbook.ch .pickrow{grid-column:2/4;grid-row:3}.cbook.ch #pUndo{grid-column:1;grid-row:4}.cbook.ch #pClear{grid-column:2;grid-row:4}.cbook.ch #pSave{grid-column:3;grid-row:4}.cbook.ch .side .btn{font-size:14px;padding:6px 4px;min-height:40px}}
 .thumbs button.star{position:relative}.thumbs button.star::after{content:'⭐';position:absolute;top:-8px;left:-8px;font-size:22px}
 .cbook{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start}
+@media(min-width:900px){.cbook .paper{display:flex;justify-content:center}.cbook .paper svg,.cbook .paper canvas{width:auto!important;max-width:100%;height:auto;max-height:calc(100vh - 60px)}.cbook .side{position:sticky;top:16px}#cbook{scroll-margin-top:12px}}
 .cbook .paper svg,.cbook .paper canvas{width:100%;height:auto;display:block}
 .cbook .paper canvas{cursor:pointer;touch-action:manipulation}
 #thumbs img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
@@ -1089,12 +1090,14 @@ function celebrate(w){try{goalBump()}catch(e){}try{window.chalHit&&chalHit()}cat
 /* praise phrases in the child voice: g = games, c = colouring/drawing, q = Quran/duas/stories (falls back to g) */
 const PR={g:[['pr-g1','ما شاء الله!'],['pr-g2','رائع جداً!'],['pr-g3','عمل ممتاز!'],['pr-g4','أنا فخور بك!'],['pr-g5','بارك الله فيك!'],['pr-q4','اختيار رائع!']],next:[['pr-g6','هيّا للتالي!']],c:[['pr-c1','تلوينك جميل!'],['pr-c2','ما أجمل رسمتك!'],['pr-c3','ألوانك رائعة!'],['pr-c4','لوحة جميلة!'],['pr-c5','ما شاء الله!']],cx:[['pr-c6','مثل الصورة تماماً!']],q:[['pr-q1','تلاوة جميلة!'],['pr-q2','من أهل القرآن!'],['pr-q3','حفظك الله!']],good:[['pr-q5','تصرّف جميل!']],st:[['pr-q6','تصبحون على خير!']]};
 Object.values(PR).flat().forEach(x=>REC.add(x[0]));let prLast=null;
-function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);if(window.MOM_ON&&PR.mom&&PR.mom.length&&k!=='st')L=PR.mom;let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;play(x[0],x[1]);prA=REC.has(x[0])?player:null;return x[1]}
+function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].length?PR[k]:PR.g);if(window.MOM_ON&&PR.mom&&PR.mom.length&&k!=='st')L=PR.mom;let x;do{x=L[Math.random()*L.length|0]}while(L.length>1&&x===prLast);prLast=x;const cur=player,busy=cur&&!cur.paused&&!cur.ended&&!(cur.duration&&cur.currentTime>=cur.duration-.05);
+  const go=()=>{if(!window.__prPending)return;window.__prPending=false;play(x[0],x[1]);prA=REC.has(x[0])?player:null};
+  if(busy){window.__prPending=true;prA=null;cur.addEventListener('ended',go,{once:true});cur.addEventListener('error',go,{once:true});setTimeout(go,3500)}else{window.__prPending=false;play(x[0],x[1]);prA=REC.has(x[0])?player:null}return x[1]}
 /* run the next step only after the praise phrase has finished (at least ms) */
 /* 'try again' phrases in the child voice */
 const TRY=['tr-1','tr-2','tr-3','tr-4','tr-5'];['tr-1','tr-2','tr-3','tr-4','tr-5','tr-6'].forEach(k=>REC.add(k));let trLast=null;
 function tryAgain(listen){try{cheer('حاول مرة أخرى 💪')}catch(e){}const L=listen?[...TRY,'tr-6']:TRY;let k;do{k=L[Math.random()*L.length|0]}while(k===trLast);trLast=k;setTimeout(()=>{play(k,'حاول مرة أخرى');if(k==='tr-6'&&listen){const pl=player;pl.addEventListener('ended',()=>{if(player===pl)setTimeout(listen,250)},{once:true})}},350)}
-let prA=null;function pDone(fn,ms=2600){setTimeout(()=>{const a=prA;let done=false;const go=()=>{if(done)return;done=true;setTimeout(fn,200)};if(a&&!a.paused&&!a.ended){a.addEventListener('ended',go,{once:true});a.addEventListener('pause',go,{once:true});a.addEventListener('error',go,{once:true});setTimeout(go,6000)}else{done=true;fn()}},ms)}
+let prA=null;function pDone(fn,ms=2600){const wait=()=>{if(window.__prPending){setTimeout(wait,150);return}chk()};const chk=()=>{const a=prA;let done=false;const go=()=>{if(done)return;done=true;setTimeout(fn,200)};if(a&&!a.paused&&!a.ended){a.addEventListener('ended',go,{once:true});a.addEventListener('pause',go,{once:true});a.addEventListener('error',go,{once:true});setTimeout(go,6000)}else{done=true;fn()}};setTimeout(wait,ms)}
 let player=null;const AV='21';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
@@ -1304,39 +1307,48 @@ function mzStep(r,c){if(!MZ||MZ.done)return;const [pr,pc]=MZ.pos,q=MZ.w[pr][pc];
   const go=e=>{if(!MZ)return;const [r,c]=cell(e),[pr,pc]=MZ.pos;if(r===pr&&c===pc)return;if(Math.abs(r-pr)+Math.abs(c-pc)===1){if(mzStep(r,c)===false&&!on)sfx('wrong',.3)}};
   cv.onpointerdown=e=>{on=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}go(e)};cv.onpointermove=e=>{if(on)go(e)};cv.onpointerup=cv.onpointercancel=()=>{on=false};
   addEventListener('keydown',e=>{if(GAME!=='maze'||!MZ)return;const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(d){e.preventDefault();mzStep(MZ.pos[0]+d[0],MZ.pos[1]+d[1])}})})();
-/* build the face: drag eyes, lashes, brows, nose and mouth onto it */
-let FC=null;const FBOT=680;
-const FSL=(cx,cy)=>[['eye',cx-62,cy-5],['eye',cx+62,cy-5],['lash',cx-62,cy-30],['lash',cx+62,cy-30],['brow',cx-62,cy-62],['brow',cx+62,cy-62],['nose',cx,cy+50],['mouth',cx,cy+108]];
+/* build the face: free creative placement — drag any part, as many as you like, anywhere */
+let FC=null;const FBOT=640;
+const FT=['eye','eyeH','eyeS','lash','brow','browU','nose','noseT','mouth','mouthL','mouthO','blush'];
 function fPart(x,t,X,Y,a=1){x.save();x.globalAlpha=a;x.translate(X,Y);x.lineCap='round';x.lineJoin='round';x.strokeStyle='#3D2412';x.setLineDash([]);
   if(t==='eye'){x.fillStyle='#fff';x.lineWidth=4;x.beginPath();x.ellipse(0,0,28,19,0,0,7);x.fill();x.stroke();x.fillStyle='#6B4226';x.beginPath();x.arc(0,1,12,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(0,1,6,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(4,-3,3,0,7);x.fill()}
+  else if(t==='eyeH'){x.lineWidth=6;x.beginPath();x.arc(0,10,22,Math.PI*1.15,Math.PI*1.85);x.stroke()}
+  else if(t==='eyeS'){x.fillStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(0,0,24,0,7);x.fill();x.stroke();x.fillStyle='#1e88e5';x.beginPath();x.arc(0,0,15,0,7);x.fill();x.fillStyle='#fff';x.beginPath();for(let k=0;k<10;k++){const r=k%2?3.5:9,a=k*Math.PI/5-Math.PI/2;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()}
   else if(t==='lash'){x.lineWidth=4;x.beginPath();x.arc(0,22,30,Math.PI*1.18,Math.PI*1.82);x.stroke();[-.8,-.4,0,.4,.8].forEach(q=>{const bx=Math.sin(q)*30,by=22-Math.cos(q)*30;x.beginPath();x.moveTo(bx,by);x.lineTo(bx+Math.sin(q)*13,by-Math.cos(q)*13);x.stroke()})}
   else if(t==='brow'){x.strokeStyle='#5B3A1E';x.lineWidth=11;x.beginPath();x.moveTo(-28,8);x.quadraticCurveTo(0,-12,28,8);x.stroke()}
+  else if(t==='browU'){x.strokeStyle='#5B3A1E';x.lineWidth=10;x.beginPath();x.moveTo(-28,-6);x.lineTo(28,8);x.stroke()}
   else if(t==='nose'){x.lineWidth=4;x.fillStyle='#F0A982';x.beginPath();x.ellipse(0,0,16,12,0,0,7);x.fill();x.stroke()}
+  else if(t==='noseT'){x.lineWidth=4;x.beginPath();x.moveTo(0,-16);x.lineTo(-10,10);x.quadraticCurveTo(0,16,10,10);x.stroke()}
   else if(t==='mouth'){x.lineWidth=4;x.fillStyle='#e53935';x.beginPath();x.moveTo(-36,-8);x.quadraticCurveTo(0,2,36,-8);x.quadraticCurveTo(0,46,-36,-8);x.closePath();x.fill();x.stroke()}
+  else if(t==='mouthL'){x.lineWidth=6;x.beginPath();x.moveTo(-32,-6);x.quadraticCurveTo(0,22,32,-6);x.stroke()}
+  else if(t==='mouthO'){x.lineWidth=4;x.fillStyle='#b71c1c';x.beginPath();x.ellipse(0,0,15,19,0,0,7);x.fill();x.stroke()}
+  else if(t==='blush'){x.fillStyle='rgba(255,105,140,.55)';x.beginPath();x.ellipse(0,0,26,15,0,0,7);x.fill()}
   x.restore()}
-async function newFace(){const girl=Math.random()<.5,ex=await gLoad(girl?'1f467':'1f466');const slots=FSL(300,330).map(([t,X,Y])=>({t,X,Y,fill:false}));
-  const P=shuf(slots.map(q=>q.t)).map((t,i)=>{const X=90+(i%4)*140,Y=i<4?772:842;return{t,x:X,y:Y,hx:X,hy:Y,done:false}});FC={girl,ex,slots,P,drag:null};drawFace()}
-function drawFace(){const cv=$('#fcG'),x=cv.getContext('2d'),W=cv.width,H=cv.height,{girl,ex}=FC,cx=W/2,cy=330,hc='#5B3A1E';x.clearRect(0,0,W,H);x.lineCap='round';x.lineJoin='round';x.setLineDash([]);
-  x.lineWidth=4;x.strokeStyle='#3D2412';x.fillStyle=girl?'#EC7FA8':'#3B82C4';x.beginPath();x.moveTo(cx-260,FBOT);x.quadraticCurveTo(cx-250,560,cx-90,545);x.lineTo(cx+90,545);x.quadraticCurveTo(cx+250,560,cx+260,FBOT);x.closePath();x.fill();x.stroke();
-  x.fillStyle='#F2C49B';x.fillRect(cx-55,480,110,70);
+function fTray(){return FT.map((t,i)=>({t,x:55+(i%6)*98,y:FBOT+82+Math.floor(i/6)*88}))}
+async function newFace(){const girl=Math.random()<.5;FC={girl,parts:[],drag:null,won:false,tray:fTray()};drawFace()}
+function drawFace(){const cv=$('#fcG'),x=cv.getContext('2d'),W=cv.width,H=cv.height,{girl}=FC,cx=W/2,cy=320,hc='#5B3A1E';x.clearRect(0,0,W,H);x.lineCap='round';x.lineJoin='round';x.setLineDash([]);
+  x.lineWidth=4;x.strokeStyle='#3D2412';x.fillStyle=girl?'#EC7FA8':'#3B82C4';x.beginPath();x.moveTo(cx-250,FBOT);x.quadraticCurveTo(cx-240,550,cx-90,535);x.lineTo(cx+90,535);x.quadraticCurveTo(cx+240,550,cx+250,FBOT);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#F2C49B';x.fillRect(cx-55,470,110,70);
   if(girl){x.fillStyle=hc;x.beginPath();x.roundRect(cx-200,cy-160,400,340,80);x.fill()}
   x.fillStyle='#F9D8B8';[-1,1].forEach(d=>{x.beginPath();x.ellipse(cx+d*172,cy+15,30,46,0,0,7);x.fill();x.stroke()});
   x.beginPath();x.ellipse(cx,cy,170,205,0,0,7);x.fill();x.stroke();
   x.fillStyle=hc;x.beginPath();x.moveTo(cx-182,cy-55);x.ellipse(cx,cy-90,185,145,0,Math.PI*1.05,Math.PI*1.95);x.lineTo(cx+182,cy-55);x.quadraticCurveTo(cx+115,cy-140,cx+20,cy-102);x.quadraticCurveTo(cx-85,cy-150,cx-182,cy-55);x.fill();
   if(girl)[-1,1].forEach(d=>{x.fillStyle='#ff6b9a';x.beginPath();x.ellipse(cx+d*150,cy-182,30,18,d*.5,0,7);x.fill()});
-  x.fillStyle='#fff';x.strokeStyle='#1e88e5';x.lineWidth=4;x.beginPath();x.roundRect(W-140,16,124,140,18);x.fill();x.stroke();if(ex)x.drawImage(ex,W-128,26,100,100);x.fillStyle='#1e88e5';x.font='700 22px "Baloo Bhaijaan 2", sans-serif';x.textAlign='center';x.fillText('مثال',W-78,146);
-  FC.slots.forEach(q=>{if(!q.fill)fPart(x,q.t,q.X,q.Y,.18)});
-  x.fillStyle='#FCE9C4';x.strokeStyle='#E8A33D';x.lineWidth=3;x.beginPath();x.roundRect(14,FBOT+14,W-28,H-FBOT-24,22);x.fill();x.stroke();
-  x.fillStyle='#7B4A26';x.font='700 22px Alexandria, "Baloo Bhaijaan 2", sans-serif';x.fillText('اسحب كل قطعة إلى مكانها على الوجه',cx,FBOT+44);
-  const d=FC.drag&&FC.drag.p;FC.P.forEach(p=>{if(p!==d)fPart(x,p.t,p.x,p.y)});if(d)fPart(x,d.t,d.x,d.y)}
+  x.fillStyle='#F4F0FF';x.strokeStyle='#CFC3FF';x.lineWidth=3;x.beginPath();x.roundRect(10,FBOT+10,W-20,H-FBOT-18,22);x.fill();x.stroke();
+  x.fillStyle='#5E5291';x.font='700 20px Rubik, sans-serif';x.textAlign='center';x.fillText('اسحب ما تحب وضعه أينما تريد — وأعِده هنا لتحذفه',cx,FBOT+40);
+  FC.tray.forEach(p=>fPart(x,p.t,p.x,p.y));
+  const d=FC.drag&&FC.drag.p;FC.parts.forEach(p=>{if(p!==d)fPart(x,p.t,p.x,p.y)});if(d)fPart(x,d.t,d.x,d.y)}
 (()=>{const cv=$('#fcG');
-  cv.onpointerdown=e=>{if(!FC)return;const [X,Y]=cvPt(cv,e),p=[...FC.P].reverse().find(p=>!p.done&&Math.abs(X-p.x)<50&&Math.abs(Y-p.y)<38);if(!p)return;
+  const hit=(L,X,Y)=>[...L].reverse().find(p=>Math.abs(X-p.x)<42&&Math.abs(Y-p.y)<34);
+  cv.onpointerdown=e=>{if(!FC)return;const [X,Y]=cvPt(cv,e);let p=hit(FC.parts,X,Y);
+    if(!p){const t=hit(FC.tray,X,Y);if(!t)return;p={t:t.t,x:t.x,y:t.y};FC.parts.push(p)}else{FC.parts.splice(FC.parts.indexOf(p),1);FC.parts.push(p)}
     FC.drag={p,dx:X-p.x,dy:Y-p.y};sfx('click',.3);try{cv.setPointerCapture(e.pointerId)}catch(_){}drawFace()};
-  cv.onpointermove=e=>{if(!FC||!FC.drag)return;const [X,Y]=cvPt(cv,e),d=FC.drag;d.p.x=X-d.dx;d.p.y=Y-d.dy;drawFace()};
+  cv.onpointermove=e=>{if(!FC||!FC.drag)return;const [X,Y]=cvPt(cv,e),d=FC.drag;d.p.x=X-d.dx;d.p.y=Math.max(20,Y-d.dy);drawFace()};
   cv.onpointerup=cv.onpointercancel=()=>{if(!FC||!FC.drag)return;const p=FC.drag.p;FC.drag=null;
-    const q=FC.slots.filter(q=>!q.fill&&q.t===p.t).sort((a,b)=>Math.hypot(a.X-p.x,a.Y-p.y)-Math.hypot(b.X-p.x,b.Y-p.y))[0];
-    if(q&&Math.hypot(q.X-p.x,q.Y-p.y)<80){q.fill=true;p.done=true;p.x=q.X;p.y=q.Y;sfx('pop',.5);if(FC.P.every(o=>o.done))setTimeout(()=>celebrate(praise()),400)}
-    else{const onFace=p.y<FBOT;p.x=p.hx;p.y=p.hy;if(onFace)sfx('wrong',.4)}drawFace()}})();
+    if(p.y>FBOT-10){FC.parts.splice(FC.parts.indexOf(p),1);sfx('click',.2)}else sfx('pop',.45);drawFace()}})();
+$('#fDone').onclick=()=>{if(!FC)return;if(FC.parts.length<3){toast('أضف عيوناً وأنفاً وفماً أولاً 🙂');return}if(!FC.won){FC.won=true;celebrate(praise())}else sfx('pop',.4)};
+$('#fClear').onclick=()=>{if(!FC)return;FC.parts=[];FC.won=false;drawFace()};
+$('#fSave').onclick=()=>{const cv=$('#fcG'),c=document.createElement('canvas');c.width=cv.width;c.height=FBOT;c.getContext('2d').drawImage(cv,0,0);const a=document.createElement('a');a.download='وجهي.png';a.href=c.toDataURL('image/png');a.click()};
 /* shapes into their boxes */
 let shLeft=0;
 function newShp(){const pool=SH.map((_,i)=>i).filter(i=>!RM('sh',i)),K=shuf(pool).slice(0,LVP([3,4,6,8]));shLeft=K.length;
@@ -1418,7 +1430,7 @@ function pThumbs(){const ex=PM==='ex';$('#pPick').hidden=true;const tb=ex?'':TPL
   $('#pLead').textContent=ex?'للأطفال الأكبر وأصحاب موهبة التلوين: انظر إلى الصورة الملوّنة، ثم لوّن صورتك بنفس الألوان.':'اختر صورة، ثم اختر لوناً واضغط داخل أي جزء لتلوينه.';
   const first=$('#thumbs button');if(first)first.click()}
 $('#pMode').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b||b.dataset.pm===PM)return;PM=b.dataset.pm;$$('#pMode .gt').forEach(x=>x.setAttribute('aria-pressed',x===b));sfx('click',.4);pThumbs()};
-$('#thumbs').onclick=e=>{const b=e.target.closest('[data-t],[data-m]');if(!b)return;if(b.dataset.m!=null)curI=+b.dataset.m;else{curI=-1;cur=+b.dataset.t}$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+$('#thumbs').onclick=e=>{const b=e.target.closest('[data-t],[data-m]');if(!b)return;setTimeout(()=>{if(innerWidth>=900)$('#cbook').scrollIntoView({behavior:'smooth',block:'start'})},120);if(b.dataset.m!=null)curI=+b.dataset.m;else{curI=-1;cur=+b.dataset.t}$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const ex=PM==='ex'&&curI>=0&&PIMG[curI].ex;$('#pEx').hidden=!ex;$('#pPick').hidden=!ex;$('#cbook').classList.toggle('ch',!!ex);if(ex)$('#pExImg').src=PIMG[curI].ex;pickOff();loadTpl()};
 function loadTpl(){pu=[];if(curI<0){pcv=null;$('#pBox').innerHTML=tplSvg(cur);return}
   const box=$('#pBox'),im=new Image(),want=curI;box.innerHTML='<p class="lead" style="text-align:center;padding:40px 0">⏳</p>';
