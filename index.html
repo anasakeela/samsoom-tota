@@ -1139,6 +1139,8 @@ cards($('#colE'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:24px">${c[1
 function playBoth(i,c){play('ar-c'+(i+1),c[0]);const p=player;const next=()=>{if(player===p)play('en-c'+(i+1),c[1],'en')};if(p&&REC.has('ar-c'+(i+1)))p.onended=()=>setTimeout(next,250);else setTimeout(()=>say(c[1],'en'),1400)}
 cards($('#colB'),COL.map((c,i)=>({st:colSt(c),h:`<b style="font-size:24px">${c[0]}</b><small style="color:inherit;opacity:.9;font-size:18px;font-weight:800" dir="ltr">${c[1]}</small>`,go:()=>board('colors',colDot(c),`${c[0]} · ${c[1]}`,()=>playBoth(i,c))})));
 cards($('#shG'),SH.map((s,i)=>({h:`${shapeSvg(s,60)}<small>${s[0]}</small>`,go:()=>board('shapes',shapeSvg(s,150),s[0],()=>play('ar-s'+(i+1),s[0]))})));
+/* speaker pressed before choosing a card: say the first card */
+$$('[data-again]').forEach(b=>{const sec=b.closest('section');const first=()=>{const c=[...sec.querySelectorAll('.grid > *')].find(x=>x.offsetParent!==null);if(c)c.click()};if(!b.onclick||sec.id==='nums')b.onclick=first});
 board('ar',`<span style="color:#ff6b35">ا</span>${pic('1f407',140)}`,'ألف · أرنب',()=>{});board('en',`<span style="color:#ff6b35">Aa</span>${pic('1f34e',140)}`,'A is for Apple',()=>{});
 board('colors',`<span style="width:150px;height:150px;border-radius:50%;background:#e53935;display:inline-block"></span>`,'أحمر · Red',()=>{});board('shapes',shapeSvg(SH[0],150),SH[0][0],()=>{});
 $$('[data-again]').forEach(b=>{});
@@ -1175,10 +1177,15 @@ $('#qAgain').onclick=ask;$('#qNext').onclick=()=>newQ(true);rngUI();newQ(false);
 /* ---------- games: tabs, connect-the-pairs, letter houses ---------- */
 let GAME=null;
 function lvlUI(){$$('#lvl [data-l]').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.l===LV)))}
+/* shrink the open game a little so it fits the screen (no scrolling up and down) */
+function curGameEl(){return ['Listen','Match','Shadow','House','Pat','Cnt','Big','Mem','Trace','Maze','Face','Shp'].map(k=>$('#g'+k)).find(e=>e&&!e.hidden)}
+function fitGame(){const e=curGameEl();if(!e)return;e.style.zoom='';const ph=innerWidth<700,nav=ph?96:24,h=e.getBoundingClientRect().height,av=innerHeight-nav;
+  if(h>av)e.style.zoom=Math.max(.55,av/h).toFixed(3)}
+addEventListener('resize',()=>{clearTimeout(window.__fgT);window.__fgT=setTimeout(fitGame,200)});
 $('#lvl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;LV=+b.dataset.l;try{localStorage.setItem('st-lvl',LV)}catch(x){}lvlUI();sfx('click',.4);if(GAME)showGame(GAME)};lvlUI();
 function gamesReset(){GAME=null;$$('#gtabs .gt').forEach(b=>b.setAttribute('aria-pressed','false'));['Listen','Match','Shadow','House','Pat','Cnt','Big','Mem','Trace','Maze','Face','Shp'].forEach(k=>{const el=$('#g'+k);if(el)el.hidden=true});const h=$('#gPick');if(h)h.hidden=false}
 addEventListener('hashchange',()=>{if(location.hash==='#play')gamesReset()});
-function showGame(g){GAME=g;{const h=$('#gPick');if(h)h.hidden=true}setTimeout(()=>{const p=['Listen','Match','Shadow','House','Pat','Cnt','Big','Mem','Trace','Maze','Face','Shp'].map(k=>$('#g'+k)).find(e=>e&&!e.hidden);if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},60);$$('#gtabs .gt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+function showGame(g){GAME=g;{const h=$('#gPick');if(h)h.hidden=true}setTimeout(()=>{fitGame();const p=curGameEl();if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},80);setTimeout(fitGame,700);setTimeout(fitGame,1600);$$('#gtabs .gt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
   $('#gListen').hidden=g!=='listen';$('#gMatch').hidden=g!=='match';$('#gShadow').hidden=g!=='shadow';$('#gHouse').hidden=g!=='house';
   [['pat',newPat],['cnt',newCnt],['big',newBig],['mem',newMem],['trace',newTrace],['maze',newMaze],['face',newFace],['shp',newShp]].forEach(([k,f])=>{$('#g'+k[0].toUpperCase()+k.slice(1)).hidden=g!==k;if(g===k)f()});
   if(g==='match')newMatch();if(g==='shadow')newShadow();if(g==='house')newHouse();if(g==='listen')setTimeout(()=>newQ(true),300)}
