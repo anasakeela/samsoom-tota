@@ -1,7 +1,7 @@
 /* تعلّم مع سمسوم وتوتة – two modes:
    online  : nothing is downloaded up front; each picture/sound is saved the first time it is used
    offline : the parent chooses «بدون إنترنت» and the whole site is downloaded once (message 'offline-all') */
-const C='st-v41';      /* page files – renewed with each version */
+const C='st-v42';      /* page files – renewed with each version */
 const M='st-media';    /* pictures, sounds and fonts – kept across versions (changed files get new names) */
 const isMedia=u=>/\/(img|audio|media|fonts)\//.test(new URL(u,location.href).pathname);
 const cacheFor=u=>caches.open(isMedia(u)?M:C);
