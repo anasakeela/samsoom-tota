@@ -690,7 +690,7 @@ footer a{color:inherit}
 <button class="mopt" id="mOffline"><img src="img/1f4e5.svg" alt=""><b>بدون إنترنت</b><span>نحمّل الموقع كاملاً مرة واحدة (حوالي ٢٠ ميغابايت)، ثم يعمل في أي وقت بلا إنترنت.</span><small class="mnote">⏳ التحميل يأخذ من دقيقة إلى عدة دقائق حسب سرعة الإنترنت. أبقِ الصفحة مفتوحة حتى تظهر «تمّ»، ويمكن استخدام الموقع أثناء التحميل.</small></button>
 </div></div></div>
 <div class="dlbar" id="dlBar" hidden><span id="dlTxt"></span><i><em id="dlFill"></em></i><small id="dlHint">قد يستغرق دقائق حسب سرعة الإنترنت. أبقِ الصفحة مفتوحة، ويمكنك الاستخدام أثناء التحميل.</small></div>
-<footer><button class="modebtn" id="modeBtn" type="button">🌐 يعمل مع الإنترنت · تغيير</button><br>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><br><small class="cpy">© 2026 «تعلّم مع سمسوم وتوتة» – جميع الحقوق محفوظة لـ أ. أنس حسام عكيلة. يُمنع نسخ الموقع أو محتواه أو أصواته أو إعادة نشره دون إذن كتابي.</small></footer>
+<footer><button class="modebtn" id="modeBtn" type="button">🌐 يعمل مع الإنترنت · تغيير</button> <button class="modebtn" id="updBtn" type="button">🔄 تحديث الموقع</button><br>إعداد أ. أنس حسام عكيلة – غزة، فلسطين · <a href="https://wa.me/970597198376" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك</a><br><small class="cpy">© 2026 «تعلّم مع سمسوم وتوتة» – جميع الحقوق محفوظة لـ أ. أنس حسام عكيلة. يُمنع نسخ الموقع أو محتواه أو أصواته أو إعادة نشره دون إذن كتابي.</small></footer>
 <div class="toast" id="toast"></div>
 <style>.rev{background:#fff3cd;border:2px solid #f4b400;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
 .mdlg{position:fixed;inset:0;z-index:60;background:#2b235099;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -2256,5 +2256,9 @@ addEventListener('hashchange',()=>{route();scrollTo(0,0);if(goTo){const t=$('#'+
 let goTo=null;$('.menu').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)goTo=a.dataset.go});
 }
 </script>
+<script>document.getElementById('updBtn').onclick=async()=>{const b=document.getElementById('updBtn');b.textContent='⏳ جارٍ التحديث…';
+  try{if('caches' in window)for(const k of await caches.keys())if(k!=='st-media')await caches.delete(k);
+    if('serviceWorker' in navigator){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update().catch(()=>{})}}catch(e){}
+  location.reload()};</script>
 </body>
 </html>
