@@ -3,131 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B1026">
 <title>سباق العقول – تحدَّ صديقك</title>
-<meta name="description" content="سباق العقول: مسابقة أسئلة بين لاعبَين عبر الإنترنت: أنشئ غرفة، أرسل الرمز لصديقك، وأجيبا عن الأسئلة نفسها، ومن يجمع نقاطاً أكثر يفوز.">
+<meta name="description" content="سباق العقول: مسابقة أسئلة بين متسابقَين عبر الإنترنت في الدين والسيرة، والعلوم، والتاريخ، والجغرافيا. ١٥ سؤالاً ووسائل مساعدة، ومن يجمع نقاطاً أكثر يفوز.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800;900&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFF6E6;--card:#fff;--ink:#3D2412;--br:#7B4A26;--honey:#E8A33D;--acc:#FF7A2F;--ok:#2E9E5B;--no:#D9483B;--line:#F0DDBB}
+:root{--bg:#0B1026;--bg2:#171042;--glass:rgba(255,255,255,.06);--line:rgba(233,196,106,.28);--gold:#E9C46A;--gold2:#FFE7A3;--ink:#F4F1FF;--mute:#A9A6C9;--ok:#3DDC97;--no:#FF5D6C;--fire:#FF7A45}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Readex Pro",system-ui,sans-serif;min-height:100vh}
-h1,h2,h3,.big,button{font-family:Alexandria,"Readex Pro",sans-serif}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.6 "Readex Pro",system-ui,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#3A1F7A 0,transparent 60%),radial-gradient(900px 600px at 0% 110%,#0E4A6B 0,transparent 55%),linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed;overflow-x:clip}
+h1,h2,h3,button,.f{font-family:Alexandria,"Readex Pro",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:var(--honey);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-header h1{margin:0;font-size:24px;font-weight:900;color:var(--ink)}
-header small{color:var(--ink);font-weight:500}
-main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
-.scr[hidden]{display:none}
-.card{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 6px 0 var(--line);margin-bottom:18px}
-label{display:block;font-weight:600;margin-bottom:6px}
-input{width:100%;font:inherit;font-size:20px;padding:12px 16px;border:3px solid var(--line);border-radius:16px;background:#fffdf8;color:var(--ink)}
-input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn{display:block;width:100%;font-size:20px;font-weight:800;border:0;border-radius:18px;padding:14px;margin-top:12px;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 5px 0 #c9561a}
-.btn.alt{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 5px 0 var(--line)}
-.btn:active{transform:translateY(3px);box-shadow:none}
+.scr[hidden],[hidden]{display:none!important}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:18px}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#B8862B);-webkit-background-clip:text;background-clip:text;color:transparent}
+label,.lbl{display:block;font-weight:600;color:var(--mute);margin:0 0 8px;font-size:15px}
+input{width:100%;font:inherit;font-size:20px;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(0,0,0,.25);color:var(--ink)}
+input::placeholder{color:#6E6A93}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{display:block;width:100%;font-size:20px;font-weight:800;border:0;border-radius:18px;padding:15px;margin-top:12px;cursor:pointer;color:#1B1240;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 30px rgba(233,196,106,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.wa{background:linear-gradient(180deg,#3BE07F,#1FAA59);color:#05240F;text-decoration:none;text-align:center}
 .btn:disabled{opacity:.5}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.hero{text-align:center;padding:10px 0 4px}
-.hero .title{font-family:Alexandria;font-size:46px;font-weight:900;line-height:1.1;margin:4px 0 2px;color:var(--acc);text-shadow:0 3px 0 var(--line)}
-.hero .big{font-size:34px;font-weight:900;line-height:1.15;margin:0 0 6px}
-.hero p{margin:0;color:var(--br)}
-.vs{display:flex;justify-content:center;align-items:center;gap:14px;font-size:54px;margin:16px 0 6px}
-.vs b{font-family:Alexandria;font-size:26px;background:var(--ink);color:#fff;border-radius:50%;width:56px;height:56px;display:grid;place-items:center}
-.code{font-family:Alexandria;font-size:64px;font-weight:900;letter-spacing:10px;text-align:center;color:var(--acc);direction:ltr;margin:6px 0}
-.muted{color:var(--br);text-align:center;margin:4px 0}
-.wait{display:flex;justify-content:center;gap:8px;margin:14px 0}.wait i{width:14px;height:14px;border-radius:50%;background:var(--honey);animation:b 1s infinite}.wait i:nth-child(2){animation-delay:.15s}.wait i:nth-child(3){animation-delay:.3s}
-@keyframes b{50%{transform:translateY(-10px)}}
-.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
-.pl{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 12px}
-.pl.me{border-color:var(--acc)}
-.pl .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pl .s{font-family:Alexandria;font-weight:900;font-size:26px}
-.bar{height:10px;background:#f3e6cf;border-radius:9px;overflow:hidden;margin-top:4px}.bar span{display:block;height:100%;background:var(--honey);width:0;transition:width .4s}
-.qn{color:var(--br);font-weight:600;margin-bottom:4px}
-.q{font-family:Alexandria;font-size:26px;font-weight:800;line-height:1.35;margin:0 0 16px}
-.opts{display:grid;gap:12px}
-.opt{font-size:21px;font-weight:700;text-align:right;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:18px;padding:14px 18px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
-.opt.ok{background:#E3F6EA;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
-.opt.no{background:#FDE6E3;border-color:var(--no);box-shadow:0 4px 0 var(--no)}
-.mahak{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:Alexandria;font-size:18px;font-weight:800;margin:0 0 14px;padding:11px;border-radius:16px;border:3px dashed #E5484D;background:#fff;color:#C62828;cursor:pointer}
-.mahak small{font-family:"Readex Pro";font-weight:500;font-size:14px;color:var(--br)}
-.mahak.on{background:#E5484D;color:#fff;border-style:solid;animation:pulse 1s infinite}.mahak.on small{color:#fff}
-.mahak:disabled{opacity:.45;cursor:default;animation:none}
-@keyframes pulse{50%{transform:scale(1.03)}}
-.wait[hidden],.sum[hidden]{display:none}
-.pts{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);font-family:Alexandria;font-size:56px;font-weight:900;pointer-events:none;animation:up 1s forwards;z-index:9}
-@keyframes up{to{transform:translate(-50%,-140%);opacity:0}}
-.sum{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:16px}
-.sum th,.sum td{padding:9px 6px;border-bottom:2px solid var(--line);text-align:center}
-.sum th:first-child,.sum td:first-child{text-align:right;font-weight:700}
-.sum thead th{font-family:Alexandria;font-weight:800;color:var(--br)}
-.sum .win{color:var(--ok);font-weight:800}
-.res{text-align:center}.res .em{font-size:80px;line-height:1}
-.res h2{font-size:32px;margin:8px 0}
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cats button{font-size:15px;font-weight:700;padding:10px 4px;border-radius:14px;border:3px solid var(--line);background:#fffdf8;color:var(--ink);cursor:pointer}.cats button.on{border-color:var(--acc);background:#FFE9D9}
-.flagimg{display:block;width:150px;height:auto;margin:0 auto 14px;filter:drop-shadow(0 3px 4px #0003)}
-.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lv button{font-size:17px;font-weight:800;padding:12px 6px;border-radius:16px;border:3px solid var(--line);background:#fffdf8;color:var(--ink);cursor:pointer}
-.lv button.on{border-color:var(--acc);background:#FFE9D9}
-.tag{display:inline-block;background:#FFE9D9;color:var(--ink);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-weight:600;z-index:9}
-.toast[hidden]{display:none}
-footer{text-align:center;color:var(--br);font-size:14px;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>🧠 سباق العقول</h1><small>تحدَّ صديقك عبر الإنترنت</small></header>
 <main>
 
+<style>
+.hero{text-align:center;padding:26px 0 18px;position:relative}
+.hero .crown{font-size:40px;filter:drop-shadow(0 6px 14px rgba(233,196,106,.5))}
+.hero h1{margin:2px 0 0;font-size:clamp(64px,17vw,128px);font-weight:900;line-height:1;letter-spacing:-1px;filter:drop-shadow(0 8px 30px rgba(233,196,106,.35));animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 8px 44px rgba(233,196,106,.6))}}
+.hero .sub{font-family:Alexandria;font-size:clamp(18px,4.5vw,24px);font-weight:700;margin:12px 0 4px;color:var(--ink)}
+.hero p{color:var(--mute);margin:0 auto;max-width:520px}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--gold2)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 8px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;font-size:18px;font-weight:800;transition:.2s}
+.cats button i{font-style:normal;font-size:38px;line-height:1.1}
+.cats button small{font-family:"Readex Pro";font-weight:400;font-size:13px;color:var(--mute)}
+.cats button.on{border-color:var(--gold);background:linear-gradient(160deg,rgba(233,196,106,.22),rgba(233,196,106,.05));box-shadow:0 0 0 2px rgba(233,196,106,.35),0 12px 30px rgba(233,196,106,.15)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lv button{font-size:16px;font-weight:800;padding:13px 4px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
+.lv button.on{border-color:var(--gold);background:rgba(233,196,106,.16);color:var(--gold2)}
+.sp{height:16px}
+</style>
 <section class="scr" id="sHome">
-  <div class="hero"><div class="vs">🧠<b>VS</b>🧠</div><h2 class="title">سباق العقول</h2><p class="big">مَن يعرف أكثر؟</p><p>اختر المجال والمستوى، وتحدَّ صديقك في ١٠ أسئلة. الأكثر نقاطاً يفوز، وعند التعادل يفوز الأسرع.</p></div>
-  <div class="card">
+  <div class="hero">
+    <div class="crown">👑</div>
+    <h1 class="gold">سباق العقول</h1>
+    <p class="sub">مَن يعرف أكثر؟ تحدَّ صديقك الآن</p>
+    <p>اختر المسابقة والمستوى، وأجيبا عن ١٥ سؤالاً. الأكثر نقاطاً يفوز، وعند التعادل يفوز الأسرع.</p>
+    <div class="chips"><span>١٥ سؤالاً</span><span>✂️ حذف إجابة</span><span>🔥 على المحك</span><span>🔄 سؤال بديل</span></div>
+  </div>
+  <div class="glass">
     <label for="nm">اسمك</label>
-    <input id="nm" maxlength="20" placeholder="مثلاً: أحمد" autocomplete="nickname">
-    <label style="margin-top:14px">القسم</label>
+    <input id="nm" maxlength="20" placeholder="اكتب اسمك" autocomplete="nickname">
+    <div class="sp"></div>
+    <span class="lbl">اختر المسابقة</span>
     <div class="cats" id="cat"></div>
-    <label style="margin-top:14px">مستوى الأسئلة</label>
+    <div class="sp"></div>
+    <span class="lbl">المستوى</span>
     <div class="lv" id="lv"><button data-l="0" class="on">🟢 سهل</button><button data-l="1">🟠 صعب</button><button data-l="2">🔴 صعب جداً</button></div>
-    <button class="btn" id="bCreate">➕ أنشئ غرفة جديدة</button>
+    <button class="btn" id="bCreate">✨ أنشئ غرفة جديدة</button>
     <button class="btn alt" id="bJoinShow">🔑 عندي رمز من صديقي</button>
     <div id="joinBox" hidden>
-      <label for="cd" style="margin-top:14px">رمز الغرفة</label>
-      <input id="cd" inputmode="numeric" maxlength="4" placeholder="٤ أرقام" style="text-align:center;letter-spacing:8px;direction:ltr">
+      <div class="sp"></div>
+      <label for="cd">رمز الغرفة</label>
+      <input id="cd" inputmode="numeric" maxlength="4" placeholder="٤ أرقام" style="text-align:center;letter-spacing:10px;direction:ltr;font-size:28px">
       <button class="btn" id="bJoin">ادخل الغرفة</button>
     </div>
   </div>
 </section>
 
+<style>
+.code{font-family:Alexandria;font-size:clamp(64px,18vw,96px);font-weight:900;letter-spacing:12px;text-align:center;direction:ltr;margin:4px 0}
+.muted{color:var(--mute);text-align:center;margin:4px 0}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:2px 12px;font-weight:600;font-size:14px}
+.wait{display:flex;justify-content:center;gap:8px;margin:14px 0}.wait i{width:12px;height:12px;border-radius:50%;background:var(--gold);animation:b 1s infinite}.wait i:nth-child(2){animation-delay:.15s}.wait i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-10px);opacity:.5}}
+</style>
 <section class="scr" id="sWait" hidden>
-  <div class="card" style="text-align:center">
-    <p class="muted">أرسل هذا الرمز لصديقك · <span class="tag" id="wLv"></span></p>
-    <div class="code" id="wCode">----</div>
+  <div class="glass" style="text-align:center">
+    <p class="muted">أرسل هذا الرمز لصديقك</p>
+    <div class="code gold" id="wCode">----</div>
+    <span class="tag" id="wLv"></span>
     <div class="wait"><i></i><i></i><i></i></div>
     <p class="muted">ننتظر دخول صديقك…</p>
-    <a class="btn" id="bWa" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;background:#25D366;box-shadow:0 5px 0 #1a9e4b">أرسل الرمز عبر واتساب</a>
+    <a class="btn wa" id="bWa" href="#" target="_blank" rel="noopener">أرسل الرمز عبر واتساب</a>
     <button class="btn alt" id="bCopy">نسخ رابط الدعوة</button>
     <button class="btn alt" id="bCancel">رجوع</button>
   </div>
 </section>
 
+<style>
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.pl{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:12px 14px;backdrop-filter:blur(10px)}
+.pl.me{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.pl .n{font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.pl .s{font-family:Alexandria;font-weight:900;font-size:30px;line-height:1.2}
+.bar{height:6px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .4s}
+.qn{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-weight:600;margin-bottom:10px;font-size:15px}
+.q{font-family:Alexandria;font-size:clamp(22px,5vw,28px);font-weight:800;line-height:1.45;margin:0 0 18px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px;align-items:start}
+.opts{display:grid;gap:12px}
+.opt{font-size:20px;font-weight:700;text-align:right;background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--gold);background:rgba(233,196,106,.08)}
+.opt.ok{background:rgba(61,220,151,.18);border-color:var(--ok);color:#CFFFE8}
+.opt.no{background:rgba(255,93,108,.16);border-color:var(--no);color:#FFD6DA}
+.opt.gone{opacity:.18;pointer-events:none;text-decoration:line-through}
+.life{display:grid;gap:10px}
+.life button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font-size:12px;font-weight:700;line-height:1.3}
+.life button i{font-style:normal;font-size:28px}
+.life button:hover{border-color:var(--gold)}
+.life button:disabled{opacity:.3;cursor:default;filter:grayscale(1)}
+.life #bMahak.on{background:linear-gradient(180deg,#FF9A5A,var(--fire));border-color:var(--fire);color:#2A0B00;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 30px rgba(255,122,69,.6)}}
+.flagimg{display:block;width:160px;height:auto;margin:0 auto 14px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pts{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);font-family:Alexandria;font-size:64px;font-weight:900;pointer-events:none;animation:up 1s forwards;z-index:9;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+@keyframes up{to{transform:translate(-50%,-150%);opacity:0}}
+@media(max-width:420px){.stage{grid-template-columns:minmax(0,1fr) 76px;gap:10px}.opt{font-size:18px;padding:14px}}
+</style>
 <section class="scr" id="sPlay" hidden>
   <div class="score">
-    <div class="pl me"><div class="n" id="meN">أنا</div><div class="s" id="meS">0</div><div class="bar"><span id="meB"></span></div></div>
+    <div class="pl me"><div class="n" id="meN">أنا</div><div class="s gold" id="meS">0</div><div class="bar"><span id="meB"></span></div></div>
     <div class="pl"><div class="n" id="opN">صديقي</div><div class="s" id="opS">0</div><div class="bar"><span id="opB"></span></div></div>
   </div>
-  <div class="card">
-    <div class="qn"><span id="qn"></span> · <span class="tag" id="pLv"></span></div>
+  <div class="glass">
+    <div class="qn"><span id="qn"></span><span class="tag" id="pLv"></span></div>
     <p class="q" id="qt"></p>
-    <button class="mahak" id="bMahak" type="button">🔥 على المحك <small>×٢ — مرة واحدة</small></button>
-    <div class="opts" id="opts"></div>
+    <div class="stage">
+      <div class="opts" id="opts"></div>
+      <div class="life">
+        <button id="lDel" type="button" title="يحذف إجابة خاطئة"><i>✂️</i>حذف إجابة</button>
+        <button id="bMahak" type="button" title="صح = +٢ · خطأ = −٢"><i>🔥</i>على المحك</button>
+        <button id="lSwap" type="button" title="يبدّل السؤال بسؤال آخر"><i>🔄</i>سؤال بديل</button>
+      </div>
+    </div>
   </div>
 </section>
 
+<style>
+.res{text-align:center}.res .em{font-size:84px;line-height:1;filter:drop-shadow(0 10px 30px rgba(233,196,106,.45))}
+.res h2{font-size:clamp(28px,7vw,40px);margin:8px 0}
+.sum{width:100%;border-collapse:collapse;margin:16px 0 4px;font-size:15px}
+.sum th,.sum td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:center}
+.sum th:first-child,.sum td:first-child{text-align:right;color:var(--mute);font-weight:600}
+.sum thead th{font-family:Alexandria;font-weight:800;color:var(--ink)}
+.sum .win{color:var(--gold2)}
+</style>
 <section class="scr" id="sEnd" hidden>
-  <div class="card res">
+  <div class="glass res">
     <div class="em" id="rEm">🏆</div>
-    <h2 id="rT"></h2>
+    <h2 id="rT" class="gold"></h2>
     <p id="rS" class="muted"></p>
     <table class="sum" id="rSum" hidden></table>
     <div class="wait" id="rWait" hidden><i></i><i></i><i></i></div>
@@ -136,7 +168,11 @@ footer{text-align:center;color:var(--br);font-size:14px;padding:20px}
 </section>
 
 </main>
-<footer>نسخة تجريبية · إعداد أ. أنس حسام عكيلة – غزة، فلسطين<br>© 2026 جميع الحقوق محفوظة</footer>
+<style>
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 20px 26px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1B1240;border:1px solid var(--gold);color:var(--ink);padding:10px 18px;border-radius:14px;font-weight:600;z-index:9}
+</style>
+<footer>نسخة تجريبية · إعداد أ. أنس حسام عكيلة – غزة، فلسطين<br>© 2026 «سباق العقول» – جميع الحقوق محفوظة</footer>
 <div class="toast" id="toast" hidden></div>
 
 <script type="module">
@@ -145,7 +181,7 @@ import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,runTransaction,serve
 const app=initializeApp({apiKey:"AIzaSyAT-N3pZsF9DPBWFK7LQuEBfHhOrXjWSxw",authDomain:"al-muslim-al-saghir.firebaseapp.com",projectId:"al-muslim-al-saghir"});
 const db=getFirestore(app);
 
-const N=10,$=q=>document.querySelector(q),AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const N=15,$=q=>document.querySelector(q),AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 /* بنك الأسئلة: لكل قسم ثلاثة مستويات [سهل، صعب، صعب جداً]؛ كل سؤال: [السؤال، الجواب الصحيح، خطأ، خطأ] */
 const CATS=[
 ['ilm','🧪🕌 علمي وديني'],['din','🕌 ديني'],['sahaba','🤝 صحابة'],['sira','🌙 سيرة'],['tar','📜 تاريخي'],['math','➗ رياضيات'],['sport','⚽ رياضة'],
@@ -476,7 +512,10 @@ function shufS(a,seed){const r=rng([...seed].reduce((x,c)=>x+c.charCodeAt(0),0))
 const Q=[],META=[];
 for(const [k] of CATS)if(B[k])B[k].forEach((L,lv)=>L.forEach(q=>{Q.push(q);META.push([k,lv])}));
 const LVN=['🟢 سهل','🟠 صعب','🔴 صعب جداً'],CATN=Object.fromEntries(CATS),ILM=['din','sahaba','sira','sci'];
-const inCat=(cat,k)=>cat==='mix'||(cat==='ilm'?ILM.includes(k):k===cat);
+const GROUPS={din:['din','sahaba','sira'],ilm:['sci','math'],tar:['tar','shakh'],geo:['cap','flag']};
+const GN=[['din','🕌','ديني وسيرة','القرآن، السيرة، الصحابة'],['ilm','🔬','علمي','علوم ورياضيات'],['tar','📜','تاريخ','تاريخ إسلامي وشخصيات'],['geo','🌍','جغرافيا','بلاد وعواصم وأعلام']];
+const inCat=(cat,k)=>(GROUPS[cat]||[cat]).includes(k);
+const grpOf=qs=>{const c=new Set(qs.map(i=>META[i]?.[0]));const g=GN.find(([k])=>[...c].every(x=>GROUPS[k].includes(x)));return g?g[1]+' '+g[2]:''};
 function poolFor(cat,lv){let p=Q.map((_,i)=>i).filter(i=>inCat(cat,META[i][0])&&META[i][1]===lv);
   if(p.length<N)p=p.concat(Q.map((_,i)=>i).filter(i=>inCat(cat,META[i][0])&&META[i][1]!==lv&&!p.includes(i)).slice(0,N-p.length));return p}
 
@@ -484,14 +523,14 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
 const show=id=>document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!==id);
 const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let LV=0,CAT='mix',me=0,code='',room=null,unsub=null,qi=0,score=0,good=0,card=0,armed=false,sumT=0,qT=0,t0=0,busy=false;
+let LV=0,CAT='din',usedDel=false,usedSwap=false,swapQ={},me=0,code='',room=null,unsub=null,qi=0,score=0,good=0,card=0,armed=false,sumT=0,qT=0,t0=0,busy=false;
 try{$('#nm').value=localStorage.getItem('mq-name')||''}catch(e){}
 const name=()=>{const n=$('#nm').value.trim().slice(0,20);if(!n){toast('اكتب اسمك أولاً');$('#nm').focus();return''}try{localStorage.setItem('mq-name',n)}catch(e){}return n};
 const fail=e=>{console.error(e);toast(/permission/i.test(e.message)?'الغرف غير مفعّلة بعد في قاعدة البيانات':'تعذّر الاتصال، تأكد من الإنترنت');busy=false};
 
-$('#cat').innerHTML=CATS.map(([k,n])=>`<button data-c="${k}"${k==='mix'?' class="on"':''}>${n}</button>`).join('');
+$('#cat').innerHTML=GN.map(([k,i,n,d])=>`<button data-c="${k}"${k==='din'?' class="on"':''}><i>${i}</i>${n}<small>${d}</small></button>`).join('');
 $('#cat').onclick=e=>{const b=e.target.closest('button');if(!b)return;CAT=b.dataset.c;document.querySelectorAll('#cat button').forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mq-cat',CAT)}catch(e){}};
-try{const c=localStorage.getItem('mq-cat');if(c&&CATN[c])document.querySelector(`#cat [data-c="${c}"]`).click()}catch(e){}
+try{const c=localStorage.getItem('mq-cat');if(c&&GROUPS[c])document.querySelector(`#cat [data-c="${c}"]`).click()}catch(e){}
 $('#lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;LV=+b.dataset.l;document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mq-lv',LV)}catch(e){}};
 try{const l=+localStorage.getItem('mq-lv')||0;document.querySelector(`#lv [data-l="${l}"]`).click()}catch(e){}
 $('#bJoinShow').onclick=()=>{$('#joinBox').hidden=false;$('#cd').focus()};
@@ -507,7 +546,7 @@ $('#bJoin').onclick=async()=>{const n=name();if(!n||busy)return;const c=$('#cd')
     if(ok==='none'){toast('لا توجد غرفة بهذا الرمز');busy=false;return}if(ok==='full'){toast('هذه الغرفة ممتلئة');busy=false;return}
     code=c;me=2;enter()}catch(e){fail(e)}};
 
-function enter(){busy=false;qi=0;score=0;good=0;card=0;armed=false;sumT=0;show('sWait');$('#wCode').textContent=code;
+function enter(){busy=false;qi=0;score=0;good=0;card=0;armed=false;sumT=0;usedDel=false;usedSwap=false;swapQ={};show('sWait');$('#wCode').textContent=code;
   const link=location.origin+location.pathname+'?room='+code;
   $('#bWa').href='https://wa.me/?text='+encodeURIComponent('تعال نتسابق في «سباق العقول» 🧠\nرمز الغرفة: '+code+'\n'+link);
   if(unsub)unsub();unsub=onSnapshot(doc(db,'mqRooms',code),s=>{room=s.data();if(!room)return;
@@ -518,22 +557,27 @@ $('#bCancel').onclick=()=>{if(unsub)unsub();unsub=null;show('sHome')};
 $('#bAgain').onclick=()=>{if(unsub)unsub();unsub=null;history.replaceState(null,'',location.pathname);show('sHome')};
 
 function startPlay(){show('sPlay');ask()}
-function paint(){if(!room)return;const o=me===1?2:1;const cs=[...new Set(room.qs.map(i=>META[i]?.[0]))],L=(cs.length===1?CATN[cs[0]]:cs.every(k=>ILM.includes(k))?CATN.ilm:CATN.mix)+' · '+LVN[META[room.qs[0]]?.[1]??0];$('#wLv').textContent=L;$('#pLv').textContent=L;
+function paint(){if(!room)return;const o=me===1?2:1;const L=grpOf(room.qs)+' · '+LVN[META[room.qs[0]]?.[1]??0];$('#wLv').textContent=L;$('#pLv').textContent=L;
   $('#meN').textContent=(room['p'+me]||'أنا')+' (أنت)';$('#opN').textContent=room['p'+o]||'صديقك';
   $('#meS').textContent=AD(room['s'+me]||0);$('#opS').textContent=AD(room['s'+o]||0);
   $('#meB').style.width=(room['i'+me]||0)/N*100+'%';$('#opB').style.width=(room['i'+o]||0)/N*100+'%';
   if(!$('#sEnd').hidden)result()}
-function ask(){if(qi>=N){finish();return}const q=Q[room.qs[qi]];
+const cur=()=>swapQ[qi]??room.qs[qi];
+function lifeUI(){const m=$('#bMahak');m.disabled=!!card;m.classList.toggle('on',armed);m.innerHTML=armed?'<i>🔥</i>مُفعّلة ×٢':'<i>🔥</i>على المحك';
+  $('#lDel').disabled=usedDel;$('#lSwap').disabled=usedSwap}
+function ask(){if(qi>=N){finish();return}const q=Q[cur()];
   $('#qn').textContent='السؤال '+AD(qi+1)+' من '+AD(N);$('#qt').innerHTML=(q[4]?`<img class="flagimg" src="flags/${q[4]}.svg" alt="">`:'')+E(q[0]);
-  $('#opts').innerHTML=shuf([1,2,3]).map(k=>`<button class="opt" data-k="${k}">${E(q[k])}</button>`).join('');
-  const m=$('#bMahak');m.disabled=!!card;m.classList.toggle('on',armed);m.innerHTML=card?'🔥 على المحك <small>استُعملت</small>':armed?'🔥 على المحك مُفعّلة! <small>صح = +٢ · خطأ = −٢</small>':'🔥 على المحك <small>×٢ — مرة واحدة</small>';qT=Date.now()}
-$('#bMahak').onclick=()=>{if(card||busy)return;armed=!armed;ask2()};
-function ask2(){const m=$('#bMahak');m.classList.toggle('on',armed);m.innerHTML=armed?'🔥 على المحك مُفعّلة! <small>صح = +٢ · خطأ = −٢</small>':'🔥 على المحك <small>×٢ — مرة واحدة</small>'}
+  $('#opts').innerHTML=shuf([1,2,3]).map(k=>`<button class="opt" data-k="${k}">${E(q[k])}</button>`).join('');lifeUI();qT=Date.now()}
+$('#bMahak').onclick=()=>{if(card||busy)return;armed=!armed;lifeUI();if(armed)toast('على المحك: صح = +٢ · خطأ = −٢')};
+$('#lDel').onclick=()=>{if(usedDel||busy)return;usedDel=true;const w=[...document.querySelectorAll('#opts .opt:not([data-k="1"]):not(.gone)')];if(w.length)w[Math.random()*w.length|0].classList.add('gone');lifeUI()};
+$('#lSwap').onclick=()=>{if(usedSwap||busy)return;const lv=META[room.qs[0]][1],grp=GN.find(([k])=>META[room.qs[qi]]&&GROUPS[k].includes(META[room.qs[qi]][0]));
+  const pool=Q.map((_,i)=>i).filter(i=>!room.qs.includes(i)&&META[i][1]===lv&&(!grp||GROUPS[grp[0]].includes(META[i][0])));if(!pool.length){toast('لا يوجد سؤال بديل');return}
+  const seed=[...code].reduce((a,c)=>a+c.charCodeAt(0),0)+qi*7+me*13;usedSwap=true;swapQ[qi]=pool[seed%pool.length];ask()};
 const pop=(t,c)=>{const d=document.createElement('div');d.className='pts';d.style.color=c;d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)};
-$('#opts').onclick=async e=>{const b=e.target.closest('.opt');if(!b||busy)return;busy=true;const right=b.dataset.k==='1';
+$('#opts').onclick=async e=>{const b=e.target.closest('.opt');if(!b||busy||b.classList.contains('gone'))return;busy=true;const right=b.dataset.k==='1';
   b.classList.add(right?'ok':'no');if(!right)$('#opts [data-k="1"]').classList.add('ok');sumT+=Date.now()-qT;
   const pts=armed?2:1;if(right){score+=pts;good++}else if(armed)score-=2;
-  if(armed){card=(qi+1)*(right?1:-1);armed=false;pop(right?'+٢ 🔥':'−٢',right?'#2E9E5B':'#D9483B')}else if(right)pop('+١','#2E9E5B');
+  if(armed){card=(qi+1)*(right?1:-1);armed=false;pop(right?'+٢ 🔥':'−٢',right?'#3DDC97':'#FF5D6C')}else if(right)pop('+١','#3DDC97');
   qi++;const u={['s'+me]:score,['i'+me]:qi,['c'+me]:good,['k'+me]:card};if(qi>=N){u['t'+me]=Date.now()-t0;u['a'+me]=Math.round(sumT/N)}
   updateDoc(doc(db,'mqRooms',code),u).catch(fail);
   setTimeout(()=>{busy=false;ask()},right?700:1400)};
