@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>مسابقات – تحدَّ صديقك</title>
+<meta name="description" content="مسابقة أسئلة بين لاعبَين عبر الإنترنت: أنشئ غرفة، أرسل الرمز لصديقك، وأجيبا عن الأسئلة نفسها، ومن يجمع نقاطاً أكثر يفوز.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800;900&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6E6;--card:#fff;--ink:#3D2412;--br:#7B4A26;--honey:#E8A33D;--acc:#FF7A2F;--ok:#2E9E5B;--no:#D9483B;--line:#F0DDBB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Readex Pro",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.big,button{font-family:Alexandria,"Readex Pro",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--honey);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:24px;font-weight:900;color:var(--ink)}
+header small{color:var(--ink);font-weight:500}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+.scr[hidden]{display:none}
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 6px 0 var(--line);margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:20px;padding:12px 16px;border:3px solid var(--line);border-radius:16px;background:#fffdf8;color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:block;width:100%;font-size:20px;font-weight:800;border:0;border-radius:18px;padding:14px;margin-top:12px;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 5px 0 #c9561a}
+.btn.alt{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.hero{text-align:center;padding:10px 0 4px}
+.hero .big{font-size:34px;font-weight:900;line-height:1.15;margin:0 0 6px}
+.hero p{margin:0;color:var(--br)}
+.vs{display:flex;justify-content:center;align-items:center;gap:14px;font-size:54px;margin:16px 0 6px}
+.vs b{font-family:Alexandria;font-size:26px;background:var(--ink);color:#fff;border-radius:50%;width:56px;height:56px;display:grid;place-items:center}
+.code{font-family:Alexandria;font-size:64px;font-weight:900;letter-spacing:10px;text-align:center;color:var(--acc);direction:ltr;margin:6px 0}
+.muted{color:var(--br);text-align:center;margin:4px 0}
+.wait{display:flex;justify-content:center;gap:8px;margin:14px 0}.wait i{width:14px;height:14px;border-radius:50%;background:var(--honey);animation:b 1s infinite}.wait i:nth-child(2){animation-delay:.15s}.wait i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-10px)}}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.pl{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 12px}
+.pl.me{border-color:var(--acc)}
+.pl .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .s{font-family:Alexandria;font-weight:900;font-size:26px}
+.bar{height:10px;background:#f3e6cf;border-radius:9px;overflow:hidden;margin-top:4px}.bar span{display:block;height:100%;background:var(--honey);width:0;transition:width .4s}
+.qn{color:var(--br);font-weight:600;margin-bottom:4px}
+.q{font-family:Alexandria;font-size:26px;font-weight:800;line-height:1.35;margin:0 0 16px}
+.opts{display:grid;gap:12px}
+.opt{font-size:21px;font-weight:700;text-align:right;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:18px;padding:14px 18px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.opt.ok{background:#E3F6EA;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.opt.no{background:#FDE6E3;border-color:var(--no);box-shadow:0 4px 0 var(--no)}
+.res{text-align:center}.res .em{font-size:80px;line-height:1}
+.res h2{font-size:32px;margin:8px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-weight:600;z-index:9}
+.toast[hidden]{display:none}
+footer{text-align:center;color:var(--br);font-size:14px;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>🏆 مسابقات</h1><small>تحدَّ صديقك عبر الإنترنت</small></header>
+<main>
+
+<section class="scr" id="sHome">
+  <div class="hero"><div class="vs">🧒<b>VS</b>👧</div><p class="big">مَن يعرف أكثر؟</p><p>١٠ أسئلة لكما معاً، ومن يجمع نقاطاً أكثر يفوز.</p></div>
+  <div class="card">
+    <label for="nm">اسمك</label>
+    <input id="nm" maxlength="20" placeholder="مثلاً: أحمد" autocomplete="nickname">
+    <button class="btn" id="bCreate">➕ أنشئ غرفة جديدة</button>
+    <button class="btn alt" id="bJoinShow">🔑 عندي رمز من صديقي</button>
+    <div id="joinBox" hidden>
+      <label for="cd" style="margin-top:14px">رمز الغرفة</label>
+      <input id="cd" inputmode="numeric" maxlength="4" placeholder="٤ أرقام" style="text-align:center;letter-spacing:8px;direction:ltr">
+      <button class="btn" id="bJoin">ادخل الغرفة</button>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="sWait" hidden>
+  <div class="card" style="text-align:center">
+    <p class="muted">أرسل هذا الرمز لصديقك</p>
+    <div class="code" id="wCode">----</div>
+    <div class="wait"><i></i><i></i><i></i></div>
+    <p class="muted">ننتظر دخول صديقك…</p>
+    <a class="btn" id="bWa" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;background:#25D366;box-shadow:0 5px 0 #1a9e4b">أرسل الرمز عبر واتساب</a>
+    <button class="btn alt" id="bCopy">نسخ رابط الدعوة</button>
+    <button class="btn alt" id="bCancel">رجوع</button>
+  </div>
+</section>
+
+<section class="scr" id="sPlay" hidden>
+  <div class="score">
+    <div class="pl me"><div class="n" id="meN">أنا</div><div class="s" id="meS">0</div><div class="bar"><span id="meB"></span></div></div>
+    <div class="pl"><div class="n" id="opN">صديقي</div><div class="s" id="opS">0</div><div class="bar"><span id="opB"></span></div></div>
+  </div>
+  <div class="card">
+    <div class="qn" id="qn"></div>
+    <p class="q" id="qt"></p>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<section class="scr" id="sEnd" hidden>
+  <div class="card res">
+    <div class="em" id="rEm">🏆</div>
+    <h2 id="rT"></h2>
+    <p id="rS" class="muted"></p>
+    <div class="wait" id="rWait" hidden><i></i><i></i><i></i></div>
+    <button class="btn" id="bAgain">🔁 مسابقة جديدة</button>
+  </div>
+</section>
+
+</main>
+<footer>نسخة تجريبية · إعداد أ. أنس حسام عكيلة – غزة، فلسطين<br>© 2026 جميع الحقوق محفوظة</footer>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const app=initializeApp({apiKey:"AIzaSyAT-N3pZsF9DPBWFK7LQuEBfHhOrXjWSxw",authDomain:"al-muslim-al-saghir.firebaseapp.com",projectId:"al-muslim-al-saghir"});
+const db=getFirestore(app);
+
+/* بنك الأسئلة: [السؤال، الجواب الصحيح، خيار خاطئ، خيار خاطئ] */
+const Q=[
+['كم عدد أركان الإسلام؟','خمسة','أربعة','ستة'],
+['كم عدد أركان الإيمان؟','ستة','خمسة','سبعة'],
+['ما أول سورة في المصحف؟','الفاتحة','البقرة','الناس'],
+['ما أطول سورة في القرآن؟','البقرة','آل عمران','يس'],
+['ما أقصر سورة في القرآن؟','الكوثر','الإخلاص','العصر'],
+['كم عدد سور القرآن الكريم؟','١١٤','١٠٠','١٢٠'],
+['كم عدد أجزاء القرآن الكريم؟','٣٠','٢٠','٦٠'],
+['في أي شهر نصوم؟','رمضان','شعبان','شوال'],
+['ما اسم والد النبي ﷺ؟','عبد الله','عبد المطلب','أبو طالب'],
+['ما اسم أم النبي ﷺ؟','آمنة بنت وهب','خديجة','حليمة السعدية'],
+['في أي مدينة وُلد النبي ﷺ؟','مكة المكرمة','المدينة المنورة','الطائف'],
+['إلى أي مدينة هاجر النبي ﷺ؟','المدينة المنورة','مكة المكرمة','القدس'],
+['كم عدد الصلوات المفروضة في اليوم والليلة؟','خمس','ثلاث','سبع'],
+['كم ركعة في صلاة الفجر؟','ركعتان','ثلاث','أربع'],
+['كم ركعة في صلاة المغرب؟','ثلاث','ركعتان','أربع'],
+['كم ركعة في صلاة العصر؟','أربع','ثلاث','ركعتان'],
+['ما اسم الملَك الذي نزل بالوحي على النبي ﷺ؟','جبريل','ميكائيل','إسرافيل'],
+['مَن أول الأنبياء؟','آدم','نوح','إبراهيم'],
+['مَن خاتم الأنبياء والمرسلين؟','محمد ﷺ','عيسى','موسى'],
+['مَن النبي الذي التقمه الحوت؟','يونس','يوسف','أيوب'],
+['مَن النبي الذي صنع السفينة؟','نوح','هود','صالح'],
+['مَن بنى الكعبة مع ابنه إسماعيل؟','إبراهيم','آدم','محمد ﷺ'],
+['إلى أين نتّجه في الصلاة؟','الكعبة','المسجد الأقصى','الشرق'],
+['ما أول كلمة نزلت من القرآن؟','اقرأ','الحمد لله','قل'],
+['في أي شهر يكون عيد الأضحى؟','ذو الحجة','رمضان','محرّم'],
+['ما المسجد الذي في القدس؟','المسجد الأقصى','المسجد الحرام','المسجد النبوي'],
+['كم عدد أيام الأسبوع؟','سبعة','ستة','ثمانية'],
+['كم شهراً في السنة؟','١٢','١٠','١٤'],
+['ما الكوكب الذي نعيش عليه؟','الأرض','المريخ','زُحَل'],
+['ما أكبر كوكب في المجموعة الشمسية؟','المشتري','الأرض','عطارد'],
+['كم رِجلاً للعنكبوت؟','ثمانية','ستة','أربعة'],
+['كم رِجلاً للنملة؟','ستة','ثمانية','أربعة'],
+['ما أسرع حيوان على اليابسة؟','الفهد','الحصان','الأسد'],
+['ما أكبر حيوان في العالم؟','الحوت الأزرق','الفيل','الزرافة'],
+['ماذا تصنع النحلة؟','العسل','الحليب','الحرير'],
+['أيّ حيوان يُلقَّب بسفينة الصحراء؟','الجمل','الحصان','الفيل'],
+['ما عاصمة فلسطين؟','القدس','غزة','نابلس'],
+['كم لوناً في قوس قزح؟','سبعة','خمسة','عشرة'],
+['أين يعيش السمك؟','في الماء','في الصحراء','على الشجر'],
+['ما الذي نتنفّسه لنعيش؟','الهواء','الماء','التراب'],
+['٥ + ٣ = ؟','٨','٧','٩'],
+['٩ − ٤ = ؟','٥','٦','٤'],
+['٣ × ٤ = ؟','١٢','٧','١٤'],
+['١٠ ÷ ٢ = ؟','٥','٢','٨'],
+['ما ضد كلمة «كبير»؟','صغير','طويل','سريع'],
+['ما جمع كلمة «كتاب»؟','كُتُب','كتابات','كاتبون'],
+];
+const N=10,$=q=>document.querySelector(q),AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
+const show=id=>document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!==id);
+const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me=0,code='',room=null,unsub=null,qi=0,score=0,t0=0,busy=false;
+try{$('#nm').value=localStorage.getItem('mq-name')||''}catch(e){}
+const name=()=>{const n=$('#nm').value.trim().slice(0,20);if(!n){toast('اكتب اسمك أولاً');$('#nm').focus();return''}try{localStorage.setItem('mq-name',n)}catch(e){}return n};
+const fail=e=>{console.error(e);toast(/permission/i.test(e.message)?'الغرف غير مفعّلة بعد في قاعدة البيانات':'تعذّر الاتصال، تأكد من الإنترنت');busy=false};
+
+$('#bJoinShow').onclick=()=>{$('#joinBox').hidden=false;$('#cd').focus()};
+$('#bCreate').onclick=async()=>{const n=name();if(!n||busy)return;busy=true;
+  try{const qs=shuf(Q.map((_,i)=>i)).slice(0,N);
+    for(let t=0;t<8;t++){const c=String(1000+Math.random()*9000|0),r=doc(db,'mqRooms',c);
+      try{await setDoc(r,{p1:n,p2:'',qs,state:'wait',s1:0,s2:0,i1:0,i2:0,t1:0,t2:0,createdAt:serverTimestamp()});code=c;break}catch(e){if(!/permission/i.test(e.message)||t===7)throw e}}
+    me=1;enter()}catch(e){fail(e)}};
+$('#bJoin').onclick=async()=>{const n=name();if(!n||busy)return;const c=$('#cd').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+  if(c.length!==4){toast('الرمز ٤ أرقام');return}busy=true;
+  try{const r=doc(db,'mqRooms',c);
+    const ok=await runTransaction(db,async tx=>{const s=await tx.get(r);if(!s.exists())return'none';if(s.data().p2)return'full';tx.update(r,{p2:n,state:'play',startAt:serverTimestamp()});return'ok'});
+    if(ok==='none'){toast('لا توجد غرفة بهذا الرمز');busy=false;return}if(ok==='full'){toast('هذه الغرفة ممتلئة');busy=false;return}
+    code=c;me=2;enter()}catch(e){fail(e)}};
+
+function enter(){busy=false;qi=0;score=0;show('sWait');$('#wCode').textContent=code;
+  const link=location.origin+location.pathname+'?room='+code;
+  $('#bWa').href='https://wa.me/?text='+encodeURIComponent('تعال نتسابق في «مسابقات» 🏆\nرمز الغرفة: '+code+'\n'+link);
+  if(unsub)unsub();unsub=onSnapshot(doc(db,'mqRooms',code),s=>{room=s.data();if(!room)return;
+    if(room.state==='play'&&!$('#sWait').hidden){t0=Date.now();startPlay()}
+    paint()})}
+$('#bCopy').onclick=async()=>{const link=location.origin+location.pathname+'?room='+code;try{await navigator.clipboard.writeText(link);toast('نُسخ الرابط')}catch(e){toast(link)}};
+$('#bCancel').onclick=()=>{if(unsub)unsub();unsub=null;show('sHome')};
+$('#bAgain').onclick=()=>{if(unsub)unsub();unsub=null;history.replaceState(null,'',location.pathname);show('sHome')};
+
+function startPlay(){show('sPlay');ask()}
+function paint(){if(!room)return;const o=me===1?2:1;
+  $('#meN').textContent=(room['p'+me]||'أنا')+' (أنت)';$('#opN').textContent=room['p'+o]||'صديقك';
+  $('#meS').textContent=AD(room['s'+me]||0);$('#opS').textContent=AD(room['s'+o]||0);
+  $('#meB').style.width=(room['i'+me]||0)/N*100+'%';$('#opB').style.width=(room['i'+o]||0)/N*100+'%';
+  if(!$('#sEnd').hidden)result()}
+function ask(){if(qi>=N){finish();return}const q=Q[room.qs[qi]];
+  $('#qn').textContent='السؤال '+AD(qi+1)+' من '+AD(N);$('#qt').textContent=q[0];
+  $('#opts').innerHTML=shuf([1,2,3]).map(k=>`<button class="opt" data-k="${k}">${E(q[k])}</button>`).join('')}
+$('#opts').onclick=async e=>{const b=e.target.closest('.opt');if(!b||busy)return;busy=true;const right=b.dataset.k==='1';
+  b.classList.add(right?'ok':'no');if(!right)$('#opts [data-k="1"]').classList.add('ok');if(right)score++;
+  qi++;const u={['s'+me]:score,['i'+me]:qi};if(qi>=N)u['t'+me]=Date.now()-t0;
+  updateDoc(doc(db,'mqRooms',code),u).catch(fail);
+  setTimeout(()=>{busy=false;ask()},right?700:1400)};
+function finish(){show('sEnd');result()}
+function result(){const o=me===1?2:1,a=room['s'+me]||0,b=room['s'+o]||0,done=(room['i'+o]||0)>=N;
+  $('#rS').textContent=`أنت: ${AD(a)} من ${AD(N)} · ${room['p'+o]||'صديقك'}: ${AD(b)}`;$('#rWait').hidden=done;
+  if(!done){$('#rEm').textContent='⏳';$('#rT').textContent='انتهيتَ! ننتظر صديقك…';return}
+  let w=a>b?1:a<b?-1:0;if(!w){const ta=room['t'+me]||0,tb=room['t'+o]||0;w=ta&&tb?(ta<tb?1:ta>tb?-1:0):0}
+  $('#rEm').textContent=w>0?'🏆':w<0?'🥈':'🤝';$('#rT').textContent=w>0?'مبروك، فزت!':w<0?'فاز صديقك، حاول مرة أخرى!':'تعادل!';
+  if(a===b&&w)$('#rS').textContent+=' · الفوز للأسرع'}
+
+const pre=new URLSearchParams(location.search).get('room');if(pre){$('#joinBox').hidden=false;$('#cd').value=pre}
+show('sHome');
+</script>
+</body>
+</html>
