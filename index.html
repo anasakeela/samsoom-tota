@@ -1167,10 +1167,10 @@ function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].lengt
 const TRY=['tr-1','tr-2','tr-3','tr-4','tr-5'];['tr-1','tr-2','tr-3','tr-4','tr-5','tr-6'].forEach(k=>REC.add(k));let trLast=null;
 function tryAgain(listen){try{cheer('حاول مرة أخرى 💪')}catch(e){}const L=listen?[...TRY,'tr-6']:TRY;let k;do{k=L[Math.random()*L.length|0]}while(k===trLast);trLast=k;setTimeout(()=>{play(k,'حاول مرة أخرى');if(k==='tr-6'&&listen){const pl=player;pl.addEventListener('ended',()=>{if(player===pl)setTimeout(listen,250)},{once:true})}},350)}
 let prA=null;function pDone(fn,ms=2600){const wait=()=>{if(window.__prPending){setTimeout(wait,150);return}chk()};const chk=()=>{const a=prA;let done=false;const go=()=>{if(done)return;done=true;setTimeout(fn,200)};if(a&&!a.paused&&!a.ended){a.addEventListener('ended',go,{once:true});a.addEventListener('pause',go,{once:true});a.addEventListener('error',go,{once:true});setTimeout(go,6000)}else{done=true;fn()}};setTimeout(wait,ms)}
-let player=null;const AV='21';
+let player=null;const AV='22';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
-  try{if(player){player.pause()}}catch(e){}
+  try{if(player){player.pause()}if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
   player=new Audio(AUD[key]||('audio/'+key+'.mp3?v='+AV));player.play().catch(()=>say(text,lang))}
 function say(){}
 
@@ -2102,12 +2102,13 @@ function stQBtn(){$('#stQT').textContent=stQ?'✋ وقفات الأسئلة: ت�
 $('#stQT').onclick=()=>{stQ=!stQ;try{localStorage.setItem('st-q',stQ?'1':'0')}catch(e){}stQBtn();sfx('click',.4)};stQBtn();
 function needQ(p){return stQ&&p&&p.q&&!qSeen}
 function showQ(id){const p=ST&&ST.p[id];if(!p||PG!==id||document.querySelector('.stq'))return;qSeen=true;stStop();sfx('pop',.4);
-  const d=document.createElement('div');d.className='stq';d.innerHTML=`<div class="bx"><div class="sg">قِف</div><div class="who">✋ وقفة لولي الأمر: اسأل طفلك</div><p class="qq">${esc(p.q)}</p><div class="row"><button class="btn main" data-qn>${p.next?'تابع القصة ←':'تمّ 👍'}</button></div></div>`;
+  const d=document.createElement('div');d.className='stq';d.innerHTML=`<div class="bx"><div class="sg">قِف</div><div class="who">✋ وقفة لولي الأمر: اسأل طفلك</div><p class="qq">${esc(p.q)}</p><div class="row"><button class="btn" data-qs>🔊 اقرأ السؤال</button><button class="btn main" data-qn>${p.next?'تابع القصة ←':'تمّ 👍'}</button></div></div>`;
   d.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;sfx('click',.4);if(b.hasAttribute('data-qs')){kid(p.q,true);return}stStop();d.remove();if(p.next&&PG===id)go(p.next)};
   document.body.appendChild(d)}
 function openStory(k){ST=STORIES[k];hist=[];$('#stList').hidden=true;$('#stRead').hidden=false;$('#stTitle').textContent=ST.t;go(ST.start)}
-function stStop(){try{if(player)player.pause()}catch(e){}}
-function kid(){}
+function stStop(){try{if(player)player.pause();if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+function kid(text,hi){if(!('speechSynthesis' in window)||!text)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.pitch=hi?2:1.7;u.rate=.88;
+  const v=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ar'));const f=v.find(v=>/female|zeina|hoda|salma|laila|mariam|amira|إناث/i.test(v.name))||v[0];if(f)u.voice=f;speechSynthesis.speak(u)}catch(e){}}
 function snd(s){if(!s)return;if(s.startsWith('sfx:'))sfx(s.slice(4),.5);else play(s,'')}
 function go(id,back){const p=ST.p[id];if(!p)return;if(!back&&PG)hist.push(PG);PG=id;qSeen=false;stStop();document.querySelectorAll('.stq').forEach(x=>x.remove());
   const st=$('#stStage');st.className='sstage '+(p.bg||'day');
@@ -2117,7 +2118,7 @@ function go(id,back){const p=ST.p[id];if(!p)return;if(!back&&PG)hist.push(PG);PG
   if(p.pic){st.className='sstage pic';h=`<img class="spic" src="${p.pic}" alt="">`}
   if(p.next)h+=`<button class="snav nx" data-nav="n" aria-label="التالي"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;if(hist.length)h+=`<button class="snav pv" data-nav="b" aria-label="السابق"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
   st.innerHTML=h;$('#stText').textContent=p.txt;
-  const key=`st-${ST.id}-${id}`;$('#stVoice').hidden=!REC.has(key);$('#stVoice').onclick=()=>{if(REC.has(key))play(key,'')};
+  const key=`st-${ST.id}-${id}`;$('#stVoice').hidden=false;$('#stVoice').onclick=()=>{if(REC.has(key))play(key,'');else kid(p.txt.replace(/ﷺ/g,'صلى الله عليه وسلم'))};
   const N=Math.max(...Object.values(ST.p).map(q=>q.n||0));$('#stDots').innerHTML=Array.from({length:N},(_,k)=>`<i class="${k<(p.n||0)?'on':''}"></i>`).join('');
   const c=$('#stCtl');
   if(p.choice){c.innerHTML=`<div class="stch">${p.choice.map((o,k)=>`<button data-c="${k}"><span>${o.i.map(i=>`<img src="${src(i)}" alt="">`).join('')}</span>${esc(o.t)}</button>`).join('')}</div><div class="stnav">${hist.length?'<button class="btn" data-b>→ السابق</button>':''}</div>`}
