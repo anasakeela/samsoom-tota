@@ -42,6 +42,8 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
 .pick.on{border-color:var(--blue);background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(249,115,22,.08));box-shadow:0 6px 18px -6px rgba(37,99,235,.25)}
 body.dark .pick.on{border-color:#fbbf24;background:linear-gradient(135deg,rgba(37,99,235,.25),rgba(249,115,22,.2))}
 </style>
+
+
 </head>
 <body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
@@ -92,6 +94,7 @@ body.dark .namebox{background:rgba(23,37,84,.4);border-color:rgba(59,130,246,.3)
   <div class="lv" id="lv"><button class="pick" data-l="0">🟢 سهل</button><button class="pick on" data-l="1">🟡 متوسط</button><button class="pick" data-l="2">🔴 صعب</button></div>
   <button class="btn" id="bCreate">ابدأ السباق الآن <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></button>
   <p class="hint">«ابدأ السباق» ينشئ غرفة ويعطيك رمزاً ترسله لصديقك، فيكتبه في خانة الرمز ويضغط «ادخل».</p>
+  <p class="copy">إعداد أ. أنس حسام عكيلة – غزة، فلسطين · © 2026 جميع الحقوق محفوظة</p>
   <button id="bJoinShow" hidden></button><div id="joinBox" hidden></div>
 </section>
 
@@ -203,6 +206,52 @@ body.dark .opt.ok{background:rgba(16,185,129,.15);color:#a7f3d0}body.dark .opt.n
 </main>
 <footer style="text-align:center;font-size:12px;color:var(--mute);padding:14px 8px 4px">إعداد أ. أنس حسام عكيلة – غزة، فلسطين · © 2026 «سباق العقول» – جميع الحقوق محفوظة</footer>
 
+<style>
+/* ===== شاشة واحدة بلا تمرير (جوال ولابتوب) ===== */
+html,body{height:100%}
+body{min-height:100dvh;height:100dvh;padding:8px;justify-content:center;overflow:hidden}
+.main{margin-top:0!important;max-height:calc(100dvh - 16px);display:flex;flex-direction:column}
+.main>.scr{padding:clamp(12px,2.6vh,30px) clamp(14px,3vw,30px);overflow-y:auto;scrollbar-width:none}
+.main>.scr::-webkit-scrollbar{display:none}
+body>footer{display:none}
+.copy{font-size:11px;color:var(--mute);text-align:center;margin:8px 0 0}
+.themeb{top:8px;left:8px;padding:6px 10px;font-size:12px}
+.hd{margin-bottom:clamp(8px,2vh,22px)}
+.logo{width:clamp(40px,7vh,60px);height:clamp(40px,7vh,60px);margin-bottom:clamp(4px,1.2vh,12px)}.logo svg{width:60%;height:60%}
+.hd h1{font-size:clamp(28px,6vh,52px);margin-bottom:2px;line-height:1.2}
+.hd .sub{font-size:clamp(14px,2.2vh,18px);margin:0 0 2px}
+.hd .desc{font-size:clamp(12px,1.8vh,15px);line-height:1.5}
+.feat{margin-top:8px}
+.pair{gap:10px;margin-bottom:clamp(8px,2vh,20px)}
+.namebox{padding:clamp(8px,1.4vh,14px)}.namebox label{margin-bottom:6px;font-size:13px}.namebox label span{width:24px;height:24px}
+input{padding:8px 12px}
+.lbl{margin:0 0 clamp(6px,1.2vh,12px);font-size:13px}
+.cats{gap:8px;margin-bottom:clamp(8px,2vh,20px)}.cats button{padding:clamp(6px,1.2vh,12px) 4px}.cats button i{font-size:clamp(18px,3vh,24px);margin-bottom:2px}
+.lv{gap:8px}.lv button{padding:clamp(7px,1.2vh,12px) 6px;font-size:13px}
+.btn{padding:clamp(10px,1.8vh,16px);font-size:clamp(15px,2.2vh,18px);margin-top:clamp(8px,1.4vh,12px)}
+.hint{margin-top:6px;font-size:11px}
+@media(max-width:640px){.feat{display:none}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cats button{font-size:12px}}
+@media(max-height:720px){.hd .desc{display:none}.hint{display:none}}
+@media(max-height:640px){.logo{display:none}.feat{display:none}}
+/* اللعب */
+.score{gap:8px;margin-bottom:clamp(8px,1.6vh,16px)}.pl{padding:clamp(6px,1.2vh,12px) 10px}.pl .av{width:30px;height:30px;font-size:15px}
+.qn{margin-bottom:6px}.qn .cnt,.timer{padding:4px 10px;font-size:13px}
+.tbar{height:7px;margin-bottom:clamp(8px,1.6vh,18px)}
+.qbox{padding:clamp(10px,2vh,22px);margin-bottom:clamp(8px,1.6vh,18px)}.qbox .tg{margin-bottom:6px}
+.q{font-size:clamp(16px,2.8vh,24px);line-height:1.6}
+.flagimg{width:clamp(80px,14vh,140px);margin-bottom:6px}
+.opts{gap:clamp(6px,1.2vh,12px)}.opt{padding:clamp(9px,1.6vh,15px) 12px;font-size:clamp(14px,2.1vh,16px)}.opt b{width:28px;height:28px}
+.life{gap:clamp(6px,1.2vh,10px)}.life button{padding:clamp(5px,1vh,10px) 2px}.life button i{font-size:clamp(18px,3vh,24px)}
+.rev{margin-top:clamp(8px,1.4vh,16px);padding-top:clamp(8px,1.4vh,14px);display:flex;gap:10px;align-items:center}
+.rev .ans{display:none}.rev .me{flex:1;padding:10px 12px;margin:0}.rev .btn{width:auto;flex:none;margin:0;padding:12px 18px;font-size:15px}
+/* النهاية */
+.res .em{width:clamp(48px,9vh,80px);height:clamp(48px,9vh,80px);font-size:clamp(26px,5vh,40px);margin-bottom:8px}
+.res h2{font-size:clamp(22px,4.4vh,34px);margin-bottom:2px}
+.sum{border-spacing:0 5px;margin:8px 0 4px}.sum td{padding:clamp(6px,1.2vh,11px) 8px}
+.code{font-size:clamp(52px,12vh,88px)}
+.opts{grid-template-columns:minmax(0,1fr)}@media(min-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.namebox label{font-size:12px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.namebox.or input{letter-spacing:2px}.jrow{flex-direction:column;gap:6px}.jb{padding:7px}.namebox label span{display:none}}
+</style>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
