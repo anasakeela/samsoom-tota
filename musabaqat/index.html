@@ -49,6 +49,19 @@ input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px
 .opt{font-size:21px;font-weight:700;text-align:right;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:18px;padding:14px 18px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
 .opt.ok{background:#E3F6EA;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
 .opt.no{background:#FDE6E3;border-color:var(--no);box-shadow:0 4px 0 var(--no)}
+.mahak{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:Alexandria;font-size:18px;font-weight:800;margin:0 0 14px;padding:11px;border-radius:16px;border:3px dashed #E5484D;background:#fff;color:#C62828;cursor:pointer}
+.mahak small{font-family:"Readex Pro";font-weight:500;font-size:14px;color:var(--br)}
+.mahak.on{background:#E5484D;color:#fff;border-style:solid;animation:pulse 1s infinite}.mahak.on small{color:#fff}
+.mahak:disabled{opacity:.45;cursor:default;animation:none}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.wait[hidden],.sum[hidden]{display:none}
+.pts{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);font-family:Alexandria;font-size:56px;font-weight:900;pointer-events:none;animation:up 1s forwards;z-index:9}
+@keyframes up{to{transform:translate(-50%,-140%);opacity:0}}
+.sum{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:16px}
+.sum th,.sum td{padding:9px 6px;border-bottom:2px solid var(--line);text-align:center}
+.sum th:first-child,.sum td:first-child{text-align:right;font-weight:700}
+.sum thead th{font-family:Alexandria;font-weight:800;color:var(--br)}
+.sum .win{color:var(--ok);font-weight:800}
 .res{text-align:center}.res .em{font-size:80px;line-height:1}
 .res h2{font-size:32px;margin:8px 0}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cats button{font-size:15px;font-weight:700;padding:10px 4px;border-radius:14px;border:3px solid var(--line);background:#fffdf8;color:var(--ink);cursor:pointer}.cats button.on{border-color:var(--acc);background:#FFE9D9}
@@ -105,6 +118,7 @@ footer{text-align:center;color:var(--br);font-size:14px;padding:20px}
   <div class="card">
     <div class="qn"><span id="qn"></span> · <span class="tag" id="pLv"></span></div>
     <p class="q" id="qt"></p>
+    <button class="mahak" id="bMahak" type="button">🔥 على المحك <small>×٢ — مرة واحدة</small></button>
     <div class="opts" id="opts"></div>
   </div>
 </section>
@@ -114,6 +128,7 @@ footer{text-align:center;color:var(--br);font-size:14px;padding:20px}
     <div class="em" id="rEm">🏆</div>
     <h2 id="rT"></h2>
     <p id="rS" class="muted"></p>
+    <table class="sum" id="rSum" hidden></table>
     <div class="wait" id="rWait" hidden><i></i><i></i><i></i></div>
     <button class="btn" id="bAgain">🔁 مسابقة جديدة</button>
   </div>
@@ -132,7 +147,7 @@ const db=getFirestore(app);
 const N=10,$=q=>document.querySelector(q),AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 /* بنك الأسئلة: لكل قسم ثلاثة مستويات [سهل، صعب، صعب جداً]؛ كل سؤال: [السؤال، الجواب الصحيح، خطأ، خطأ] */
 const CATS=[
-['din','🕌 ديني'],['tar','📜 تاريخي'],['math','➗ رياضيات'],['sport','⚽ رياضة'],
+['ilm','🧪🕌 علمي وديني'],['din','🕌 ديني'],['sahaba','🤝 صحابة'],['sira','🌙 سيرة'],['tar','📜 تاريخي'],['math','➗ رياضيات'],['sport','⚽ رياضة'],
 ['cap','🌍 بلاد وعواصم'],['flag','🚩 أعلام الدول'],['shakh','👤 شخصيات'],['sci','🔬 علوم'],['lug','✍️ لغة عربية'],['mix','🎲 منوّعات']];
 const B={};
 B.din=[[
@@ -364,6 +379,76 @@ B.shakh=[[
 ['مَن الصحابي الذي جمع القرآن في عهد أبي بكر؟','زيد بن ثابت','عبد الله بن مسعود','أُبيّ بن كعب'],
 ['مَن شاعر الرسول ﷺ؟','حسان بن ثابت','كعب بن زهير','لبيد بن ربيعة'],
 ]];
+B.sahaba=[[
+['مَن أول من أسلم من الرجال الأحرار؟','أبو بكر الصديق','عمر بن الخطاب','عثمان بن عفان'],
+['مَن أول من أسلم من الصبيان؟','علي بن أبي طالب','زيد بن حارثة','أنس بن مالك'],
+['مَن الصحابي الملقّب بالصدّيق؟','أبو بكر','عمر بن الخطاب','علي بن أبي طالب'],
+['مَن الصحابي الملقّب بأسد الله؟','حمزة بن عبد المطلب','خالد بن الوليد','علي بن أبي طالب'],
+['مَن أم المؤمنين ابنة أبي بكر الصديق؟','عائشة','حفصة','زينب'],
+['مَن أم المؤمنين ابنة عمر بن الخطاب؟','حفصة','عائشة','سودة'],
+['مَن الصحابي الذي خدم رسول الله ﷺ عشر سنين؟','أنس بن مالك','بلال بن رباح','زيد بن حارثة'],
+['مَن أكثر الصحابة روايةً للحديث؟','أبو هريرة','عبد الله بن عمر','أنس بن مالك'],
+['مَن ثالث الخلفاء الراشدين؟','عثمان بن عفان','علي بن أبي طالب','عمر بن الخطاب'],
+['مَن رابع الخلفاء الراشدين؟','علي بن أبي طالب','عثمان بن عفان','عمر بن الخطاب'],
+['مَن الصحابي الذي أشار بحفر الخندق؟','سلمان الفارسي','صهيب الرومي','بلال بن رباح'],
+['مَن أول من آمن بالنبي ﷺ من النساء؟','خديجة بنت خويلد','عائشة بنت أبي بكر','فاطمة الزهراء'],
+],[
+['مَن الصحابية الملقّبة بذات النطاقين؟','أسماء بنت أبي بكر','عائشة بنت أبي بكر','فاطمة الزهراء'],
+['مَن الصحابي الذي اهتزّ لموته عرش الرحمن؟','سعد بن معاذ','سعد بن أبي وقاص','معاذ بن جبل'],
+['مَن الصحابي الذي قال فيه النبي ﷺ: «أعلم أمتي بالحلال والحرام»؟','معاذ بن جبل','عبد الله بن مسعود','زيد بن ثابت'],
+['مَن الصحابي الذي غسّلته الملائكة يوم أُحد؟','حنظلة بن أبي عامر','حمزة بن عبد المطلب','مصعب بن عمير'],
+['مَن الصحابي الملقّب بذي الجناحين؟','جعفر بن أبي طالب','زيد بن حارثة','عبد الله بن رواحة'],
+['مَن الصحابي الذي جهّز جيش العسرة؟','عثمان بن عفان','عبد الرحمن بن عوف','أبو بكر الصديق'],
+['مَن الصحابي الملقّب بحواريّ رسول الله ﷺ؟','الزبير بن العوام','طلحة بن عبيد الله','سعد بن أبي وقاص'],
+['مَن أول من رمى بسهم في سبيل الله؟','سعد بن أبي وقاص','الزبير بن العوام','علي بن أبي طالب'],
+['مَن الصحابي الذي قال له النبي ﷺ: «ربح البيع» حين ترك ماله وهاجر؟','صهيب الرومي','بلال بن رباح','سلمان الفارسي'],
+['مَن الصحابي الذي لقّبه النبي ﷺ بأبي تراب؟','علي بن أبي طالب','أبو ذر الغفاري','سلمان الفارسي'],
+],[
+['مَن الصحابية التي دافعت عن النبي ﷺ بالسيف يوم أُحد؟','نُسيبة بنت كعب (أم عمارة)','الخنساء','أم سُليم'],
+['مَن الصحابية الشاعرة التي استُشهد أبناؤها الأربعة في القادسية؟','الخنساء','أم عمارة','أسماء بنت أبي بكر'],
+['مَن صاحب سرّ رسول الله ﷺ الذي أعلمه بأسماء المنافقين؟','حذيفة بن اليمان','عمار بن ياسر','أبو ذر الغفاري'],
+['مَن الصحابي الذي قتل مسيلمة الكذاب؟','وحشي بن حرب','خالد بن الوليد','البراء بن مالك'],
+['مَن الصحابي الذي قال فيه النبي ﷺ: «ما أظلّت الخضراء ولا أقلّت الغبراء أصدق لهجةً منه»؟','أبو ذر الغفاري','سلمان الفارسي','عمار بن ياسر'],
+['مَن أول من جهر بالقرآن في مكة بعد النبي ﷺ؟','عبد الله بن مسعود','بلال بن رباح','أبو بكر الصديق'],
+['كم كانت مدة خلافة أبي بكر الصديق تقريباً؟','سنتان وثلاثة أشهر','خمس سنوات','عشر سنوات'],
+['مَن الصحابي الذي نزل القرآن موافقاً لرأيه في أسرى بدر والحجاب؟','عمر بن الخطاب','أبو بكر الصديق','علي بن أبي طالب'],
+['مَن الصحابي الذي قتل أمية بن خلف يوم بدر؟','بلال بن رباح','عمار بن ياسر','حمزة بن عبد المطلب'],
+['مَن الصحابي الذي سمّاه النبي ﷺ «أمين هذه الأمة»؟','أبو عبيدة بن الجراح','عبد الرحمن بن عوف','سعيد بن زيد'],
+]];
+B.sira=[[
+['في أي عام وُلد النبي ﷺ؟','عام الفيل','عام الحزن','عام الفتح'],
+['في أي شهر وُلد النبي ﷺ على المشهور؟','ربيع الأول','رمضان','محرّم'],
+['كم كان عمر النبي ﷺ حين بُعث؟','٤٠ سنة','٣٠ سنة','٢٥ سنة'],
+['إلى أي بلد كانت أول هجرة للمسلمين؟','الحبشة','المدينة المنورة','الطائف'],
+['كم كان عمر النبي ﷺ حين تزوّج خديجة؟','٢٥ سنة','٤٠ سنة','٢٠ سنة'],
+['مَن كفل النبي ﷺ بعد وفاة جده عبد المطلب؟','أبو طالب','العباس','حمزة'],
+['كم كان عمر النبي ﷺ عند وفاته؟','٦٣ سنة','٦٠ سنة','٧٠ سنة'],
+['في أي مدينة دُفن النبي ﷺ؟','المدينة المنورة','مكة المكرمة','القدس'],
+['من أي قبيلة كان النبي ﷺ؟','قريش','ثقيف','الأوس'],
+['في أي غار كان النبي ﷺ يتعبّد قبل نزول الوحي؟','غار حراء','غار ثور','غار أُحد'],
+],[
+['ما اسم العام الذي تُوفّي فيه أبو طالب وخديجة؟','عام الحزن','عام الفيل','عام الوفود'],
+['إلى أي مدينة خرج النبي ﷺ يدعو أهلها فآذوه ورجموه؟','الطائف','المدينة المنورة','جدة'],
+['ما اسم البيعة التي بايع فيها الأنصار النبي ﷺ قبل الهجرة؟','بيعة العقبة','بيعة الرضوان','بيعة السقيفة'],
+['كم سنة حُوصر بنو هاشم في الشِّعب؟','ثلاث سنوات','سنة واحدة','خمس سنوات'],
+['مَن الذي دلّ النبي ﷺ وأبا بكر على طريق الهجرة؟','عبد الله بن أُريقط','سراقة بن مالك','عامر بن فهيرة'],
+['مَن الذي لحق بالنبي ﷺ في الهجرة فساخت قوائم فرسه؟','سراقة بن مالك','أبو جهل','عبد الله بن أُريقط'],
+['أين كانت بيعة الرضوان؟','الحديبية','بدر','تبوك'],
+['كم عدد غزوات النبي ﷺ على المشهور؟','٢٧ غزوة','١٠ غزوات','٥٠ غزوة'],
+['ما اسم حجة النبي ﷺ الوحيدة بعد الهجرة؟','حجة الوداع','حجة الإسلام','حجة الفتح'],
+['ما أول ما بناه النبي ﷺ حين وصل إلى قباء؟','مسجد قباء','بيته','سوق المدينة'],
+],[
+['في أي سنة هجرية فُرض صيام رمضان؟','الثانية','الأولى','الخامسة'],
+['في أي سنة هجرية تحوّلت القبلة إلى الكعبة؟','الثانية','الأولى','الخامسة'],
+['كم كان عدد الصحابة في بيعة الرضوان تقريباً؟','١٤٠٠','٣١٣','١٠٠٠٠'],
+['كم كان عدد جيش المسلمين في فتح مكة تقريباً؟','١٠ آلاف','٣ آلاف','٣٠ ألفاً'],
+['كم كان عدد جيش المسلمين في غزوة تبوك تقريباً؟','٣٠ ألفاً','١٠ آلاف','٣ آلاف'],
+['في أي يوم من الأسبوع وُلد النبي ﷺ؟','الإثنين','الجمعة','الخميس'],
+['كم كان عمر النبي ﷺ حين تُوفّيت أمه آمنة؟','٦ سنوات','٨ سنوات','سنتان'],
+['كم كان عمر النبي ﷺ حين تُوفّي جده عبد المطلب؟','٨ سنوات','٦ سنوات','١٢ سنة'],
+['مَن آخر من تزوّج النبي ﷺ من أمهات المؤمنين؟','ميمونة بنت الحارث','عائشة بنت أبي بكر','صفية بنت حيي'],
+['ما اسم الوثيقة التي نظّم بها النبي ﷺ العلاقات في المدينة بعد الهجرة؟','وثيقة المدينة (الصحيفة)','صلح الحديبية','حلف الفضول'],
+]];
 /* البلاد والعواصم والأعلام: تُولَّد منها الأسئلة */
 const C=[[ // سهل
 ['فلسطين','القدس','ps'],['مصر','القاهرة','eg'],['السعودية','الرياض','sa'],['الأردن','عمّان','jo'],['لبنان','بيروت','lb'],['سوريا','دمشق','sy'],['العراق','بغداد','iq'],['الكويت','الكويت','kw'],['قطر','الدوحة','qa'],['اليمن','صنعاء','ye'],['تركيا','أنقرة','tr'],['اليابان','طوكيو','jp']
@@ -389,15 +474,16 @@ function shufS(a,seed){const r=rng([...seed].reduce((x,c)=>x+c.charCodeAt(0),0))
 /* فهرس واحد لكل الأسئلة: Q[i] = [السؤال، الصحيح، خطأ، خطأ، علم؟] مع القسم والمستوى */
 const Q=[],META=[];
 for(const [k] of CATS)if(B[k])B[k].forEach((L,lv)=>L.forEach(q=>{Q.push(q);META.push([k,lv])}));
-const LVN=['🟢 سهل','🟠 صعب','🔴 صعب جداً'],CATN=Object.fromEntries(CATS);
-function poolFor(cat,lv){let p=Q.map((_,i)=>i).filter(i=>(cat==='mix'||META[i][0]===cat)&&META[i][1]===lv);
-  if(p.length<N)p=p.concat(Q.map((_,i)=>i).filter(i=>META[i][0]===cat&&META[i][1]!==lv&&!p.includes(i)).slice(0,N-p.length));return p}
+const LVN=['🟢 سهل','🟠 صعب','🔴 صعب جداً'],CATN=Object.fromEntries(CATS),ILM=['din','sahaba','sira','sci'];
+const inCat=(cat,k)=>cat==='mix'||(cat==='ilm'?ILM.includes(k):k===cat);
+function poolFor(cat,lv){let p=Q.map((_,i)=>i).filter(i=>inCat(cat,META[i][0])&&META[i][1]===lv);
+  if(p.length<N)p=p.concat(Q.map((_,i)=>i).filter(i=>inCat(cat,META[i][0])&&META[i][1]!==lv&&!p.includes(i)).slice(0,N-p.length));return p}
 
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
 const show=id=>document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!==id);
 const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let LV=0,CAT='mix',me=0,code='',room=null,unsub=null,qi=0,score=0,t0=0,busy=false;
+let LV=0,CAT='mix',me=0,code='',room=null,unsub=null,qi=0,score=0,good=0,card=0,armed=false,sumT=0,qT=0,t0=0,busy=false;
 try{$('#nm').value=localStorage.getItem('mq-name')||''}catch(e){}
 const name=()=>{const n=$('#nm').value.trim().slice(0,20);if(!n){toast('اكتب اسمك أولاً');$('#nm').focus();return''}try{localStorage.setItem('mq-name',n)}catch(e){}return n};
 const fail=e=>{console.error(e);toast(/permission/i.test(e.message)?'الغرف غير مفعّلة بعد في قاعدة البيانات':'تعذّر الاتصال، تأكد من الإنترنت');busy=false};
@@ -411,7 +497,7 @@ $('#bJoinShow').onclick=()=>{$('#joinBox').hidden=false;$('#cd').focus()};
 $('#bCreate').onclick=async()=>{const n=name();if(!n||busy)return;busy=true;
   try{const qs=shuf(poolFor(CAT,LV)).slice(0,N);
     for(let t=0;t<8;t++){const c=String(1000+Math.random()*9000|0),r=doc(db,'mqRooms',c);
-      try{await setDoc(r,{p1:n,p2:'',qs,state:'wait',s1:0,s2:0,i1:0,i2:0,t1:0,t2:0,createdAt:serverTimestamp()});code=c;break}catch(e){if(!/permission/i.test(e.message)||t===7)throw e}}
+      try{await setDoc(r,{p1:n,p2:'',qs,state:'wait',s1:0,s2:0,i1:0,i2:0,t1:0,t2:0,c1:0,c2:0,k1:0,k2:0,a1:0,a2:0,createdAt:serverTimestamp()});code=c;break}catch(e){if(!/permission/i.test(e.message)||t===7)throw e}}
     me=1;enter()}catch(e){fail(e)}};
 $('#bJoin').onclick=async()=>{const n=name();if(!n||busy)return;const c=$('#cd').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
   if(c.length!==4){toast('الرمز ٤ أرقام');return}busy=true;
@@ -420,7 +506,7 @@ $('#bJoin').onclick=async()=>{const n=name();if(!n||busy)return;const c=$('#cd')
     if(ok==='none'){toast('لا توجد غرفة بهذا الرمز');busy=false;return}if(ok==='full'){toast('هذه الغرفة ممتلئة');busy=false;return}
     code=c;me=2;enter()}catch(e){fail(e)}};
 
-function enter(){busy=false;qi=0;score=0;show('sWait');$('#wCode').textContent=code;
+function enter(){busy=false;qi=0;score=0;good=0;card=0;armed=false;sumT=0;show('sWait');$('#wCode').textContent=code;
   const link=location.origin+location.pathname+'?room='+code;
   $('#bWa').href='https://wa.me/?text='+encodeURIComponent('تعال نتسابق في «سباق العقول» 🧠\nرمز الغرفة: '+code+'\n'+link);
   if(unsub)unsub();unsub=onSnapshot(doc(db,'mqRooms',code),s=>{room=s.data();if(!room)return;
@@ -431,26 +517,38 @@ $('#bCancel').onclick=()=>{if(unsub)unsub();unsub=null;show('sHome')};
 $('#bAgain').onclick=()=>{if(unsub)unsub();unsub=null;history.replaceState(null,'',location.pathname);show('sHome')};
 
 function startPlay(){show('sPlay');ask()}
-function paint(){if(!room)return;const o=me===1?2:1;const cs=new Set(room.qs.map(i=>META[i]?.[0])),L=(cs.size===1?CATN[[...cs][0]]:CATN.mix)+' · '+LVN[META[room.qs[0]]?.[1]??0];$('#wLv').textContent=L;$('#pLv').textContent=L;
+function paint(){if(!room)return;const o=me===1?2:1;const cs=[...new Set(room.qs.map(i=>META[i]?.[0]))],L=(cs.length===1?CATN[cs[0]]:cs.every(k=>ILM.includes(k))?CATN.ilm:CATN.mix)+' · '+LVN[META[room.qs[0]]?.[1]??0];$('#wLv').textContent=L;$('#pLv').textContent=L;
   $('#meN').textContent=(room['p'+me]||'أنا')+' (أنت)';$('#opN').textContent=room['p'+o]||'صديقك';
   $('#meS').textContent=AD(room['s'+me]||0);$('#opS').textContent=AD(room['s'+o]||0);
   $('#meB').style.width=(room['i'+me]||0)/N*100+'%';$('#opB').style.width=(room['i'+o]||0)/N*100+'%';
   if(!$('#sEnd').hidden)result()}
 function ask(){if(qi>=N){finish();return}const q=Q[room.qs[qi]];
   $('#qn').textContent='السؤال '+AD(qi+1)+' من '+AD(N);$('#qt').innerHTML=(q[4]?`<img class="flagimg" src="flags/${q[4]}.svg" alt="">`:'')+E(q[0]);
-  $('#opts').innerHTML=shuf([1,2,3]).map(k=>`<button class="opt" data-k="${k}">${E(q[k])}</button>`).join('')}
+  $('#opts').innerHTML=shuf([1,2,3]).map(k=>`<button class="opt" data-k="${k}">${E(q[k])}</button>`).join('');
+  const m=$('#bMahak');m.disabled=!!card;m.classList.toggle('on',armed);m.innerHTML=card?'🔥 على المحك <small>استُعملت</small>':armed?'🔥 على المحك مُفعّلة! <small>صح = +٢ · خطأ = −٢</small>':'🔥 على المحك <small>×٢ — مرة واحدة</small>';qT=Date.now()}
+$('#bMahak').onclick=()=>{if(card||busy)return;armed=!armed;ask2()};
+function ask2(){const m=$('#bMahak');m.classList.toggle('on',armed);m.innerHTML=armed?'🔥 على المحك مُفعّلة! <small>صح = +٢ · خطأ = −٢</small>':'🔥 على المحك <small>×٢ — مرة واحدة</small>'}
+const pop=(t,c)=>{const d=document.createElement('div');d.className='pts';d.style.color=c;d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)};
 $('#opts').onclick=async e=>{const b=e.target.closest('.opt');if(!b||busy)return;busy=true;const right=b.dataset.k==='1';
-  b.classList.add(right?'ok':'no');if(!right)$('#opts [data-k="1"]').classList.add('ok');if(right)score++;
-  qi++;const u={['s'+me]:score,['i'+me]:qi};if(qi>=N)u['t'+me]=Date.now()-t0;
+  b.classList.add(right?'ok':'no');if(!right)$('#opts [data-k="1"]').classList.add('ok');sumT+=Date.now()-qT;
+  const pts=armed?2:1;if(right){score+=pts;good++}else if(armed)score-=2;
+  if(armed){card=(qi+1)*(right?1:-1);armed=false;pop(right?'+٢ 🔥':'−٢',right?'#2E9E5B':'#D9483B')}else if(right)pop('+١','#2E9E5B');
+  qi++;const u={['s'+me]:score,['i'+me]:qi,['c'+me]:good,['k'+me]:card};if(qi>=N){u['t'+me]=Date.now()-t0;u['a'+me]=Math.round(sumT/N)}
   updateDoc(doc(db,'mqRooms',code),u).catch(fail);
   setTimeout(()=>{busy=false;ask()},right?700:1400)};
 function finish(){show('sEnd');result()}
+const SG=n=>(n<0?'−':'')+AD(Math.abs(n));
+const sec=ms=>ms?AD((ms/1000).toFixed(1)).replace('.','٫')+' ث':'—';
+const cardTxt=k=>!k?'لم تُستعمل':k>0?`✅ السؤال ${AD(k)} (+٢)`:`❌ السؤال ${AD(-k)} (−٢)`;
 function result(){const o=me===1?2:1,a=room['s'+me]||0,b=room['s'+o]||0,done=(room['i'+o]||0)>=N;
-  $('#rS').textContent=`أنت: ${AD(a)} من ${AD(N)} · ${room['p'+o]||'صديقك'}: ${AD(b)}`;$('#rWait').hidden=done;
+  $('#rS').textContent=`أنت: ${SG(a)} نقطة · ${room['p'+o]||'صديقك'}: ${SG(b)}`;$('#rWait').hidden=done;$('#rSum').hidden=!done;
   if(!done){$('#rEm').textContent='⏳';$('#rT').textContent='انتهيتَ! ننتظر صديقك…';return}
-  let w=a>b?1:a<b?-1:0;if(!w){const ta=room['t'+me]||0,tb=room['t'+o]||0;w=ta&&tb?(ta<tb?1:ta>tb?-1:0):0}
+  let w=a>b?1:a<b?-1:0;if(!w){const ta=room['a'+me]||room['t'+me]||0,tb=room['a'+o]||room['t'+o]||0;w=ta&&tb?(ta<tb?1:ta>tb?-1:0):0}
+  const col=p=>[E(room['p'+p]||'—')+(p===me?' (أنت)':''),SG(room['s'+p]||0),AD(room['c'+p]??room['s'+p]??0)+' من '+AD(N),sec(room['a'+p]),cardTxt(room['k'+p])];
+  const A=col(me),Bc=col(o),H=['','النقاط','الإجابات الصحيحة','متوسط سرعة الإجابة','على المحك'];
+  $('#rSum').innerHTML=`<thead><tr><th></th><th class="${w>0?'win':''}">${A[0]}</th><th class="${w<0?'win':''}">${Bc[0]}</th></tr></thead><tbody>`+H.slice(1).map((h,i)=>`<tr><td>${h}</td><td>${A[i+1]}</td><td>${Bc[i+1]}</td></tr>`).join('')+'</tbody>';
   $('#rEm').textContent=w>0?'🏆':w<0?'🥈':'🤝';$('#rT').textContent=w>0?'مبروك، فزت!':w<0?'فاز صديقك، حاول مرة أخرى!':'تعادل!';
-  if(a===b&&w)$('#rS').textContent+=' · الفوز للأسرع'}
+  if(a===b&&w)$('#rS').textContent+=' · الفوز للأسرع في متوسط الإجابة'}
 
 const pre=new URLSearchParams(location.search).get('room');if(pre){$('#joinBox').hidden=false;$('#cd').value=pre}
 show('sHome');
