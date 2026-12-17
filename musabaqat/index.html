@@ -20,7 +20,7 @@ body{margin:0;font-family:Cairo,sans-serif;background:var(--bg-gradient);backgro
 button,input{font-family:Cairo,sans-serif}
 .orb{position:fixed;border-radius:50%;filter:blur(110px);z-index:-1;opacity:.45;pointer-events:none}body.dark .orb{opacity:.25}
 .orb.a{background:#93c5fd;width:384px;height:384px;top:-80px;right:-80px}.orb.b{background:#fed7aa;width:384px;height:384px;bottom:-100px;left:-80px}.orb.c{background:#c7d2fe;width:256px;height:256px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.3}
-.main{width:100%;max-width:768px;background:var(--card);border:1px solid var(--line);box-shadow:var(--card-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;overflow:hidden;position:relative;margin-top:40px;transition:background .35s,border-color .35s}
+.main{width:100%;max-width:960px;background:var(--card);border:1px solid var(--line);box-shadow:var(--card-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;overflow:hidden;position:relative;margin-top:40px;transition:background .35s,border-color .35s}
 @media(min-width:640px){.main{margin-top:0}}
 .scr{padding:24px;animation:fadeIn .35s cubic-bezier(.16,1,.3,1)}@media(min-width:640px){.scr{padding:36px}}
 .scr[hidden],[hidden]{display:none!important}
@@ -60,8 +60,15 @@ body.dark .pick.on{border-color:#fbbf24;background:linear-gradient(135deg,rgba(3
 body.dark .namebox{background:rgba(23,37,84,.4);border-color:rgba(59,130,246,.3)}
 .namebox label{display:flex;align-items:center;gap:8px;color:#1d4ed8;font-weight:700;font-size:14px;margin-bottom:8px}body.dark .namebox label{color:#93c5fd}
 .namebox label span{width:28px;height:28px;border-radius:8px;background:#2563eb;color:#fff;display:grid;place-items:center;font-size:12px}
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}@media(min-width:640px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cats button{padding:12px;text-align:center}.cats button i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}.cats button{font-size:13px}.cats button small{display:block;font-size:11px;font-weight:500;color:var(--mute);margin-top:2px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:24px}@media(min-width:640px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pair .namebox{margin:0}
+.namebox.or{background:rgba(255,247,237,.7);border-color:#fed7aa}body.dark .namebox.or{background:rgba(67,20,7,.4);border-color:rgba(249,115,22,.3)}
+.namebox.or label{color:#c2410c}body.dark .namebox.or label{color:#fdba74}.namebox.or label span{background:#f97316}.namebox.or input{border-color:#fed7aa;text-align:center;letter-spacing:6px;direction:ltr}
+.namebox.or input:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.2)}
+.jrow{display:flex;gap:8px}.jb{flex:none;padding:0 16px;border:0;border-radius:12px;background:linear-gradient(270deg,#f97316,#f43f5e);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 0;font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}@media(min-width:640px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1024px){.cats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.cats button{padding:12px;text-align:center}.cats button i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}.cats button{font-size:13px}.cats button small{display:none}
 .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}.lv button{padding:12px 8px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
 .lv button[data-l="0"]{color:#059669}.lv button[data-l="1"]{color:#d97706}.lv button[data-l="2"]{color:#e11d48}
 .feat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.feat span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
@@ -74,18 +81,18 @@ body.dark .namebox{background:rgba(23,37,84,.4);border-color:rgba(59,130,246,.3)
     <p class="desc">اختر المسابقة والمستوى، وأجيبا عن ١٥ سؤالاً. الأكثر نقاطاً يفوز، وعند التعادل يفوز الأسرع.</p>
     <div class="feat"><span>⏱ مؤقّت لكل سؤال</span><span>✂️ حذف إجابة</span><span>🔥 على المحك</span><span>🔄 سؤال بديل</span></div>
   </div>
-  <div class="namebox"><label for="nm"><span>⚡</span>اسمك</label><input id="nm" maxlength="20" placeholder="أدخل اسمك..." autocomplete="nickname"></div>
+  <div class="pair">
+    <div class="namebox"><label for="nm"><span>⚡</span>اسمك (اللاعب الأزرق)</label><input id="nm" maxlength="20" placeholder="أدخل اسمك..." autocomplete="nickname"></div>
+    <div class="namebox or"><label for="cd"><span>🔥</span>عندك رمز غرفة من صديقك؟</label>
+      <div class="jrow"><input id="cd" inputmode="numeric" maxlength="4" placeholder="٤ أرقام"><button class="jb" id="bJoin" type="button">ادخل</button></div></div>
+  </div>
   <h3 class="lbl"><i></i>اختر تصنيف المسابقة</h3>
   <div class="cats" id="cat"></div>
   <h3 class="lbl"><i style="background:var(--orange)"></i>اختر مستوى الصعوبة</h3>
-  <div class="lv" id="lv"><button class="pick on" data-l="0">🟢 سهل</button><button class="pick" data-l="1">🟡 صعب</button><button class="pick" data-l="2">🔴 صعب جداً</button></div>
+  <div class="lv" id="lv"><button class="pick" data-l="0">🟢 سهل</button><button class="pick on" data-l="1">🟡 متوسط</button><button class="pick" data-l="2">🔴 صعب</button></div>
   <button class="btn" id="bCreate">ابدأ السباق الآن <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></button>
-  <button class="btn alt" id="bJoinShow">🔑 عندي رمز غرفة من صديقي</button>
-  <div id="joinBox" hidden style="margin-top:16px">
-    <div class="namebox" style="margin:0;background:rgba(255,247,237,.7);border-color:#fed7aa"><label for="cd" style="color:#c2410c"><span style="background:#f97316">🔥</span>رمز الغرفة</label>
-    <input id="cd" inputmode="numeric" maxlength="4" placeholder="٤ أرقام" style="text-align:center;letter-spacing:10px;direction:ltr;font-size:24px;border-color:#fed7aa"></div>
-    <button class="btn or" id="bJoin">ادخل الغرفة</button>
-  </div>
+  <p class="hint">«ابدأ السباق» ينشئ غرفة ويعطيك رمزاً ترسله لصديقك، فيكتبه في خانة الرمز ويضغط «ادخل».</p>
+  <button id="bJoinShow" hidden></button><div id="joinBox" hidden></div>
 </section>
 
 <style>
@@ -844,9 +851,9 @@ function shufS(a,seed){const r=rng([...seed].reduce((x,c)=>x+c.charCodeAt(0),0))
 /* فهرس واحد لكل الأسئلة: Q[i] = [السؤال، الصحيح، خطأ، خطأ، علم؟] مع القسم والمستوى */
 const Q=[],META=[];
 for(const [k] of CATS)if(B[k])B[k].forEach((L,lv)=>L.forEach(q=>{Q.push(q);META.push([k,lv])}));
-const LVN=['🟢 سهل','🟠 صعب','🔴 صعب جداً'],CATN=Object.fromEntries(CATS),ILM=['din','sahaba','sira','sci'];
+const LVN=['🟢 سهل','🟡 متوسط','🔴 صعب'],CATN=Object.fromEntries(CATS),ILM=['din','sahaba','sira','sci'];
 const GROUPS={din:['din','sahaba','sira'],ilm:['sci','sci2','math'],tar:['tar','tar2','shakh'],geo:['cap','flag','geo2'],gen:['gen'],tech:['tech']};
-const GN=[['din','🕌','ديني وسيرة','القرآن، السيرة، الصحابة'],['ilm','🔬','علمي','علوم ورياضيات'],['tar','📜','تاريخ','تاريخ إسلامي وشخصيات'],['geo','🗺️','جغرافيا','بلاد وعواصم وأعلام'],['gen','🌍','ثقافة عامة','منوّعات من كل مجال'],['tech','💻','تقنية','حاسوب وإنترنت وبرمجة']];
+const GN=[['gen','🌍','ثقافة عامة','منوّعات من كل مجال'],['ilm','🔬','علوم','علوم ورياضيات'],['tar','📜','تاريخ','تاريخ وشخصيات'],['geo','🗺️','جغرافيا','بلاد وعواصم وأعلام'],['tech','💻','تقنية','حاسوب وإنترنت وبرمجة'],['din','🕌','ديني وسيرة','القرآن، السيرة، الصحابة']];
 const inCat=(cat,k)=>(GROUPS[cat]||[cat]).includes(k);
 const grpOf=qs=>{const c=new Set(qs.map(i=>META[i]?.[0]));const g=GN.find(([k])=>[...c].every(x=>GROUPS[k].includes(x)));return g?g[1]+' '+g[2]:''};
 function poolFor(cat,lv){let p=Q.map((_,i)=>i).filter(i=>inCat(cat,META[i][0])&&META[i][1]===lv);
@@ -856,16 +863,16 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
 const show=id=>document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!==id);
 const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let LV=0,CAT='din',usedDel=false,usedSwap=false,swapQ={},me=0,code='',room=null,unsub=null,qi=0,score=0,good=0,card=0,armed=false,sumT=0,qT=0,t0=0,busy=false;
+let LV=1,CAT='gen',usedDel=false,usedSwap=false,swapQ={},me=0,code='',room=null,unsub=null,qi=0,score=0,good=0,card=0,armed=false,sumT=0,qT=0,t0=0,busy=false;
 try{$('#nm').value=localStorage.getItem('mq-name')||''}catch(e){}
 const name=()=>{const n=$('#nm').value.trim().slice(0,20);if(!n){toast('اكتب اسمك أولاً');$('#nm').focus();return''}try{localStorage.setItem('mq-name',n)}catch(e){}return n};
 const fail=e=>{console.error(e);toast(/permission/i.test(e.message)?'الغرف غير مفعّلة بعد في قاعدة البيانات':'تعذّر الاتصال، تأكد من الإنترنت');busy=false};
 
-$('#cat').innerHTML=GN.map(([k,i,n,d])=>`<button class="pick${k==='din'?' on':''}" data-c="${k}"><i>${i}</i>${n}<small>${d}</small></button>`).join('');
+$('#cat').innerHTML=GN.map(([k,i,n,d])=>`<button class="pick${k==='gen'?' on':''}" data-c="${k}"><i>${i}</i>${n}<small>${d}</small></button>`).join('');
 $('#cat').onclick=e=>{const b=e.target.closest('button');if(!b)return;CAT=b.dataset.c;document.querySelectorAll('#cat button').forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mq-cat',CAT)}catch(e){}};
 try{const c=localStorage.getItem('mq-cat');if(c&&GROUPS[c])document.querySelector(`#cat [data-c="${c}"]`).click()}catch(e){}
 $('#lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;LV=+b.dataset.l;document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('mq-lv',LV)}catch(e){}};
-try{const l=+localStorage.getItem('mq-lv')||0;document.querySelector(`#lv [data-l="${l}"]`).click()}catch(e){}
+try{const l=localStorage.getItem('mq-lv');if(l!==null)document.querySelector(`#lv [data-l="${+l}"]`).click()}catch(e){}
 $('#bJoinShow').onclick=()=>{$('#joinBox').hidden=false;$('#cd').focus()};
 $('#bCreate').onclick=async()=>{const n=name();if(!n||busy)return;busy=true;
   try{const qs=shuf(poolFor(CAT,LV)).slice(0,N);
