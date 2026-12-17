@@ -78,6 +78,12 @@ code{background:#f5f5f5;padding:1px 6px;border-radius:6px;direction:ltr;unicode-
 <div id="lists"></div>
 </section>
 </div>
+<section class="box" id="reviews">
+<h2>💬 آراء الزوار</h2>
+<p>الآراء تُنشر على الموقع مباشرة. ادخل بحساب المشرف (نفس دخولك في منصة «المسلم الصغير») لتحذف ما لا تريده.</p>
+<div id="rvLogin"><input id="rvEmail" type="email" value="anas.akeela2017@gmail.com" style="width:100%;margin-bottom:8px" autocomplete="username"><input id="rvPass" type="password" placeholder="كلمة المرور" style="width:100%;margin-bottom:8px" autocomplete="current-password"><button id="rvGo">دخول وعرض الآراء</button> <span id="rvMsg"></span></div>
+<div id="rvAdm" hidden><p><button id="rvRef">🔄 تحديث</button> <button id="rvOut">خروج</button></p><div id="rvL"></div></div>
+</section>
 </main>
 
 <div class="bar" id="bar" hidden><button class="btn ok" id="save" disabled>💾 حفظ التغييرات ونشرها</button><span id="msg"></span><button class="btn" id="out">خروج</button></div>
@@ -149,6 +155,24 @@ $('#save').onclick=async()=>{const b=$('#save');b.disabled=true;setMsg('جارٍ
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 if(TOKEN){$('#tok').value=TOKEN;$('#go').click()}
 })();
+</script>
+
+<script type="module">
+const FB='https://www.gstatic.com/firebasejs/11.0.2/';
+const {initializeApp}=await import(FB+'firebase-app.js');
+const A=await import(FB+'firebase-auth.js'),F=await import(FB+'firebase-firestore-lite.js');
+const app=initializeApp({apiKey:"AIzaSyAT-N3pZsF9DPBWFK7LQuEBfHhOrXjWSxw",authDomain:"al-muslim-al-saghir.firebaseapp.com",projectId:"al-muslim-al-saghir",storageBucket:"al-muslim-al-saghir.firebasestorage.app",messagingSenderId:"249797672519",appId:"1:249797672519:web:c6120522b95d67b5c57b62"},'st');
+const auth=A.getAuth(app),db=F.getFirestore(app),$=q=>document.querySelector(q);
+const E=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function list(){const L=$('#rvL');L.textContent='⏳';try{const r=await F.getDocs(F.query(F.collection(db,'stReviews'),F.orderBy('createdAt','desc'),F.limit(300)));
+  L.innerHTML=r.empty?'<p>لا توجد آراء بعد.</p>':r.docs.map(d=>{const v=d.data();let t='';try{t=v.createdAt.toDate().toLocaleString('ar-EG')}catch(e){}
+  return `<div style="border:2px solid #eee;border-radius:12px;padding:10px;margin-bottom:8px"><b>${E(v.name)}</b> (${E(v.role)}) – ${'★'.repeat(v.stars|0)} <small>${t}</small><p style="white-space:pre-wrap;margin:6px 0">${E(v.text)}</p><button data-del="${d.id}" style="background:#e53935;color:#fff">🗑️ حذف</button></div>`}).join('')}
+  catch(e){L.textContent='تعذّر التحميل: '+e.message}}
+$('#rvL').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('حذف هذا الرأي نهائياً؟'))return;b.disabled=true;
+  try{await F.deleteDoc(F.doc(db,'stReviews',b.dataset.del));b.parentElement.remove()}catch(err){alert('تعذّر الحذف: '+err.message);b.disabled=false}};
+$('#rvGo').onclick=async()=>{$('#rvMsg').textContent='⏳';try{await A.signInWithEmailAndPassword(auth,$('#rvEmail').value.trim(),$('#rvPass').value);$('#rvPass').value='';$('#rvMsg').textContent=''}catch(e){$('#rvMsg').textContent='تعذّر الدخول: تأكد من البريد وكلمة المرور'}};
+$('#rvRef').onclick=list;$('#rvOut').onclick=()=>A.signOut(auth);
+A.onAuthStateChanged(auth,u=>{$('#rvLogin').hidden=!!u;$('#rvAdm').hidden=!u;if(u)list()});
 </script>
 </body>
 </html>
