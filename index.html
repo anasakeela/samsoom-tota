@@ -1167,11 +1167,37 @@ function praise(k='g'){let L=k==='next'?[...PR.g,...PR.next]:(PR[k]&&PR[k].lengt
 const TRY=['tr-1','tr-2','tr-3','tr-4','tr-5'];['tr-1','tr-2','tr-3','tr-4','tr-5','tr-6'].forEach(k=>REC.add(k));let trLast=null;
 function tryAgain(listen){try{cheer('حاول مرة أخرى 💪')}catch(e){}const L=listen?[...TRY,'tr-6']:TRY;let k;do{k=L[Math.random()*L.length|0]}while(k===trLast);trLast=k;setTimeout(()=>{play(k,'حاول مرة أخرى');if(k==='tr-6'&&listen){const pl=player;pl.addEventListener('ended',()=>{if(player===pl)setTimeout(listen,250)},{once:true})}},350)}
 let prA=null;function pDone(fn,ms=2600){const wait=()=>{if(window.__prPending){setTimeout(wait,150);return}chk()};const chk=()=>{const a=prA;let done=false;const go=()=>{if(done)return;done=true;setTimeout(fn,200)};if(a&&!a.paused&&!a.ended){a.addEventListener('ended',go,{once:true});a.addEventListener('pause',go,{once:true});a.addEventListener('error',go,{once:true});setTimeout(go,6000)}else{done=true;fn()}};setTimeout(wait,ms)}
+/* صوت التطبيق (APK/WebView): الهاتف يسمح بالصوت فقط لعناصر صوت «فُتحت» بلمسة من الطفل.
+   نفتح مجموعة عناصر عند أول لمسة ثم نعيد استخدامها لكل الأصوات، فتعمل الأصوات المتأخرة (المديح، القصص، الألعاب). */
+const APOOL=[];let aUnlocked=false,aRR=0;
+const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+for(let i=0;i<10;i++){const el=new Audio();el.preload='auto';el.__o=null;
+  ['ended','error','pause','play','playing','loadedmetadata','canplay','canplaythrough','timeupdate'].forEach(t=>el.addEventListener(t,ev=>{const o=el.__o;if(o)o.__fire(t,ev)}));APOOL.push(el)}
+function aUnlock(){if(aUnlocked)return;aUnlocked=true;APOOL.forEach(el=>{if(el.__o)return;try{el.muted=true;el.src=SIL;const p=el.play();if(p&&p.then)p.then(()=>{if(!el.__o){el.pause()}el.muted=false}).catch(()=>{el.muted=false});else el.muted=false}catch(e){el.muted=false}})}
+['pointerdown','touchstart','touchend','click','keydown'].forEach(t=>window.addEventListener(t,aUnlock,{capture:true,passive:true}));
+function aTake(){for(let k=0;k<APOOL.length;k++){const el=APOOL[(aRR+k)%APOOL.length];const o=el.__o;if(!o||el.paused||el.ended){aRR=(aRR+k+1)%APOOL.length;return el}}const el=APOOL[aRR];aRR=(aRR+1)%APOOL.length;return el}
+class PAudio{constructor(src){const el=aTake();try{if(el.__o)el.pause()}catch(e){}el.__o=this;this.el=el;this.__l={};this.onended=null;this.onerror=null;el.muted=false;el.loop=false;el.volume=1;el.currentTime=0;if(src!=null)el.src=src}
+  __fire(t,ev){if(this.el.__o!==this)return;if(t==='ended'&&this.onended)try{this.onended(ev)}catch(e){};if(t==='error'&&this.onerror)try{this.onerror(ev)}catch(e){};(this.__l[t]||[]).slice().forEach(x=>{if(x.once)this.removeEventListener(t,x.f);try{x.f.call(this,ev)}catch(e){}})}
+  addEventListener(t,f,o){(this.__l[t]=this.__l[t]||[]).push({f,once:!!(o&&o.once)})}
+  removeEventListener(t,f){if(this.__l[t])this.__l[t]=this.__l[t].filter(x=>x.f!==f)}
+  mine(){return this.el.__o===this}
+  play(){if(!this.mine())return Promise.reject(new Error('reused'));try{const p=this.el.play();return p&&p.then?p:Promise.resolve()}catch(e){return Promise.reject(e)}}
+  pause(){if(this.mine())try{this.el.pause()}catch(e){}}
+  load(){if(this.mine())this.el.load()}
+  get paused(){return this.mine()?this.el.paused:true} get ended(){return this.mine()?this.el.ended:true}
+  get duration(){return this.el.duration} get currentTime(){return this.mine()?this.el.currentTime:0} set currentTime(v){if(this.mine())try{this.el.currentTime=v}catch(e){}}
+  get volume(){return this.el.volume} set volume(v){if(this.mine())this.el.volume=v}
+  get loop(){return this.el.loop} set loop(v){if(this.mine())this.el.loop=v}
+  get muted(){return this.el.muted} set muted(v){if(this.mine())this.el.muted=v}
+  get src(){return this.el.src} set src(v){if(this.mine())this.el.src=v}
+  get playbackRate(){return this.el.playbackRate} set playbackRate(v){if(this.mine())this.el.playbackRate=v}
+}
+function aStopAll(){APOOL.forEach(el=>{try{if(el.__o)el.pause()}catch(e){}})}
 let player=null;const AV='22';
 function play(key,text,lang='ar'){
   if(!REC.has(key)){say(text,lang);return}
   try{if(player){player.pause()}if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
-  player=new Audio(AUD[key]||('audio/'+key+'.mp3?v='+AV));player.play().catch(()=>say(text,lang))}
+  player=new PAudio(AUD[key]||('audio/'+key+'.mp3?v='+AV));player.play().catch(()=>say(text,lang))}
 function say(){}
 
 var LV=(()=>{try{const r=localStorage.getItem('st-lvl'),v=+r;return r!==null&&v>=0&&v<=3?Math.min(v,2):1}catch(e){return 1}})();const LVP=a=>a[LV];
@@ -1620,7 +1646,7 @@ function recOnly(key){if(REC.has(key)){play(key,'');return true}toast('التل�
 let qRun=0,qAud=null,qRepN=1,qPaused=false;const QTXT=n=>AN(n);
 function qStopAll(){qRun++;document.querySelectorAll('.qturn').forEach(x=>x.remove());try{if(qAud){qAud.pause();qAud=null}if(player)player.pause();}catch(e){}
   $('#qStop').hidden=true;$('#qPause').hidden=true;qPaused=false;$('#qPause').textContent='⏸ إيقاف مؤقت';$('#qStat').hidden=true;$$('.aya.on,.aya.you').forEach(x=>x.classList.remove('on','you'))}
-function qPlayKey(key,run){return new Promise(res=>{if(run!==qRun)return res(0);const a=new Audio(AUD[key]||('audio/'+key+'.mp3?v='+AV));qAud=a;let t0=0;
+function qPlayKey(key,run){return new Promise(res=>{if(run!==qRun)return res(0);const a=new PAudio(AUD[key]||('audio/'+key+'.mp3?v='+AV));qAud=a;let t0=0;
   a.onended=()=>res(a.duration||((Date.now()-t0)/1000));a.onerror=()=>res(0);t0=Date.now();a.play().catch(()=>res(0))})}
 function qWait(ms,run,bar){return new Promise(res=>{let el=0,last=Date.now();const tick=()=>{if(run!==qRun)return res();const now=Date.now();if(!qPaused)el+=now-last;last=now;const p=Math.min(1,el/ms);if(bar)$('#qBar').style.width=(p*100)+'%';if(p>=1)res();else requestAnimationFrame(tick)};tick()})}
 function qSay(t,you){const st=$('#qStat');st.hidden=false;st.classList.toggle('you',!!you);$('#qStatT').textContent=t;$('#qBar').style.width='0'}
@@ -1775,7 +1801,7 @@ const OPP=[['big','كبير',em('1f34e',100),'صغير',em('1f34e',40)],
 ADD('opp').forEach((o,q)=>{const id='x'+q;OPP.push([id,o.a,o.imgA?photo(o.imgA):em('2753'),o.b,o.imgB?photo(o.imgB):em('2753')]);if(o.audA){AUD['op-'+id+'-a']=o.audA;REC.add('op-'+id+'-a')};if(o.audB){AUD['op-'+id+'-b']=o.audB;REC.add('op-'+id+'-b')}});
 const opBox=(h,sz)=>`<span style="display:flex;align-items:flex-end;justify-content:center;width:${sz}px;height:${sz}px">${h}</span>`;
 $('#oppG').innerHTML=OPP.map((o,i)=>`<div class="opc"><button data-o="${i}" data-s="a">${opBox(o[2],96)}<b>${o[1]}</b></button><span class="vs">↔</span><button data-o="${i}" data-s="b">${opBox(o[4],96)}<b>${o[3]}</b></button></div>`).join('');
-function sfx(n,v=.7){if(typeof sfxOn!=='undefined'&&!sfxOn)return;try{const a=new Audio('audio/sfx-'+n+'.mp3?v='+AV);a.volume=v;a.play().catch(()=>{});return a}catch(e){}}
+function sfx(n,v=.7){if(typeof sfxOn!=='undefined'&&!sfxOn)return;try{const a=new PAudio('audio/sfx-'+n+'.mp3?v='+AV);a.volume=v;a.play().catch(()=>{});return a}catch(e){}}
 function opShow(i,side){const o=OPP[i],w=side==='a'?o[1]:o[3],k=`op-${o[0]}-${side}`,ok=`op-${o[0]}-${side==='a'?'b':'a'}`,ow=side==='a'?o[3]:o[1];
   board('opp',`<span class="opx">${opBox(o[2],side==='a'?150:110)}${opBox(o[4],side==='b'?150:110)}</span>`,`${o[1]} ↔ ${o[3]}`,()=>{play(k,w);const p=player;
     const next=()=>{if(player!==p)return;sfx('switch');setTimeout(()=>{if(player===p)play(ok,ow)},380)};
@@ -2255,7 +2281,7 @@ function save(sec){try{localStorage.setItem('st-use',JSON.stringify({d:td(),s:se
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function show(){const st=$('#tmState');$('#tmOpts').querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===lim)));
   if(!lim){st.textContent='';return}const left=Math.max(0,Math.ceil((lim*60-use())/60));st.textContent=`استخدم طفلك اليوم ${ar(Math.floor(use()/60))} دقيقة، وباقي ${ar(left)} دقيقة.`}
-function lock(){if(!L.hidden)return;try{if(player)player.pause();document.querySelectorAll('audio,video').forEach(a=>a.pause());if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
+function lock(){if(!L.hidden)return;try{if(player)player.pause();aStopAll();document.querySelectorAll('audio,video').forEach(a=>a.pause());if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
   $('#tmQ').hidden=true;L.hidden=false;document.body.style.overflow='hidden'}
 function unlock(){L.hidden=true;document.body.style.overflow=''}
 $('#tmOpts').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;lim=+b.dataset.m;try{localStorage.setItem('st-lim',lim)}catch(e){}warned=false;show();toast(lim?'تم ضبط المؤقّت':'تم إيقاف المؤقّت')};
