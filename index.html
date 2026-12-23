@@ -61,6 +61,16 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
 </style>
 <script data-goatcounter="https://samsoomtota.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>addEventListener('hashchange',()=>{try{const h=location.hash.slice(1)||'home';window.goatcounter&&goatcounter.count&&goatcounter.count({path:location.pathname+'#'+h,title:h,event:false})}catch(e){}});</script>
+<style>img[data-imgerr]{visibility:hidden!important}</style>
+<script>/* a picture that fails to load is hidden (no «?» icon) and tried again by itself */
+(()=>{const W=[1200,4000,10000,25000],bad=new Set();let told=false;
+const again=i=>{if(!i.isConnected){bad.delete(i);return}const u=i.dataset.imgsrc;if(!u)return;i.src=u+(u.includes('?')?'&':'?')+'r='+Date.now().toString(36)};
+document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;const s=i.getAttribute('src')||'';if(!s||/^(data|blob):/.test(s))return;
+  const base=s.replace(/[?&]r=[a-z0-9]+$/,'');if(i.dataset.imgsrc!==base){i.dataset.imgsrc=base;i.dataset.imgtry=0}
+  i.dataset.imgerr='1';bad.add(i);const n=+i.dataset.imgtry;i.dataset.imgtry=n+1;if(n<W.length&&navigator.onLine)setTimeout(()=>{if(i.dataset.imgerr&&i.dataset.imgsrc===base)again(i)},W[n]);
+  if(!navigator.onLine&&!told&&!/^https?:/.test(base)){told=true;try{toast('بعض الصور غير محفوظة على جهازك — عند توفر الإنترنت اختر «بدون إنترنت» من أسفل الصفحة')}catch(x){}}},true);
+document.addEventListener('load',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.dataset.imgerr){delete i.dataset.imgerr;bad.delete(i)}},true);
+addEventListener('online',()=>bad.forEach(i=>{i.dataset.imgtry=0;again(i)}))})();</script>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><img src="img/st5-pair-stand.png" alt=""><b>تعلّم مع سمسوم وتوتة</b><div class="dots3"><i></i><i></i><i></i></div></div>
@@ -1128,17 +1138,23 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 if(STANDALONE&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 /* ---------- online / offline choice ---------- */
 const MODE_K='st-mode',getMode=()=>{try{return localStorage.getItem(MODE_K)}catch(e){return null}},setMode=m=>{try{localStorage.setItem(MODE_K,m)}catch(e){}};
-function modeUI(){const m=getMode();const b=document.getElementById('modeBtn');if(b)b.textContent=m==='offline'?'📥 يعمل بدون إنترنت · تغيير':'🌐 يعمل مع الإنترنت · تغيير'}
+const DL_K='st-dl-ok',dlOk=v=>{try{if(v===undefined)return localStorage.getItem(DL_K)==='1';v?localStorage.setItem(DL_K,'1'):localStorage.removeItem(DL_K)}catch(e){return false}};
+function modeUI(){const m=getMode();const b=document.getElementById('modeBtn');if(b)b.textContent=m==='offline'&&!dlOk()?'📥 التحميل لم يكتمل بعد · اضغط لإكماله':m==='offline'?'📥 يعمل بدون إنترنت · تغيير':'🌐 يعمل مع الإنترنت · تغيير'}
 function openMode(){const d=document.getElementById('modeDlg');if(d){d.hidden=false;document.body.style.overflow='hidden'}}
 function closeMode(){const d=document.getElementById('modeDlg');if(d){d.hidden=true;document.body.style.overflow=''}}
 function startOffline(){if(!('serviceWorker' in navigator)||!STANDALONE){toast('هذا المتصفح لا يدعم العمل بدون إنترنت');return}
   const bar=document.getElementById('dlBar'),txt=document.getElementById('dlTxt'),fill=document.getElementById('dlFill');bar.hidden=false;document.getElementById('dlHint').hidden=false;txt.textContent='جارٍ تجهيز التحميل…';fill.style.width='0%';
   const extra=[];try{(window.SITE_CFG&&SITE_CFG.added&&SITE_CFG.added.clr||[]).forEach(c=>{if(c.img)extra.push(c.img);if(c.ex)extra.push(c.ex)})}catch(e){}
-  navigator.serviceWorker.ready.then(r=>{(r.active||navigator.serviceWorker.controller).postMessage({type:'offline-all',extra})}).catch(()=>{bar.hidden=true;toast('تعذّر بدء التحميل')})}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){} /* ask the phone not to erase the saved files */
+  const send=()=>navigator.serviceWorker.ready.then(r=>{(r.active||navigator.serviceWorker.controller).postMessage({type:'offline-all',extra})}).catch(()=>{});
+  navigator.serviceWorker.register('sw.js').catch(()=>{});send();window.__dlLast=Date.now();clearInterval(window.__dlW);
+  /* phones may stop the download midway: if nothing arrives for a while, continue from where it stopped */
+  window.__dlW=setInterval(()=>{if(Date.now()-window.__dlLast<20000)return;if(!navigator.onLine){if(!window.__dlQuiet)txt.textContent='انقطع الإنترنت، سيكتمل التحميل عند عودته';return}window.__dlLast=Date.now();send()},5000)}
 if(STANDALONE&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{},bar=document.getElementById('dlBar');if(!bar)return;
+  window.__dlLast=Date.now();if(d.type==='dl-end'){clearInterval(window.__dlW);dlOk(!d.miss);modeUI()}
   if(window.__dlQuiet){if(d.type==='dl-end')window.__dlQuiet=false;return}
   if(d.type==='dl'){bar.hidden=false;const p=Math.round(d.done/d.total*100);document.getElementById('dlFill').style.width=p+'%';document.getElementById('dlTxt').textContent=`جارٍ تحميل الموقع ليعمل بدون إنترنت… ${String(p).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x])}٪`}
-  if(d.type==='dl-end'){if(d.miss){document.getElementById('dlTxt').textContent=`بقي ${String(d.miss).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x])} ملفاً لم يُحمَّل، اضغط للمحاولة مرة أخرى`;bar.onclick=()=>{bar.onclick=null;startOffline()}}
+  if(d.type==='dl-end'){if(d.miss){document.getElementById('dlTxt').textContent=d.miss<0?'تعذّر بدء التحميل، اضغط للمحاولة مرة أخرى':`بقي ${String(d.miss).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x])} ملفاً لم يُحمَّل، اضغط للمحاولة مرة أخرى`;bar.onclick=()=>{bar.onclick=null;startOffline()}}
     else{document.getElementById('dlHint').hidden=true;document.getElementById('dlTxt').textContent='✔️ تمّ! صار الموقع يعمل بدون إنترنت';setTimeout(()=>{bar.hidden=true},3500)}}});
 if(window.claude&&claude.use){claude.use('downloads').then(d=>D=d).catch(()=>{})}
 /* no machine (AI) voice anywhere: only real recordings are played */
@@ -1368,7 +1384,7 @@ function newMem(){const NP=LVP([3,6,8,10]),L=shuf(GA).slice(0,NP),cards=shuf([..
         if(++ok===L.length){$('#memInfo').textContent='أنهيتها في '+AN(tries)+' محاولة';setTimeout(()=>celebrate(praise()),700)}},400)}
       else setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');open=[]},1000)}}}
 /* ---------- worksheet games: trace, maze, draw the face, shapes ---------- */
-const gImg={},gLoad=c=>gImg[c]||(gImg[c]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`img/${c}.png`}));
+const gImg={},gLoad=c=>gImg[c]||(gImg[c]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{delete gImg[c];r(null)};i.src=`img/${c}.png`}));
 const cvPt=(cv,e)=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
 /* trace the path */
 let TR=null;
@@ -1863,7 +1879,7 @@ function setTheme(t){THEME=t;document.documentElement.dataset.theme=t;try{localS
 setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark');
 /* ---------- kindergarten graduation certificate ---------- */
 (()=>{const cv=$('#ceCv'),x=cv.getContext('2d'),W=cv.width,H=cv.height;let G='m';const imgs={};
-  const load=src=>imgs[src]||(imgs[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+  const load=src=>imgs[src]||(imgs[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{delete imgs[src];r(null)};i.src=src}));
   const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   async function draw(){const [cap,cloud,star,trophy,medal,pair]=await Promise.all(['img/1f393.png','img/2601.png','img/2b50.png','img/1f3c6.png','img/1f3c5.png','img/st5-pair-stand.png'].map(load));
     try{await Promise.all(['900 80px Alexandria','700 40px Alexandria','500 40px "Readex Pro"','400 40px "Readex Pro"'].map(f=>document.fonts.load(f)))}catch(e){}
@@ -1956,7 +1972,7 @@ setTheme(THEME);$('#themeBtn').onclick=()=>setTheme(THEME==='dark'?'light':'dark
   const FR=[['1f34e','تفّاحة'],['1f34c','موزة'],['1f347','عنب'],['1f34a','برتقالة'],['1f353','فراولة'],['1f350','إجاصة'],['1f349','بطّيخة'],['1f352','كرز'],['1f351','دُرّاق'],['1f34b','ليمونة']];
   const AN=[['1f418','فيل'],['1f981','أسد'],['1f992','زرافة'],['1f43b','دبّ'],['1f422','سلحفاة'],['1f407','أرنب'],['1f40e','حصان'],['1f42a','جمل'],['1f411','خروف'],['1f986','بطّة'],['1f98a','ثعلب'],['1f41f','سمكة'],['1f412','قرد'],['1f415','كلب'],['1f408','قطّة']];
   const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-  const ld={},load=c=>ld[c]||(ld[c]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`img/${c}.png`}));
+  const ld={},load=c=>ld[c]||(ld[c]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{delete ld[c];r(null)};i.src=`img/${c}.png`}));
   const F=(w,s)=>`${w} ${s}px Alexandria, "Baloo Bhaijaan 2", sans-serif`,AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
   const rr=(X,Y,w,h,r,fill,stroke,lw=4)=>{x.beginPath();x.roundRect(X,Y,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}};
   const dot=(X,Y)=>{x.fillStyle='#3D2412';x.beginPath();x.arc(X,Y,11,0,7);x.fill()};
@@ -2171,7 +2187,8 @@ addEventListener('hashchange',()=>{if(location.hash!=='#stories'){stStop();if(ST
 (()=>{const on=()=>{setMode('online');closeMode();modeUI()},off=()=>{setMode('offline');closeMode();modeUI();startOffline()};
   document.getElementById('mOnline').onclick=on;document.getElementById('mOffline').onclick=off;document.getElementById('modeBtn').onclick=openMode;
   modeUI();if(STANDALONE&&!getMode())setTimeout(openMode,600);
-  else if(getMode()==='offline'&&STANDALONE&&'serviceWorker' in navigator&&navigator.onLine)setTimeout(()=>{window.__dlQuiet=true;startOffline();document.getElementById('dlBar').hidden=true},4000) /* quiet top-up of files added since */})();
+  else if(getMode()==='offline'&&STANDALONE&&'serviceWorker' in navigator&&navigator.onLine)setTimeout(()=>{if(!dlOk()){startOffline();return}window.__dlQuiet=true;startOffline();document.getElementById('dlBar').hidden=true},4000) /* quiet top-up of files added since; shown when a download never finished */
+  addEventListener('online',()=>{if(getMode()==='offline'&&STANDALONE&&!dlOk())startOffline()})})();
 /* ---------- modern UI behaviour ---------- */
 const AR_D=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -2302,7 +2319,9 @@ let goTo=null;$('.menu').addEventListener('click',e=>{const a=e.target.closest('
 }
 </script>
 <script>document.getElementById('updBtn').onclick=async()=>{const b=document.getElementById('updBtn');b.textContent='⏳ جارٍ التحديث…';
-  try{if('caches' in window)for(const k of await caches.keys())if(k!=='st-media')await caches.delete(k);
+  if(!navigator.onLine){b.textContent='📴 التحديث يحتاج إلى إنترنت';setTimeout(()=>location.reload(),1800);return}
+  /* fetch the newest page files; saved pictures and sounds are never erased here */
+  try{for(const u of ['./','index.html','content.js'])await fetch(u,{cache:'reload'}).catch(()=>{});
     if('serviceWorker' in navigator){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update().catch(()=>{})}}catch(e){}
   location.reload()};</script>
 <script>
