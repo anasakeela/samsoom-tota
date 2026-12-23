@@ -1,7 +1,7 @@
 /* تعلّم مع سمسوم وتوتة – two modes:
    online  : nothing is downloaded up front; each picture/sound is saved the first time it is used
    offline : the parent chooses «بدون إنترنت» and the whole site is downloaded once (message 'offline-all') */
-const C='st-v48';      /* page files – renewed with each version */
+const C='st-v49';      /* page files – renewed with each version */
 const M='st-media-2';  /* renamed 17/12: drops old stale audio recordings kept on phones */    /* pictures, sounds and fonts – kept across versions (changed files get new names) */
 const isMedia=u=>/\/(img|audio|media|fonts)\//.test(new URL(u,location.href).pathname);
 const cacheFor=u=>caches.open(isMedia(u)?M:C);
@@ -11,8 +11,8 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
   catch(x){if((await caches.keys()).some(k=>k!==C&&/^st-v/.test(k))){await caches.delete(C);throw x}}
   await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const m=await caches.open(M);
-  for(const k of await caches.keys()){if(k===C||k===M)continue;
-    try{const old=await caches.open(k);for(const req of await old.keys()){if(!isMedia(req.url)){const c=await caches.open(C);if(!(await c.match(req,{ignoreSearch:true}))){const r=await old.match(req);if(r)await c.put(req,r)}continue}if((await m.match(req,{ignoreSearch:true})))continue;
+  for(const k of await caches.keys()){if(k===C||k===M||!/^st-/.test(k))continue; /* the other tools on this address keep their own saved files */
+    try{const old=await caches.open(k);for(const req of await old.keys()){if(!isMedia(req.url)){if(!req.url.startsWith(self.registration.scope))continue;const c=await caches.open(C);if(!(await c.match(req,{ignoreSearch:true}))){const r=await old.match(req);if(r)await c.put(req,r)}continue}if((await m.match(req,{ignoreSearch:true})))continue;
       if(/\/audio\//.test(new URL(req.url).pathname)){try{const f=await fetch(req.url.split('?')[0],{cache:'reload'});if(f.ok)await m.put(req.url.split('?')[0],f)}catch(x){}continue}  /* sounds: always the newest recording */
       const r=await old.match(req);if(r)await m.put(req,r)}}catch(x){}
     await caches.delete(k)}
